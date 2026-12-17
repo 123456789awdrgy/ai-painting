@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Build index.html from results.json.
+"""Build the legacy warm page (index-warm.html) from results.json.
 
-The page is a static document; this script only fills in experiment numbers,
-image paths and repeated cards so that the report and the measured data agree.
+The live site is the hand-maintained dark gallery page in index.html. This
+script only keeps the earlier warm layout reproducible; it writes to
+index-warm.html and does not overwrite the live page.
 """
 from __future__ import annotations
 
@@ -875,8 +876,8 @@ total = content_weight * content_loss(feats[<span class="s">"relu4_2"</span>], c
 </body>
 </html>'''
 
-    (ROOT / "index.html").write_text(page, encoding="utf-8")
-    print("index.html written", len(page), "characters")
+    (ROOT / "index-warm.html").write_text(page, encoding="utf-8")
+    print("index-warm.html written", len(page), "characters")
 
 
 if __name__ == "__main__":
