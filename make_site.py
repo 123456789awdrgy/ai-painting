@@ -460,8 +460,8 @@ def main() -> None:
         <span>人工智能通识 · 选题研究</span><span class="sep" aria-hidden="true"></span><span>24 AI绘画大师</span>
       </div>
       <h1>让照片<br>向<em>一幅画</em>靠近</h1>
-      <p class="hero-sub">用预训练的 VGG-19 做风格迁移。内容图提供物体和构图，风格图提供颜色、纹理与笔触。改的是输出图像的像素，不是网络权重。</p>
-      <p class="hero-note">我按 Gatys 等人 2015 年的目标函数写了一遍，没有调用现成的风格迁移库，也没有训练风格网络。下面把 16 张结果、参数对照和失败的地方一起放出来。</p>
+      <p class="hero-sub">用预训练的 VGG-19 做风格迁移：内容图定构图，风格图定颜色与笔触。改的是像素，不是网络权重。</p>
+      <p class="hero-note">按 Gatys 等 2015 年的目标函数实现，没有用现成的风格迁移库。16 张结果、参数对照和失败的地方都在下面。</p>
       <ul class="meta-row" aria-label="实验规模">
         <li>4 × 4 内容与风格</li>
         <li>300 步 / 张</li>
@@ -499,13 +499,13 @@ def main() -> None:
       <div>
         <p class="section-kicker">方法</p>
         <h2>它不画，它改一张图</h2>
-        <p class="aside">唯一的网络是 VGG-19。它的权重来自 ImageNet 分类任务，训练完就被冻住。整页里被反复改的是输出图像 x。这一页只做优化式风格迁移，不涉及从零生成，也没有用扩散模型。</p>
+        <p class="aside">网络只有 VGG-19，权重来自 ImageNet 分类任务，训练完就冻住。被反复改的是输出图像 x。这里只做优化式风格迁移，不用扩散模型，也不从零生成。</p>
       </div>
     </header>
 
     <div class="prose">
       <p class="lead">拿一张内容图 c 和一张风格图 s，再拿一张可训练的 x。把三张图送进同一个 VGG-19，取几层特征。内容损失要求 x 的深层特征接近 c；风格损失要求 x 的 Gram 矩阵接近 s。两个损失加权相加，算出梯度，只更新 x 的像素。</p>
-      <p>内容层用 <code>relu4_2</code>。这一层已经丢掉了许多像素细节，留下的是物体、位置和整体布局。风格层用 <code>relu1_1</code>、<code>relu2_1</code>、<code>relu3_1</code>、<code>relu4_1</code>、<code>relu5_1</code> 各一层，共五层。每一层把特征图 reshape 成「通道 × 位置」，再乘自己的转置，得到通道与通道之间的相关矩阵。它不关心窗子具体在左还是在右，只记录哪些特征总是一起强。</p>
+      <p>内容层用 <code>relu4_2</code>：丢掉像素细节，留下物体、位置和整体布局。风格层用 <code>relu1_1</code>、<code>relu2_1</code>、<code>relu3_1</code>、<code>relu4_1</code>、<code>relu5_1</code> 各一层，共五层：每层把特征图 reshape 成「通道 × 位置」，乘转置得到通道相关矩阵。它不关心窗子在左还是在右，只记录哪些特征总是一起强。</p>
     </div>
 
     <div class="flow" role="list" aria-label="风格迁移的四步循环">
@@ -563,11 +563,11 @@ def main() -> None:
       <div>
         <p class="section-kicker">结果</p>
         <h2>四张内容图，四种风格</h2>
-        <p class="aside">点开任意一张看大图。筛选只是按风格收起其它列，图片没有重跑。</p>
+        <p class="aside">点开看大图。筛选只按风格收起其它列，图片没有重跑。</p>
       </div>
     </header>
 
-    <p class="lead">16 张图用完全相同的设置：内容层 relu4_2，风格层 relu1_1–relu5_1，α = 1，β = 5×10<sup>5</sup>，L-BFGS 300 步，随机种子 0，输出 480×360。只换内容图和风格图。</p>
+    <p class="lead">16 张图设置相同：内容层 relu4_2，风格层 relu1_1–relu5_1，α = 1，β = 5×10<sup>5</sup>，L-BFGS 300 步，随机种子 0，输出 480×360。只换内容图和风格图。</p>
 
     <div class="filters" role="group" aria-label="按风格筛选">
       {filters_html()}
@@ -713,11 +713,11 @@ def main() -> None:
       <div>
         <p class="section-kicker">边界</p>
         <h2>丢了什么</h2>
-        <p class="aside">把图放大看，变化不只是“笔触”。下面的小图左边是原图，右边是生成图。</p>
+        <p class="aside">放大看，变化不只是笔触。左原图，右生成图。</p>
       </div>
     </header>
 
-    <p class="lead">内容项保的是 relu4_2 的激活，不是像素；风格项保的是五层 Gram，不是语义。窗户框、胡须、眼睛高光这些细结构，既不在内容项的严格约束里，也不在风格项的约束里。</p>
+    <p class="lead">内容项保 relu4_2 的激活，不是像素；风格项保五层 Gram，不是语义。窗框、胡须、眼神光这类细结构，两边都不管。</p>
 
     <div class="pair-grid">
       <figure class="pair">
@@ -738,14 +738,14 @@ def main() -> None:
 
     <div class="prose">
       <h3>它没有理解的东西</h3>
-      <p>Gram 是特征通道的二阶统计。它不知道哪些通道属于眼睛、哪些属于海浪，也没有对象、区域或因果的概念。<a href="https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#chapter-24" target="_blank" rel="noopener">课程第 24 章</a>提到的 StyleGallery 这类工作会额外做语义对应，减少把画风错贴到不该贴的地方；我没有实现。</p>
+      <p>Gram 是特征通道的二阶统计。它不知道哪些通道属于眼睛、哪些属于海浪，也没有对象、区域或因果的概念。<a href="https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#chapter-24" target="_blank" rel="noopener">课程第 24 章</a>提到的 StyleGallery 会做语义对应，减少把画风贴错地方；这里没有实现。</p>
       <p>它也不是一个通用的“风格”评分器。参考图选得偏、内容裁得紧、β 一大，结果就会变。换一张训练集之外的参考画，VGG 特征靠不靠得住，需要另测。</p>
 
       <h3>我没有做的评估</h3>
-      <p>没有算 LPIPS、FID 或 ArtFID，也没有做人工评分。单张图的 FID 需要参考分布，几张图的统计更说明不了什么。前文用来比较的数字只有训练目标的损失和运行时间；它们能说明优化有没有按目标走，不能证明结果好看。</p>
+      <p>没算 LPIPS、FID 或 ArtFID，也没做人工评分。前文比较的只有训练损失和运行时间：能说明优化在朝目标走，不能证明好看。</p>
 
       <h3>版权与用途</h3>
-      <p>这个实验用的都是公有领域作品或 CC BY-SA 3.0 照片，逐张署名放在下一节。风格迁移本身不区分这些：拿在世画家的作品做参考，或者把某个人的脸改到认不出，涉及的问题不在代码里。课程作业能做的展示，不等于可以这样公开用别人的作品或身份。</p>
+      <p>实验用的都是公有领域作品或 CC BY-SA 3.0 照片，逐张署名见下一节。拿在世画家的作品做参考、或把某人的脸改到认不出，这些问题不在代码里。课程作业能展示，不等于可以公开用。</p>
     </div>
   </div>
 </section>
@@ -826,7 +826,7 @@ total = content_weight * content_loss(feats[<span class="s">"relu4_2"</span>], c
     <div class="ref-section">
       <h3>参考</h3>
       <ol class="refs">
-        <li>课程页面：<a href="https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#chapter-24" target="_blank" rel="noopener">《人工智能通识》第 24 章「AI绘画大师」</a>。<span class="ref-note">本页的选题来源。</span></li>
+        <li>课程页面：<a href="https://zhumy.github.io/Introduction_to_Artificial_Intelligence/#chapter-24" target="_blank" rel="noopener">《人工智能通识》第 24 章「AI绘画大师」</a>。<span class="ref-note">选题来源</span></li>
         <li>Gatys, Ecker &amp; Bethge (2015). <i>A Neural Algorithm of Artistic Style</i>. arXiv:1508.06576. <a href="https://arxiv.org/abs/1508.06576" target="_blank" rel="noopener">arxiv.org/abs/1508.06576</a></li>
         <li>Gatys, Ecker &amp; Bethge (2016). <i>Image Style Transfer Using Convolutional Neural Networks</i>. CVPR 2016.</li>
         <li>Johnson, Alahi &amp; Fei-Fei (2016). <i>Perceptual Losses for Real-Time Style Transfer and Super-Resolution</i>. ECCV 2016. <a href="https://arxiv.org/abs/1603.08155" target="_blank" rel="noopener">arxiv.org/abs/1603.08155</a></li>
@@ -847,17 +847,10 @@ total = content_weight * content_loss(feats[<span class="s">"relu4_2"</span>], c
   <div class="wrap footer-grid">
     <div class="footer-col">
       <p class="footer-title">人工智能通识 · 选题研究</p>
-      <p>第 24 个选题「AI绘画大师」。2026 年 12 月。</p>
+      <p>第 24 个选题「AI绘画大师」，2026 年 12 月。</p>
     </div>
-    <div class="footer-col">
-      <p class="footer-title">这个页面</p>
-      <p>无外部字体、分析脚本或第三方图片请求。代码与记录在本仓库。</p>
-    </div>
-    <div class="footer-col">
-      <p class="footer-title">代码</p>
-      <ul class="footer-links">
-        <li><a href="{REPO_URL}" target="_blank" rel="noopener">GitHub</a></li>
-      </ul>
+    <div class="footer-col footer-col-end">
+      <a class="footer-repo" href="{REPO_URL}" target="_blank" rel="noopener">代码与记录 → GitHub</a>
     </div>
   </div>
 </footer>
