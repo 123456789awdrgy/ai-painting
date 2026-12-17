@@ -1,0 +1,3521 @@
+{
+  "generated_at": "2026-12-17 18:50:02",
+  "environment": {
+    "torch": "2.9.1+cu130",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "torch_threads": 16,
+    "python": "3.12"
+  },
+  "sources": {
+    "contents": [
+      {
+        "id": "tuebingen",
+        "name": "图宾根内卡河畔",
+        "short": "图宾根",
+        "file": "tuebingen.jpg"
+      },
+      {
+        "id": "cat",
+        "name": "雪地里的猫",
+        "short": "雪地猫",
+        "file": "cat.jpg"
+      },
+      {
+        "id": "pearl",
+        "name": "戴珍珠耳环的少女",
+        "short": "少女",
+        "file": "pearl.jpg"
+      },
+      {
+        "id": "earthrise",
+        "name": "地球升起",
+        "short": "地球升起",
+        "file": "earthrise.jpg"
+      }
+    ],
+    "styles": [
+      {
+        "id": "starry",
+        "name": "星夜",
+        "short": "星夜",
+        "file": "starry.jpg"
+      },
+      {
+        "id": "wave",
+        "name": "神奈川冲浪里",
+        "short": "神奈川",
+        "file": "wave.jpg"
+      },
+      {
+        "id": "scream",
+        "name": "呐喊",
+        "short": "呐喊",
+        "file": "scream.jpg"
+      },
+      {
+        "id": "kandinsky",
+        "name": "构成第八号",
+        "short": "构成第八号",
+        "file": "kandinsky.jpg"
+      }
+    ]
+  },
+  "runs": [
+    {
+      "stage": "hero",
+      "label": "tuebingen_starry",
+      "content_id": "tuebingen",
+      "style_id": "starry",
+      "extra_style_id": null,
+      "mix_lambda": null,
+      "out": "assets/img/hero_tuebingen_starry.jpg",
+      "config": {
+        "content_layer": "relu4_2",
+        "style_layers": [
+          "relu1_1",
+          "relu2_1",
+          "relu3_1",
+          "relu4_1",
+          "relu5_1"
+        ],
+        "content_weight": 1.0,
+        "style_weight": 500000.0,
+        "iterations": 300,
+        "optimizer": "lbfgs",
+        "learning_rate": 0.02,
+        "seed": 0,
+        "init": "content",
+        "image_size": [
+          720,
+          540
+        ],
+        "style_size": null,
+        "print_every": 50,
+        "preserve_color": false,
+        "device": "auto"
+      },
+      "final": {
+        "step": 300,
+        "total": 2.1941213607788086,
+        "content": 1.120386004447937,
+        "style": 2.1474709228641586e-06
+      },
+      "loss_history": [
+        {
+          "step": 1,
+          "total": 21.031234741210938,
+          "content": 0.14306150376796722,
+          "style": 4.177634764346294e-05
+        },
+        {
+          "step": 50,
+          "total": 3.0127177238464355,
+          "content": 1.4451900720596313,
+          "style": 3.1350552944786614e-06
+        },
+        {
+          "step": 100,
+          "total": 2.48295259475708,
+          "content": 1.2646123170852661,
+          "style": 2.4366804609599058e-06
+        },
+        {
+          "step": 150,
+          "total": 2.32663893699646,
+          "content": 1.1922743320465088,
+          "style": 2.2687293039780343e-06
+        },
+        {
+          "step": 200,
+          "total": 2.2585325241088867,
+          "content": 1.1561678647994995,
+          "style": 2.204729526056326e-06
+        },
+        {
+          "step": 250,
+          "total": 2.219421625137329,
+          "content": 1.1343766450881958,
+          "style": 2.1700900560972514e-06
+        },
+        {
+          "step": 300,
+          "total": 2.1941213607788086,
+          "content": 1.120386004447937,
+          "style": 2.1474709228641586e-06
+        }
+      ],
+      "seconds": 51.27739519998431,
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_gpu_mb": 1451.703125,
+      "frames_web": [],
+      "content_name": "图宾根内卡河畔",
+      "style_name": "星夜",
+      "extra_style_name": null
+    },
+    {
+      "stage": "gallery",
+      "label": "cat_kandinsky",
+      "content_id": "cat",
+      "style_id": "kandinsky",
+      "extra_style_id": null,
+      "mix_lambda": null,
+      "out": "assets/img/results/gallery/cat_kandinsky.jpg",
+      "config": {
+        "content_layer": "relu4_2",
+        "style_layers": [
+          "relu1_1",
+          "relu2_1",
+          "relu3_1",
+          "relu4_1",
+          "relu5_1"
+        ],
+        "content_weight": 1.0,
+        "style_weight": 500000.0,
+        "iterations": 300,
+        "optimizer": "lbfgs",
+        "learning_rate": 0.02,
+        "seed": 0,
+        "init": "content",
+        "image_size": [
+          480,
+          360
+        ],
+        "style_size": null,
+        "print_every": 50,
+        "preserve_color": false,
+        "device": "auto"
+      },
+      "final": {
+        "step": 300,
+        "total": 5.857104301452637,
+        "content": 3.4549920558929443,
+        "style": 4.804223863175139e-06
+      },
+      "loss_history": [
+        {
+          "step": 1,
+          "total": 103.15023803710938,
+          "content": 0.152255117893219,
+          "style": 0.0002059959660982713
+        },
+        {
+          "step": 50,
+          "total": 8.004555702209473,
+          "content": 4.469742298126221,
+          "style": 7.069626917655114e-06
+        },
+        {
+          "step": 100,
+          "total": 6.661933422088623,
+          "content": 3.902634620666504,
+          "style": 5.518597390619107e-06
+        },
+        {
+          "step": 150,
+          "total": 6.239986419677734,
+          "content": 3.678224802017212,
+          "style": 5.123523351358017e-06
+        },
+        {
+          "step": 200,
+          "total": 6.022280693054199,
+          "content": 3.5525341033935547,
+          "style": 4.9394930101698264e-06
+        },
+        {
+          "step": 250,
+          "total": 5.924803733825684,
+          "content": 3.4945380687713623,
+          "style": 4.860531134909252e-06
+        },
+        {
+          "step": 300,
+          "total": 5.857104301452637,
+          "content": 3.4549920558929443,
+          "style": 4.804223863175139e-06
+        }
+      ],
+      "seconds": 28.13305240002228,
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_gpu_mb": 693.38330078125,
+      "frames_web": [],
+      "content_name": "雪地里的猫",
+      "style_name": "构成第八号",
+      "extra_style_name": null
+    },
+    {
+      "stage": "gallery",
+      "label": "cat_scream",
+      "content_id": "cat",
+      "style_id": "scream",
+      "extra_style_id": null,
+      "mix_lambda": null,
+      "out": "assets/img/results/gallery/cat_scream.jpg",
+      "config": {
+        "content_layer": "relu4_2",
+        "style_layers": [
+          "relu1_1",
+          "relu2_1",
+          "relu3_1",
+          "relu4_1",
+          "relu5_1"
+        ],
+        "content_weight": 1.0,
+        "style_weight": 500000.0,
+        "iterations": 300,
+        "optimizer": "lbfgs",
+        "learning_rate": 0.02,
+        "seed": 0,
+        "init": "content",
+        "image_size": [
+          480,
+          360
+        ],
+        "style_size": null,
+        "print_every": 50,
+        "preserve_color": false,
+        "device": "auto"
+      },
+      "final": {
+        "step": 300,
+        "total": 1.5093061923980713,
+        "content": 0.6048951745033264,
+        "style": 1.8088220485878992e-06
+      },
+      "loss_history": [
+        {
+          "step": 1,
+          "total": 9.43189525604248,
+          "content": 0.11981716752052307,
+          "style": 1.86241577466717e-05
+        },
+        {
+          "step": 50,
+          "total": 2.387477397918701,
+          "content": 0.7446505427360535,
+          "style": 3.2856537472980563e-06
+        },
+        {
+          "step": 100,
+          "total": 1.9408314228057861,
+          "content": 0.6775066256523132,
+          "style": 2.526649723222363e-06
+        },
+        {
+          "step": 150,
+          "total": 1.737135410308838,
+          "content": 0.6475653052330017,
+          "style": 2.179139983127243e-06
+        },
+        {
+          "step": 200,
+          "total": 1.6260693073272705,
+          "content": 0.6257801651954651,
+          "style": 2.000578433580813e-06
+        },
+        {
+          "step": 250,
+          "total": 1.5600625276565552,
+          "content": 0.6140981912612915,
+          "style": 1.8919287185781286e-06
+        },
+        {
+          "step": 300,
+          "total": 1.5093061923980713,
+          "content": 0.6048951745033264,
+          "style": 1.8088220485878992e-06
+        }
+      ],
+      "seconds": 27.616219499963336,
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_gpu_mb": 693.38330078125,
+      "frames_web": [],
+      "content_name": "雪地里的猫",
+      "style_name": "呐喊",
+      "extra_style_name": null
+    },
+    {
+      "stage": "gallery",
+      "label": "cat_starry",
+      "content_id": "cat",
+      "style_id": "starry",
+      "extra_style_id": null,
+      "mix_lambda": null,
+      "out": "assets/img/results/gallery/cat_starry.jpg",
+      "config": {
+        "content_layer": "relu4_2",
+        "style_layers": [
+          "relu1_1",
+          "relu2_1",
+          "relu3_1",
+          "relu4_1",
+          "relu5_1"
+        ],
+        "content_weight": 1.0,
+        "style_weight": 500000.0,
+        "iterations": 300,
+        "optimizer": "lbfgs",
+        "learning_rate": 0.02,
+        "seed": 0,
+        "init": "content",
+        "image_size": [
+          480,
+          360
+        ],
+        "style_size": null,
+        "print_every": 50,
+        "preserve_color": false,
+        "device": "auto"
+      },
+      "final": {
+        "step": 300,
+        "total": 1.7532134056091309,
+        "content": 0.8271471858024597,
+        "style": 1.8521322999731638e-06
+      },
+      "loss_history": [
+        {
+          "step": 1,
+          "total": 24.931074142456055,
+          "content": 0.15134066343307495,
+          "style": 4.955946860718541e-05
+        },
+        {
+          "step": 50,
+          "total": 2.400202751159668,
+          "content": 1.0896481275558472,
+          "style": 2.6211089334537974e-06
+        },
+        {
+          "step": 100,
+          "total": 2.0119259357452393,
+          "content": 0.9244322180747986,
+          "style": 2.1749872303189477e-06
+        },
+        {
+          "step": 150,
+          "total": 1.8911633491516113,
+          "content": 0.8710722327232361,
+          "style": 2.0401821529958397e-06
+        },
+        {
+          "step": 200,
+          "total": 1.8286755084991455,
+          "content": 0.8505665063858032,
+          "style": 1.9562178295018384e-06
+        },
+        {
+          "step": 250,
+          "total": 1.7838544845581055,
+          "content": 0.8366997838020325,
+          "style": 1.8943095483336947e-06
+        },
+        {
+          "step": 300,
+          "total": 1.7532134056091309,
+          "content": 0.8271471858024597,
+          "style": 1.8521322999731638e-06
+        }
+      ],
+      "seconds": 29.650209399987943,
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_gpu_mb": 692.78271484375,
+      "frames_web": [],
+      "content_name": "雪地里的猫",
+      "style_name": "星夜",
+      "extra_style_name": null
+    },
+    {
+      "stage": "gallery",
+      "label": "cat_wave",
+      "content_id": "cat",
+      "style_id": "wave",
+      "extra_style_id": null,
+      "mix_lambda": null,
+      "out": "assets/img/results/gallery/cat_wave.jpg",
+      "config": {
+        "content_layer": "relu4_2",
+        "style_layers": [
+          "relu1_1",
+          "relu2_1",
+          "relu3_1",
+          "relu4_1",
+          "relu5_1"
+        ],
+        "content_weight": 1.0,
+        "style_weight": 500000.0,
+        "iterations": 300,
+        "optimizer": "lbfgs",
+        "learning_rate": 0.02,
+        "seed": 0,
+        "init": "content",
+        "image_size": [
+          480,
+          360
+        ],
+        "style_size": null,
+        "print_every": 50,
+        "preserve_color": false,
+        "device": "auto"
+      },
+      "final": {
+        "step": 300,
+        "total": 3.0077500343322754,
+        "content": 1.6572569608688354,
+        "style": 2.7009862151317066e-06
+      },
+      "loss_history": [
+        {
+          "step": 1,
+          "total": 56.481327056884766,
+          "content": 0.2233908474445343,
+          "style": 0.00011251586693106219
+        },
+        {
+          "step": 50,
+          "total": 4.138946056365967,
+          "content": 2.2055225372314453,
+          "style": 3.866846782329958e-06
+        },
+        {
+          "step": 100,
+          "total": 3.487837553024292,
+          "content": 1.9055150747299194,
+          "style": 3.1646450224798173e-06
+        },
+        {
+          "step": 150,
+          "total": 3.2572178840637207,
+          "content": 1.7918142080307007,
+          "style": 2.930807113443734e-06
+        },
+        {
+          "step": 200,
+          "total": 3.1223196983337402,
+          "content": 1.7209713459014893,
+          "style": 2.802697053994052e-06
+        },
+        {
+          "step": 250,
+          "total": 3.057265281677246,
+          "content": 1.6857130527496338,
+          "style": 2.7431046873971354e-06
+        },
+        {
+          "step": 300,
+          "total": 3.0077500343322754,
+          "content": 1.6572569608688354,
+          "style": 2.7009862151317066e-06
+        }
+      ],
+      "seconds": 27.9311876000138,
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_gpu_mb": 691.62939453125,
+      "frames_web": [],
+      "content_name": "雪地里的猫",
+      "style_name": "神奈川冲浪里",
+      "extra_style_name": null
+    },
+    {
+      "stage": "gallery",
+      "label": "earthrise_kandinsky",
+      "content_id": "earthrise",
+      "style_id": "kandinsky",
+      "extra_style_id": null,
+      "mix_lambda": null,
+      "out": "assets/img/results/gallery/earthrise_kandinsky.jpg",
+      "config": {
+        "content_layer": "relu4_2",
+        "style_layers": [
+          "relu1_1",
+          "relu2_1",
+          "relu3_1",
+          "relu4_1",
+          "relu5_1"
+        ],
+        "content_weight": 1.0,
+        "style_weight": 500000.0,
+        "iterations": 300,
+        "optimizer": "lbfgs",
+        "learning_rate": 0.02,
+        "seed": 0,
+        "init": "content",
+        "image_size": [
+          480,
+          360
+        ],
+        "style_size": null,
+        "print_every": 50,
+        "preserve_color": false,
+        "device": "auto"
+      },
+      "final": {
+        "step": 300,
+        "total": 7.483076572418213,
+        "content": 4.204808712005615,
+        "style": 6.5565359363972675e-06
+      },
+      "loss_history": [
+        {
+          "step": 1,
+          "total": 116.55108642578125,
+          "content": 0.597804605960846,
+          "style": 0.00023190656793303788
+        },
+        {
+          "step": 50,
+          "total": 12.509082794189453,
+          "content": 5.281716346740723,
+          "style": 1.4454732081503607e-05
+        },
+        {
+          "step": 100,
+          "total": 9.87486457824707,
+          "content": 4.800330638885498,
+          "style": 1.014906865748344e-05
+        },
+        {
+          "step": 150,
+          "total": 8.844188690185547,
+          "content": 4.566295146942139,
+          "style": 8.555786735087167e-06
+        },
+        {
+          "step": 200,
+          "total": 8.234046936035156,
+          "content": 4.413285732269287,
+          "style": 7.641522643098142e-06
+        },
+        {
+          "step": 250,
+          "total": 7.811425685882568,
+          "content": 4.296896457672119,
+          "style": 7.029058451735182e-06
+        },
+        {
+          "step": 300,
+          "total": 7.483076572418213,
+          "content": 4.204808712005615,
+          "style": 6.5565359363972675e-06
+        }
+      ],
+      "seconds": 32.87534960004268,
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_gpu_mb": 692.50048828125,
+      "frames_web": [],
+      "content_name": "地球升起",
+      "style_name": "构成第八号",
+      "extra_style_name": null
+    },
+    {
+      "stage": "gallery",
+      "label": "earthrise_scream",
+      "content_id": "earthrise",
+      "style_id": "scream",
+      "extra_style_id": null,
+      "mix_lambda": null,
+      "out": "assets/img/results/gallery/earthrise_scream.jpg",
+      "config": {
+        "content_layer": "relu4_2",
+        "style_layers": [
+          "relu1_1",
+          "relu2_1",
+          "relu3_1",
+          "relu4_1",
+          "relu5_1"
+        ],
+        "content_weight": 1.0,
+        "style_weight": 500000.0,
+        "iterations": 300,
+        "optimizer": "lbfgs",
+        "learning_rate": 0.02,
+        "seed": 0,
+        "init": "content",
+        "image_size": [
+          480,
+          360
+        ],
+        "style_size": null,
+        "print_every": 50,
+        "preserve_color": false,
+        "device": "auto"
+      },
+      "final": {
+        "step": 300,
+        "total": 1.4611663818359375,
+        "content": 0.7552808523178101,
+        "style": 1.411771222592506e-06
+      },
+      "loss_history": [
+        {
+          "step": 1,
+          "total": 13.754201889038086,
+          "content": 0.5920383930206299,
+          "style": 2.6324327336624265e-05
+        },
+        {
+          "step": 50,
+          "total": 2.9904189109802246,
+          "content": 1.0778076648712158,
+          "style": 3.825222847808618e-06
+        },
+        {
+          "step": 100,
+          "total": 2.1105217933654785,
+          "content": 0.9365461468696594,
+          "style": 2.347951294723316e-06
+        },
+        {
+          "step": 150,
+          "total": 1.7935194969177246,
+          "content": 0.8603841066360474,
+          "style": 1.8662706224858994e-06
+        },
+        {
+          "step": 200,
+          "total": 1.6275265216827393,
+          "content": 0.8115499019622803,
+          "style": 1.6319530686814687e-06
+        },
+        {
+          "step": 250,
+          "total": 1.5265405178070068,
+          "content": 0.7796776294708252,
+          "style": 1.493725676482427e-06
+        },
+        {
+          "step": 300,
+          "total": 1.4611663818359375,
+          "content": 0.7552808523178101,
+          "style": 1.411771222592506e-06
+        }
+      ],
+      "seconds": 23.77450050000334,
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_gpu_mb": 688.8740234375,
+      "frames_web": [],
+      "content_name": "地球升起",
+      "style_name": "呐喊",
+      "extra_style_name": null
+    },
+    {
+      "stage": "gallery",
+      "label": "earthrise_starry",
+      "content_id": "earthrise",
+      "style_id": "starry",
+      "extra_style_id": null,
+      "mix_lambda": null,
+      "out": "assets/img/results/gallery/earthrise_starry.jpg",
+      "config": {
+        "content_layer": "relu4_2",
+        "style_layers": [
+          "relu1_1",
+          "relu2_1",
+          "relu3_1",
+          "relu4_1",
+          "relu5_1"
+        ],
+        "content_weight": 1.0,
+        "style_weight": 500000.0,
+        "iterations": 300,
+        "optimizer": "lbfgs",
+        "learning_rate": 0.02,
+        "seed": 0,
+        "init": "content",
+        "image_size": [
+          480,
+          360
+        ],
+        "style_size": null,
+        "print_every": 50,
+        "preserve_color": false,
+        "device": "auto"
+      },
+      "final": {
+        "step": 300,
+        "total": 1.7694573402404785,
+        "content": 1.0128403902053833,
+        "style": 1.513233996774943e-06
+      },
+      "loss_history": [
+        {
+          "step": 1,
+          "total": 34.662410736083984,
+          "content": 0.6055706739425659,
+          "style": 6.811368075432256e-05
+        },
+        {
+          "step": 50,
+          "total": 3.3199782371520996,
+          "content": 1.5897151231765747,
+          "style": 3.4605259315867443e-06
+        },
+        {
+          "step": 100,
+          "total": 2.365915536880493,
+          "content": 1.306609034538269,
+          "style": 2.1186131107242545e-06
+        },
+        {
+          "step": 150,
+          "total": 2.041719675064087,
+          "content": 1.1699284315109253,
+          "style": 1.7435825157008367e-06
+        },
+        {
+          "step": 200,
+          "total": 1.8937287330627441,
+          "content": 1.0883146524429321,
+          "style": 1.610828235243389e-06
+        },
+        {
+          "step": 250,
+          "total": 1.8141591548919678,
+          "content": 1.0411139726638794,
+          "style": 1.5460904023711919e-06
+        },
+        {
+          "step": 300,
+          "total": 1.7694573402404785,
+          "content": 1.0128403902053833,
+          "style": 1.513233996774943e-06
+        }
+      ],
+      "seconds": 23.890187999990303,
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_gpu_mb": 690.1923828125,
+      "frames_web": [],
+      "content_name": "地球升起",
+      "style_name": "星夜",
+      "extra_style_name": null
+    },
+    {
+      "stage": "gallery",
+      "label": "earthrise_wave",
+      "content_id": "earthrise",
+      "style_id": "wave",
+      "extra_style_id": null,
+      "mix_lambda": null,
+      "out": "assets/img/results/gallery/earthrise_wave.jpg",
+      "config": {
+        "content_layer": "relu4_2",
+        "style_layers": [
+          "relu1_1",
+          "relu2_1",
+          "relu3_1",
+          "relu4_1",
+          "relu5_1"
+        ],
+        "content_weight": 1.0,
+        "style_weight": 500000.0,
+        "iterations": 300,
+        "optimizer": "lbfgs",
+        "learning_rate": 0.02,
+        "seed": 0,
+        "init": "content",
+        "image_size": [
+          480,
+          360
+        ],
+        "style_size": null,
+        "print_every": 50,
+        "preserve_color": false,
+        "device": "auto"
+      },
+      "final": {
+        "step": 300,
+        "total": 3.193497896194458,
+        "content": 1.8512825965881348,
+        "style": 2.684430683075334e-06
+      },
+      "loss_history": [
+        {
+          "step": 1,
+          "total": 66.75680541992188,
+          "content": 0.6416106224060059,
+          "style": 0.0001322303869528696
+        },
+        {
+          "step": 50,
+          "total": 5.585411071777344,
+          "content": 2.655644178390503,
+          "style": 5.859533757757163e-06
+        },
+        {
+          "step": 100,
+          "total": 4.2302398681640625,
+          "content": 2.2382659912109375,
+          "style": 3.983947408414679e-06
+        },
+        {
+          "step": 150,
+          "total": 3.7692582607269287,
+          "content": 2.0803794860839844,
+          "style": 3.3777575936255744e-06
+        },
+        {
+          "step": 200,
+          "total": 3.49790096282959,
+          "content": 1.977957844734192,
+          "style": 3.0398864510061685e-06
+        },
+        {
+          "step": 250,
+          "total": 3.3272528648376465,
+          "content": 1.9109337329864502,
+          "style": 2.8326385290711187e-06
+        },
+        {
+          "step": 300,
+          "total": 3.193497896194458,
+          "content": 1.8512825965881348,
+          "style": 2.684430683075334e-06
+        }
+      ],
+      "seconds": 31.339505299984012,
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_gpu_mb": 692.50048828125,
+      "frames_web": [],
+      "content_name": "地球升起",
+      "style_name": "神奈川冲浪里",
+      "extra_style_name": null
+    },
+    {
+      "stage": "gallery",
+      "label": "pearl_kandinsky",
+      "content_id": "pearl",
+      "style_id": "kandinsky",
+      "extra_style_id": null,
+      "mix_lambda": null,
+      "out": "assets/img/results/gallery/pearl_kandinsky.jpg",
+      "config": {
+        "content_layer": "relu4_2",
+        "style_layers": [
+          "relu1_1",
+          "relu2_1",
+          "relu3_1",
+          "relu4_1",
+          "relu5_1"
+        ],
+        "content_weight": 1.0,
+        "style_weight": 500000.0,
+        "iterations": 300,
+        "optimizer": "lbfgs",
+        "learning_rate": 0.02,
+        "seed": 0,
+        "init": "content",
+        "image_size": [
+          480,
+          360
+        ],
+        "style_size": null,
+        "print_every": 50,
+        "preserve_color": false,
+        "device": "auto"
+      },
+      "final": {
+        "step": 300,
+        "total": 6.2369537353515625,
+        "content": 3.5577166080474854,
+        "style": 5.35847448190907e-06
+      },
+      "loss_history": [
+        {
+          "step": 1,
+          "total": 90.22949981689453,
+          "content": 2.3724377155303955,
+          "style": 0.00017571412899997085
+        },
+        {
+          "step": 50,
+          "total": 8.53439712524414,
+          "content": 4.316120624542236,
+          "style": 8.436551979684737e-06
+        },
+        {
+          "step": 100,
+          "total": 7.341710090637207,
+          "content": 3.949369192123413,
+          "style": 6.784682227589656e-06
+        },
+        {
+          "step": 150,
+          "total": 6.861367225646973,
+          "content": 3.7849905490875244,
+          "style": 6.152753485366702e-06
+        },
+        {
+          "step": 200,
+          "total": 6.592373847961426,
+          "content": 3.6839427947998047,
+          "style": 5.816862540086731e-06
+        },
+        {
+          "step": 250,
+          "total": 6.389832496643066,
+          "content": 3.6189424991607666,
+          "style": 5.541779955819948e-06
+        },
+        {
+          "step": 300,
+          "total": 6.2369537353515625,
+          "content": 3.5577166080474854,
+          "style": 5.35847448190907e-06
+        }
+      ],
+      "seconds": 32.210497199965175,
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_gpu_mb": 692.50048828125,
+      "frames_web": [],
+      "content_name": "戴珍珠耳环的少女",
+      "style_name": "构成第八号",
+      "extra_style_name": null
+    },
+    {
+      "stage": "gallery",
+      "label": "pearl_scream",
+      "content_id": "pearl",
+      "style_id": "scream",
+      "extra_style_id": null,
+      "mix_lambda": null,
+      "out": "assets/img/results/gallery/pearl_scream.jpg",
+      "config": {
+        "content_layer": "relu4_2",
+        "style_layers": [
+          "relu1_1",
+          "relu2_1",
+          "relu3_1",
+          "relu4_1",
+          "relu5_1"
+        ],
+        "content_weight": 1.0,
+        "style_weight": 500000.0,
+        "iterations": 300,
+        "optimizer": "lbfgs",
+        "learning_rate": 0.02,
+        "seed": 0,
+        "init": "content",
+        "image_size": [
+          480,
+          360
+        ],
+        "style_size": null,
+        "print_every": 50,
+        "preserve_color": false,
+        "device": "auto"
+      },
+      "final": {
+        "step": 300,
+        "total": 0.9619157314300537,
+        "content": 0.43958306312561035,
+        "style": 1.0446652822793112e-06
+      },
+      "loss_history": [
+        {
+          "step": 1,
+          "total": 9.361980438232422,
+          "content": 0.08418142795562744,
+          "style": 1.855559639807325e-05
+        },
+        {
+          "step": 50,
+          "total": 1.6930043697357178,
+          "content": 0.6286469101905823,
+          "style": 2.1287148683768464e-06
+        },
+        {
+          "step": 100,
+          "total": 1.309264898300171,
+          "content": 0.5384536981582642,
+          "style": 1.5416225096487324e-06
+        },
+        {
+          "step": 150,
+          "total": 1.1567494869232178,
+          "content": 0.4979296028614044,
+          "style": 1.3176396578273852e-06
+        },
+        {
+          "step": 200,
+          "total": 1.0666924715042114,
+          "content": 0.4723953306674957,
+          "style": 1.1885942967637675e-06
+        },
+        {
+          "step": 250,
+          "total": 1.0053493976593018,
+          "content": 0.4537566900253296,
+          "style": 1.1031853546228376e-06
+        },
+        {
+          "step": 300,
+          "total": 0.9619157314300537,
+          "content": 0.43958306312561035,
+          "style": 1.0446652822793112e-06
+        }
+      ],
+      "seconds": 24.015002299973276,
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_gpu_mb": 693.3828125,
+      "frames_web": [],
+      "content_name": "戴珍珠耳环的少女",
+      "style_name": "呐喊",
+      "extra_style_name": null
+    },
+    {
+      "stage": "gallery",
+      "label": "pearl_starry",
+      "content_id": "pearl",
+      "style_id": "starry",
+      "extra_style_id": null,
+      "mix_lambda": null,
+      "out": "assets/img/results/gallery/pearl_starry.jpg",
+      "config": {
+        "content_layer": "relu4_2",
+        "style_layers": [
+          "relu1_1",
+          "relu2_1",
+          "relu3_1",
+          "relu4_1",
+          "relu5_1"
+        ],
+        "content_weight": 1.0,
+        "style_weight": 500000.0,
+        "iterations": 300,
+        "optimizer": "lbfgs",
+        "learning_rate": 0.02,
+        "seed": 0,
+        "init": "content",
+        "image_size": [
+          480,
+          360
+        ],
+        "style_size": null,
+        "print_every": 50,
+        "preserve_color": false,
+        "device": "auto"
+      },
+      "final": {
+        "step": 300,
+        "total": 1.3502423763275146,
+        "content": 0.6792174577713013,
+        "style": 1.3420496998151066e-06
+      },
+      "loss_history": [
+        {
+          "step": 1,
+          "total": 24.127347946166992,
+          "content": 0.5858234763145447,
+          "style": 4.708304913947359e-05
+        },
+        {
+          "step": 50,
+          "total": 2.15362548828125,
+          "content": 1.0485823154449463,
+          "style": 2.2100859951024177e-06
+        },
+        {
+          "step": 100,
+          "total": 1.6754727363586426,
+          "content": 0.847058117389679,
+          "style": 1.656829113017011e-06
+        },
+        {
+          "step": 150,
+          "total": 1.5234512090682983,
+          "content": 0.7721781730651855,
+          "style": 1.5025460697870585e-06
+        },
+        {
+          "step": 200,
+          "total": 1.4376986026763916,
+          "content": 0.7294808626174927,
+          "style": 1.4164355661705486e-06
+        },
+        {
+          "step": 250,
+          "total": 1.3848178386688232,
+          "content": 0.7000192999839783,
+          "style": 1.369596930089756e-06
+        },
+        {
+          "step": 300,
+          "total": 1.3502423763275146,
+          "content": 0.6792174577713013,
+          "style": 1.3420496998151066e-06
+        }
+      ],
+      "seconds": 24.72896259999834,
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_gpu_mb": 693.3828125,
+      "frames_web": [],
+      "content_name": "戴珍珠耳环的少女",
+      "style_name": "星夜",
+      "extra_style_name": null
+    },
+    {
+      "stage": "gallery",
+      "label": "pearl_wave",
+      "content_id": "pearl",
+      "style_id": "wave",
+      "extra_style_id": null,
+      "mix_lambda": null,
+      "out": "assets/img/results/gallery/pearl_wave.jpg",
+      "config": {
+        "content_layer": "relu4_2",
+        "style_layers": [
+          "relu1_1",
+          "relu2_1",
+          "relu3_1",
+          "relu4_1",
+          "relu5_1"
+        ],
+        "content_weight": 1.0,
+        "style_weight": 500000.0,
+        "iterations": 300,
+        "optimizer": "lbfgs",
+        "learning_rate": 0.02,
+        "seed": 0,
+        "init": "content",
+        "image_size": [
+          480,
+          360
+        ],
+        "style_size": null,
+        "print_every": 50,
+        "preserve_color": false,
+        "device": "auto"
+      },
+      "final": {
+        "step": 300,
+        "total": 2.7165133953094482,
+        "content": 1.5040720701217651,
+        "style": 2.4248827230621828e-06
+      },
+      "loss_history": [
+        {
+          "step": 1,
+          "total": 50.50993728637695,
+          "content": 1.3426940441131592,
+          "style": 9.833448712015525e-05
+        },
+        {
+          "step": 50,
+          "total": 4.091982841491699,
+          "content": 2.0530147552490234,
+          "style": 4.077935500390595e-06
+        },
+        {
+          "step": 100,
+          "total": 3.3193249702453613,
+          "content": 1.7759592533111572,
+          "style": 3.0867311124893604e-06
+        },
+        {
+          "step": 150,
+          "total": 3.036494731903076,
+          "content": 1.6494091749191284,
+          "style": 2.7741709800466197e-06
+        },
+        {
+          "step": 200,
+          "total": 2.8821182250976562,
+          "content": 1.5858741998672485,
+          "style": 2.592488044683705e-06
+        },
+        {
+          "step": 250,
+          "total": 2.789539337158203,
+          "content": 1.5399880409240723,
+          "style": 2.499102265574038e-06
+        },
+        {
+          "step": 300,
+          "total": 2.7165133953094482,
+          "content": 1.5040720701217651,
+          "style": 2.4248827230621828e-06
+        }
+      ],
+      "seconds": 27.61662589997286,
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_gpu_mb": 691.62890625,
+      "frames_web": [],
+      "content_name": "戴珍珠耳环的少女",
+      "style_name": "神奈川冲浪里",
+      "extra_style_name": null
+    },
+    {
+      "stage": "gallery",
+      "label": "tuebingen_kandinsky",
+      "content_id": "tuebingen",
+      "style_id": "kandinsky",
+      "extra_style_id": null,
+      "mix_lambda": null,
+      "out": "assets/img/results/gallery/tuebingen_kandinsky.jpg",
+      "config": {
+        "content_layer": "relu4_2",
+        "style_layers": [
+          "relu1_1",
+          "relu2_1",
+          "relu3_1",
+          "relu4_1",
+          "relu5_1"
+        ],
+        "content_weight": 1.0,
+        "style_weight": 500000.0,
+        "iterations": 300,
+        "optimizer": "lbfgs",
+        "learning_rate": 0.02,
+        "seed": 0,
+        "init": "content",
+        "image_size": [
+          480,
+          360
+        ],
+        "style_size": null,
+        "print_every": 50,
+        "preserve_color": false,
+        "device": "auto"
+      },
+      "final": {
+        "step": 300,
+        "total": 8.351303100585938,
+        "content": 4.5809125900268555,
+        "style": 7.540782007708913e-06
+      },
+      "loss_history": [
+        {
+          "step": 1,
+          "total": 71.9854965209961,
+          "content": 0.3603275418281555,
+          "style": 0.00014325033407658339
+        },
+        {
+          "step": 50,
+          "total": 10.299174308776855,
+          "content": 5.262027740478516,
+          "style": 1.0074292731587775e-05
+        },
+        {
+          "step": 100,
+          "total": 9.160531997680664,
+          "content": 4.901649475097656,
+          "style": 8.51776530907955e-06
+        },
+        {
+          "step": 150,
+          "total": 8.806063652038574,
+          "content": 4.756911754608154,
+          "style": 8.09830362413777e-06
+        },
+        {
+          "step": 200,
+          "total": 8.596128463745117,
+          "content": 4.6829047203063965,
+          "style": 7.826448381820228e-06
+        },
+        {
+          "step": 250,
+          "total": 8.450628280639648,
+          "content": 4.623224258422852,
+          "style": 7.654808541701641e-06
+        },
+        {
+          "step": 300,
+          "total": 8.351303100585938,
+          "content": 4.5809125900268555,
+          "style": 7.540782007708913e-06
+        }
+      ],
+      "seconds": 31.383006000018213,
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_gpu_mb": 692.50048828125,
+      "frames_web": [],
+      "content_name": "图宾根内卡河畔",
+      "style_name": "构成第八号",
+      "extra_style_name": null
+    },
+    {
+      "stage": "gallery",
+      "label": "tuebingen_scream",
+      "content_id": "tuebingen",
+      "style_id": "scream",
+      "extra_style_id": null,
+      "mix_lambda": null,
+      "out": "assets/img/results/gallery/tuebingen_scream.jpg",
+      "config": {
+        "content_layer": "relu4_2",
+        "style_layers": [
+          "relu1_1",
+          "relu2_1",
+          "relu3_1",
+          "relu4_1",
+          "relu5_1"
+        ],
+        "content_weight": 1.0,
+        "style_weight": 500000.0,
+        "iterations": 300,
+        "optimizer": "lbfgs",
+        "learning_rate": 0.02,
+        "seed": 0,
+        "init": "content",
+        "image_size": [
+          480,
+          360
+        ],
+        "style_size": null,
+        "print_every": 50,
+        "preserve_color": false,
+        "device": "auto"
+      },
+      "final": {
+        "step": 300,
+        "total": 3.324582099914551,
+        "content": 1.6281843185424805,
+        "style": 3.3927958611457143e-06
+      },
+      "loss_history": [
+        {
+          "step": 1,
+          "total": 33.71677780151367,
+          "content": 0.12084316462278366,
+          "style": 6.719186785630882e-05
+        },
+        {
+          "step": 50,
+          "total": 4.339099884033203,
+          "content": 1.880068302154541,
+          "style": 4.918063496006653e-06
+        },
+        {
+          "step": 100,
+          "total": 3.764075994491577,
+          "content": 1.7267100811004639,
+          "style": 4.0747318053036e-06
+        },
+        {
+          "step": 150,
+          "total": 3.56005859375,
+          "content": 1.678659200668335,
+          "style": 3.762798996831407e-06
+        },
+        {
+          "step": 200,
+          "total": 3.446155548095703,
+          "content": 1.6548097133636475,
+          "style": 3.582691761039314e-06
+        },
+        {
+          "step": 250,
+          "total": 3.371364116668701,
+          "content": 1.6386138200759888,
+          "style": 3.465500867605442e-06
+        },
+        {
+          "step": 300,
+          "total": 3.324582099914551,
+          "content": 1.6281843185424805,
+          "style": 3.3927958611457143e-06
+        }
+      ],
+      "seconds": 24.308952799998224,
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_gpu_mb": 691.5703125,
+      "frames_web": [],
+      "content_name": "图宾根内卡河畔",
+      "style_name": "呐喊",
+      "extra_style_name": null
+    },
+    {
+      "stage": "gallery",
+      "label": "tuebingen_starry",
+      "content_id": "tuebingen",
+      "style_id": "starry",
+      "extra_style_id": null,
+      "mix_lambda": null,
+      "out": "assets/img/results/gallery/tuebingen_starry.jpg",
+      "config": {
+        "content_layer": "relu4_2",
+        "style_layers": [
+          "relu1_1",
+          "relu2_1",
+          "relu3_1",
+          "relu4_1",
+          "relu5_1"
+        ],
+        "content_weight": 1.0,
+        "style_weight": 500000.0,
+        "iterations": 300,
+        "optimizer": "lbfgs",
+        "learning_rate": 0.02,
+        "seed": 0,
+        "init": "content",
+        "image_size": [
+          480,
+          360
+        ],
+        "style_size": null,
+        "print_every": 50,
+        "preserve_color": false,
+        "device": "auto"
+      },
+      "final": {
+        "step": 300,
+        "total": 2.7906112670898438,
+        "content": 1.431628704071045,
+        "style": 2.71796534434543e-06
+      },
+      "loss_history": [
+        {
+          "step": 1,
+          "total": 22.324087142944336,
+          "content": 0.2065131813287735,
+          "style": 4.423514837981202e-05
+        },
+        {
+          "step": 50,
+          "total": 3.638956069946289,
+          "content": 1.7281651496887207,
+          "style": 3.821582140517421e-06
+        },
+        {
+          "step": 100,
+          "total": 3.085573673248291,
+          "content": 1.5673054456710815,
+          "style": 3.036536782019539e-06
+        },
+        {
+          "step": 150,
+          "total": 2.926518678665161,
+          "content": 1.4996964931488037,
+          "style": 2.8536444460769417e-06
+        },
+        {
+          "step": 200,
+          "total": 2.858142852783203,
+          "content": 1.4645514488220215,
+          "style": 2.787183120744885e-06
+        },
+        {
+          "step": 250,
+          "total": 2.817967414855957,
+          "content": 1.4449608325958252,
+          "style": 2.74601302407973e-06
+        },
+        {
+          "step": 300,
+          "total": 2.7906112670898438,
+          "content": 1.431628704071045,
+          "style": 2.71796534434543e-06
+        }
+      ],
+      "seconds": 23.912292400025763,
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_gpu_mb": 693.3828125,
+      "frames_web": [],
+      "content_name": "图宾根内卡河畔",
+      "style_name": "星夜",
+      "extra_style_name": null
+    },
+    {
+      "stage": "gallery",
+      "label": "tuebingen_wave",
+      "content_id": "tuebingen",
+      "style_id": "wave",
+      "extra_style_id": null,
+      "mix_lambda": null,
+      "out": "assets/img/results/gallery/tuebingen_wave.jpg",
+      "config": {
+        "content_layer": "relu4_2",
+        "style_layers": [
+          "relu1_1",
+          "relu2_1",
+          "relu3_1",
+          "relu4_1",
+          "relu5_1"
+        ],
+        "content_weight": 1.0,
+        "style_weight": 500000.0,
+        "iterations": 300,
+        "optimizer": "lbfgs",
+        "learning_rate": 0.02,
+        "seed": 0,
+        "init": "content",
+        "image_size": [
+          480,
+          360
+        ],
+        "style_size": null,
+        "print_every": 50,
+        "preserve_color": false,
+        "device": "auto"
+      },
+      "final": {
+        "step": 300,
+        "total": 3.986145496368408,
+        "content": 1.9710949659347534,
+        "style": 4.0301015360455494e-06
+      },
+      "loss_history": [
+        {
+          "step": 1,
+          "total": 29.87171173095703,
+          "content": 0.10237967222929001,
+          "style": 5.953866639174521e-05
+        },
+        {
+          "step": 50,
+          "total": 4.934286594390869,
+          "content": 2.3161685466766357,
+          "style": 5.236236120254034e-06
+        },
+        {
+          "step": 100,
+          "total": 4.366951942443848,
+          "content": 2.1131415367126465,
+          "style": 4.507620815275004e-06
+        },
+        {
+          "step": 150,
+          "total": 4.165118217468262,
+          "content": 2.04259991645813,
+          "style": 4.245036961947335e-06
+        },
+        {
+          "step": 200,
+          "total": 4.077053070068359,
+          "content": 2.006659746170044,
+          "style": 4.140787041251315e-06
+        },
+        {
+          "step": 250,
+          "total": 4.0246124267578125,
+          "content": 1.9857755899429321,
+          "style": 4.077674020663835e-06
+        },
+        {
+          "step": 300,
+          "total": 3.986145496368408,
+          "content": 1.9710949659347534,
+          "style": 4.0301015360455494e-06
+        }
+      ],
+      "seconds": 28.798627300013322,
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_gpu_mb": 693.38330078125,
+      "frames_web": [],
+      "content_name": "图宾根内卡河畔",
+      "style_name": "神奈川冲浪里",
+      "extra_style_name": null
+    },
+    {
+      "stage": "trace",
+      "label": "tuebingen_starry",
+      "content_id": "tuebingen",
+      "style_id": "starry",
+      "extra_style_id": null,
+      "mix_lambda": null,
+      "out": "assets/img/results/trace/tuebingen_starry_300.jpg",
+      "config": {
+        "content_layer": "relu4_2",
+        "style_layers": [
+          "relu1_1",
+          "relu2_1",
+          "relu3_1",
+          "relu4_1",
+          "relu5_1"
+        ],
+        "content_weight": 1.0,
+        "style_weight": 500000.0,
+        "iterations": 300,
+        "optimizer": "lbfgs",
+        "learning_rate": 0.02,
+        "seed": 0,
+        "init": "content",
+        "image_size": [
+          480,
+          360
+        ],
+        "style_size": null,
+        "print_every": 5,
+        "preserve_color": false,
+        "device": "auto"
+      },
+      "final": {
+        "step": 300,
+        "total": 2.7936153411865234,
+        "content": 1.4385380744934082,
+        "style": 2.710154603846604e-06
+      },
+      "loss_history": [
+        {
+          "step": 1,
+          "total": 22.324111938476562,
+          "content": 0.20651084184646606,
+          "style": 4.4235202949494123e-05
+        },
+        {
+          "step": 5,
+          "total": 10.986620903015137,
+          "content": 3.8732688426971436,
+          "style": 1.4226703569875099e-05
+        },
+        {
+          "step": 10,
+          "total": 6.890380859375,
+          "content": 2.661118268966675,
+          "style": 8.45852537167957e-06
+        },
+        {
+          "step": 15,
+          "total": 5.635303974151611,
+          "content": 2.213926076889038,
+          "style": 6.8427557380346116e-06
+        },
+        {
+          "step": 20,
+          "total": 4.998898983001709,
+          "content": 2.094900608062744,
+          "style": 5.807996785733849e-06
+        },
+        {
+          "step": 25,
+          "total": 4.57810640335083,
+          "content": 1.95359206199646,
+          "style": 5.249028617981821e-06
+        },
+        {
+          "step": 30,
+          "total": 4.283023834228516,
+          "content": 1.919228196144104,
+          "style": 4.7275912038458046e-06
+        },
+        {
+          "step": 35,
+          "total": 4.07041597366333,
+          "content": 1.8529038429260254,
+          "style": 4.435024038684787e-06
+        },
+        {
+          "step": 40,
+          "total": 3.893242597579956,
+          "content": 1.8216240406036377,
+          "style": 4.143237219977891e-06
+        },
+        {
+          "step": 45,
+          "total": 3.751828193664551,
+          "content": 1.7721292972564697,
+          "style": 3.959397872677073e-06
+        },
+        {
+          "step": 50,
+          "total": 3.640195369720459,
+          "content": 1.745943307876587,
+          "style": 3.7885038182139397e-06
+        },
+        {
+          "step": 55,
+          "total": 3.540607213973999,
+          "content": 1.713754653930664,
+          "style": 3.653705107353744e-06
+        },
+        {
+          "step": 60,
+          "total": 3.4620327949523926,
+          "content": 1.6918259859085083,
+          "style": 3.5404134450800484e-06
+        },
+        {
+          "step": 65,
+          "total": 3.3868248462677,
+          "content": 1.6680041551589966,
+          "style": 3.4376414532744093e-06
+        },
+        {
+          "step": 70,
+          "total": 3.327528953552246,
+          "content": 1.6596505641937256,
+          "style": 3.3357571282977005e-06
+        },
+        {
+          "step": 75,
+          "total": 3.2706639766693115,
+          "content": 1.637763500213623,
+          "style": 3.265800842200406e-06
+        },
+        {
+          "step": 80,
+          "total": 3.2262611389160156,
+          "content": 1.6269464492797852,
+          "style": 3.1986296562536154e-06
+        },
+        {
+          "step": 85,
+          "total": 3.1823019981384277,
+          "content": 1.6067930459976196,
+          "style": 3.151017835989478e-06
+        },
+        {
+          "step": 90,
+          "total": 3.146883487701416,
+          "content": 1.602421522140503,
+          "style": 3.0889241315890104e-06
+        },
+        {
+          "step": 95,
+          "total": 3.1141085624694824,
+          "content": 1.5856682062149048,
+          "style": 3.056880586882471e-06
+        },
+        {
+          "step": 100,
+          "total": 3.0864815711975098,
+          "content": 1.5792317390441895,
+          "style": 3.0144997253955808e-06
+        },
+        {
+          "step": 105,
+          "total": 3.060971736907959,
+          "content": 1.56504225730896,
+          "style": 2.991858991663321e-06
+        },
+        {
+          "step": 110,
+          "total": 3.0392138957977295,
+          "content": 1.5599913597106934,
+          "style": 2.9584450658148853e-06
+        },
+        {
+          "step": 115,
+          "total": 3.018399715423584,
+          "content": 1.5489994287490845,
+          "style": 2.938800889751292e-06
+        },
+        {
+          "step": 120,
+          "total": 3.0016932487487793,
+          "content": 1.5440762042999268,
+          "style": 2.9152340630389517e-06
+        },
+        {
+          "step": 125,
+          "total": 2.9857301712036133,
+          "content": 1.5358152389526367,
+          "style": 2.8998299512750236e-06
+        },
+        {
+          "step": 130,
+          "total": 2.9719300270080566,
+          "content": 1.52731192111969,
+          "style": 2.8892361569887726e-06
+        },
+        {
+          "step": 135,
+          "total": 2.958996295928955,
+          "content": 1.5221391916275024,
+          "style": 2.873714265660965e-06
+        },
+        {
+          "step": 140,
+          "total": 2.9473514556884766,
+          "content": 1.5154861211776733,
+          "style": 2.863730514945928e-06
+        },
+        {
+          "step": 145,
+          "total": 2.937206745147705,
+          "content": 1.511763572692871,
+          "style": 2.85088617602014e-06
+        },
+        {
+          "step": 150,
+          "total": 2.9274978637695312,
+          "content": 1.5075130462646484,
+          "style": 2.839969283741084e-06
+        },
+        {
+          "step": 155,
+          "total": 2.918670177459717,
+          "content": 1.5018813610076904,
+          "style": 2.8335773549770238e-06
+        },
+        {
+          "step": 160,
+          "total": 2.910454034805298,
+          "content": 1.4990993738174438,
+          "style": 2.822709348038188e-06
+        },
+        {
+          "step": 165,
+          "total": 2.902721881866455,
+          "content": 1.495834231376648,
+          "style": 2.8137751542089973e-06
+        },
+        {
+          "step": 170,
+          "total": 2.895467758178711,
+          "content": 1.4901267290115356,
+          "style": 2.810682190101943e-06
+        },
+        {
+          "step": 175,
+          "total": 2.8886895179748535,
+          "content": 1.4873994588851929,
+          "style": 2.8025804112985497e-06
+        },
+        {
+          "step": 180,
+          "total": 2.882305383682251,
+          "content": 1.4844335317611694,
+          "style": 2.7957437396253226e-06
+        },
+        {
+          "step": 185,
+          "total": 2.8762621879577637,
+          "content": 1.4832338094711304,
+          "style": 2.786056711556739e-06
+        },
+        {
+          "step": 190,
+          "total": 2.87038516998291,
+          "content": 1.4773610830307007,
+          "style": 2.7860482987307478e-06
+        },
+        {
+          "step": 195,
+          "total": 2.865011215209961,
+          "content": 1.4755992889404297,
+          "style": 2.77882395494089e-06
+        },
+        {
+          "step": 200,
+          "total": 2.8598291873931885,
+          "content": 1.4728591442108154,
+          "style": 2.7739401957660448e-06
+        },
+        {
+          "step": 205,
+          "total": 2.8548824787139893,
+          "content": 1.4698365926742554,
+          "style": 2.7700916689354926e-06
+        },
+        {
+          "step": 210,
+          "total": 2.8503541946411133,
+          "content": 1.467637300491333,
+          "style": 2.765433464446687e-06
+        },
+        {
+          "step": 215,
+          "total": 2.845874071121216,
+          "content": 1.4651082754135132,
+          "style": 2.761531504802406e-06
+        },
+        {
+          "step": 220,
+          "total": 2.8417882919311523,
+          "content": 1.4641317129135132,
+          "style": 2.755313062152709e-06
+        },
+        {
+          "step": 225,
+          "total": 2.8377513885498047,
+          "content": 1.4606654644012451,
+          "style": 2.7541718736756593e-06
+        },
+        {
+          "step": 230,
+          "total": 2.8340024948120117,
+          "content": 1.4585379362106323,
+          "style": 2.7509292976901634e-06
+        },
+        {
+          "step": 235,
+          "total": 2.830320358276367,
+          "content": 1.4578192234039307,
+          "style": 2.745002120718709e-06
+        },
+        {
+          "step": 240,
+          "total": 2.826690196990967,
+          "content": 1.4552463293075562,
+          "style": 2.742887545537087e-06
+        },
+        {
+          "step": 245,
+          "total": 2.8234920501708984,
+          "content": 1.4540444612503052,
+          "style": 2.7388950911699794e-06
+        },
+        {
+          "step": 250,
+          "total": 2.8202900886535645,
+          "content": 1.4521715641021729,
+          "style": 2.7362373202777235e-06
+        },
+        {
+          "step": 255,
+          "total": 2.8171651363372803,
+          "content": 1.4496649503707886,
+          "style": 2.7350004074833123e-06
+        },
+        {
+          "step": 260,
+          "total": 2.814119815826416,
+          "content": 1.4494346380233765,
+          "style": 2.729370635279338e-06
+        },
+        {
+          "step": 265,
+          "total": 2.811326503753662,
+          "content": 1.4482423067092896,
+          "style": 2.726168531808071e-06
+        },
+        {
+          "step": 270,
+          "total": 2.8084964752197266,
+          "content": 1.446311354637146,
+          "style": 2.7243702334089903e-06
+        },
+        {
+          "step": 275,
+          "total": 2.805682420730591,
+          "content": 1.4445945024490356,
+          "style": 2.7221758500672877e-06
+        },
+        {
+          "step": 280,
+          "total": 2.803433418273926,
+          "content": 1.4439892768859863,
+          "style": 2.7188880267203785e-06
+        },
+        {
+          "step": 285,
+          "total": 2.800734519958496,
+          "content": 1.442612886428833,
+          "style": 2.7162434435012983e-06
+        },
+        {
+          "step": 290,
+          "total": 2.7981653213500977,
+          "content": 1.4403557777404785,
+          "style": 2.7156193027622066e-06
+        },
+        {
+          "step": 295,
+          "total": 2.795835494995117,
+          "content": 1.4399640560150146,
+          "style": 2.711742808969575e-06
+        },
+        {
+          "step": 300,
+          "total": 2.7936153411865234,
+          "content": 1.4385380744934082,
+          "style": 2.710154603846604e-06
+        }
+      ],
+      "seconds": 24.800396899983753,
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_gpu_mb": 694.7841796875,
+      "frames_web": [
+        "assets/img/results/trace/frames/step_0001.jpg",
+        "assets/img/results/trace/frames/step_0005.jpg",
+        "assets/img/results/trace/frames/step_0020.jpg",
+        "assets/img/results/trace/frames/step_0050.jpg",
+        "assets/img/results/trace/frames/step_0100.jpg",
+        "assets/img/results/trace/frames/step_0200.jpg",
+        "assets/img/results/trace/frames/step_0300.jpg"
+      ],
+      "content_name": "图宾根内卡河畔",
+      "style_name": "星夜",
+      "extra_style_name": null,
+      "capture_dir": "assets/img/results/trace/frames"
+    },
+    {
+      "stage": "weights",
+      "label": "1e4",
+      "content_id": "tuebingen",
+      "style_id": "starry",
+      "extra_style_id": null,
+      "mix_lambda": null,
+      "out": "assets/img/results/weights/beta_1e4.jpg",
+      "config": {
+        "content_layer": "relu4_2",
+        "style_layers": [
+          "relu1_1",
+          "relu2_1",
+          "relu3_1",
+          "relu4_1",
+          "relu5_1"
+        ],
+        "content_weight": 1.0,
+        "style_weight": 10000.0,
+        "iterations": 300,
+        "optimizer": "lbfgs",
+        "learning_rate": 0.02,
+        "seed": 0,
+        "init": "content",
+        "image_size": [
+          480,
+          360
+        ],
+        "style_size": null,
+        "print_every": 50,
+        "preserve_color": false,
+        "device": "auto"
+      },
+      "final": {
+        "step": 300,
+        "total": 0.25371766090393066,
+        "content": 0.04251883924007416,
+        "style": 2.111988032993395e-05
+      },
+      "loss_history": [
+        {
+          "step": 1,
+          "total": 0.5681307911872864,
+          "content": 0.07969188690185547,
+          "style": 4.884388908976689e-05
+        },
+        {
+          "step": 50,
+          "total": 0.395771324634552,
+          "content": 0.04551217705011368,
+          "style": 3.502591425785795e-05
+        },
+        {
+          "step": 100,
+          "total": 0.3374295234680176,
+          "content": 0.0483393520116806,
+          "style": 2.8909018510603346e-05
+        },
+        {
+          "step": 150,
+          "total": 0.3042227029800415,
+          "content": 0.0469973050057888,
+          "style": 2.5722538339323364e-05
+        },
+        {
+          "step": 200,
+          "total": 0.28168785572052,
+          "content": 0.04530540481209755,
+          "style": 2.3638245693291537e-05
+        },
+        {
+          "step": 250,
+          "total": 0.26579567790031433,
+          "content": 0.04380824416875839,
+          "style": 2.2198742954060435e-05
+        },
+        {
+          "step": 300,
+          "total": 0.25371766090393066,
+          "content": 0.04251883924007416,
+          "style": 2.111988032993395e-05
+        }
+      ],
+      "seconds": 23.934545700030867,
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_gpu_mb": 692.7822265625,
+      "frames_web": [],
+      "content_name": "图宾根内卡河畔",
+      "style_name": "星夜",
+      "extra_style_name": null
+    },
+    {
+      "stage": "weights",
+      "label": "1e5",
+      "content_id": "tuebingen",
+      "style_id": "starry",
+      "extra_style_id": null,
+      "mix_lambda": null,
+      "out": "assets/img/results/weights/beta_1e5.jpg",
+      "config": {
+        "content_layer": "relu4_2",
+        "style_layers": [
+          "relu1_1",
+          "relu2_1",
+          "relu3_1",
+          "relu4_1",
+          "relu5_1"
+        ],
+        "content_weight": 1.0,
+        "style_weight": 100000.0,
+        "iterations": 300,
+        "optimizer": "lbfgs",
+        "learning_rate": 0.02,
+        "seed": 0,
+        "init": "content",
+        "image_size": [
+          480,
+          360
+        ],
+        "style_size": null,
+        "print_every": 50,
+        "preserve_color": false,
+        "device": "auto"
+      },
+      "final": {
+        "step": 300,
+        "total": 1.1200573444366455,
+        "content": 0.35320281982421875,
+        "style": 7.66854554967722e-06
+      },
+      "loss_history": [
+        {
+          "step": 1,
+          "total": 4.894498825073242,
+          "content": 0.0774599090218544,
+          "style": 4.817039007321e-05
+        },
+        {
+          "step": 50,
+          "total": 1.652600646018982,
+          "content": 0.4944833815097809,
+          "style": 1.158117265731562e-05
+        },
+        {
+          "step": 100,
+          "total": 1.3561581373214722,
+          "content": 0.42765820026397705,
+          "style": 9.284999578085262e-06
+        },
+        {
+          "step": 150,
+          "total": 1.2413088083267212,
+          "content": 0.38882261514663696,
+          "style": 8.524862096237484e-06
+        },
+        {
+          "step": 200,
+          "total": 1.1811071634292603,
+          "content": 0.37028923630714417,
+          "style": 8.10817891760962e-06
+        },
+        {
+          "step": 250,
+          "total": 1.1433994770050049,
+          "content": 0.3610460162162781,
+          "style": 7.823534360795747e-06
+        },
+        {
+          "step": 300,
+          "total": 1.1200573444366455,
+          "content": 0.35320281982421875,
+          "style": 7.66854554967722e-06
+        }
+      ],
+      "seconds": 23.85992149997037,
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_gpu_mb": 693.3828125,
+      "frames_web": [],
+      "content_name": "图宾根内卡河畔",
+      "style_name": "星夜",
+      "extra_style_name": null
+    },
+    {
+      "stage": "weights",
+      "label": "2e6",
+      "content_id": "tuebingen",
+      "style_id": "starry",
+      "extra_style_id": null,
+      "mix_lambda": null,
+      "out": "assets/img/results/weights/beta_2e6.jpg",
+      "config": {
+        "content_layer": "relu4_2",
+        "style_layers": [
+          "relu1_1",
+          "relu2_1",
+          "relu3_1",
+          "relu4_1",
+          "relu5_1"
+        ],
+        "content_weight": 1.0,
+        "style_weight": 2000000.0,
+        "iterations": 300,
+        "optimizer": "lbfgs",
+        "learning_rate": 0.02,
+        "seed": 0,
+        "init": "content",
+        "image_size": [
+          480,
+          360
+        ],
+        "style_size": null,
+        "print_every": 50,
+        "preserve_color": false,
+        "device": "auto"
+      },
+      "final": {
+        "step": 300,
+        "total": 4.928988456726074,
+        "content": 3.18432354927063,
+        "style": 8.723324071979732e-07
+      },
+      "loss_history": [
+        {
+          "step": 1,
+          "total": 92.74402618408203,
+          "content": 0.1470802128314972,
+          "style": 4.629847171599977e-05
+        },
+        {
+          "step": 50,
+          "total": 6.554107189178467,
+          "content": 3.9889450073242188,
+          "style": 1.2825811381844687e-06
+        },
+        {
+          "step": 100,
+          "total": 5.409627914428711,
+          "content": 3.484369993209839,
+          "style": 9.626290875530685e-07
+        },
+        {
+          "step": 150,
+          "total": 5.1605544090271,
+          "content": 3.328115940093994,
+          "style": 9.162191645373241e-07
+        },
+        {
+          "step": 200,
+          "total": 5.043245315551758,
+          "content": 3.2553608417510986,
+          "style": 8.939422855291923e-07
+        },
+        {
+          "step": 250,
+          "total": 4.974483966827393,
+          "content": 3.212665557861328,
+          "style": 8.809092832962051e-07
+        },
+        {
+          "step": 300,
+          "total": 4.928988456726074,
+          "content": 3.18432354927063,
+          "style": 8.723324071979732e-07
+        }
+      ],
+      "seconds": 24.070287899987306,
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_gpu_mb": 693.3828125,
+      "frames_web": [],
+      "content_name": "图宾根内卡河畔",
+      "style_name": "星夜",
+      "extra_style_name": null
+    },
+    {
+      "stage": "weights",
+      "label": "5e5",
+      "content_id": "tuebingen",
+      "style_id": "starry",
+      "extra_style_id": null,
+      "mix_lambda": null,
+      "out": "assets/img/results/weights/beta_5e5.jpg",
+      "config": {
+        "content_layer": "relu4_2",
+        "style_layers": [
+          "relu1_1",
+          "relu2_1",
+          "relu3_1",
+          "relu4_1",
+          "relu5_1"
+        ],
+        "content_weight": 1.0,
+        "style_weight": 500000.0,
+        "iterations": 300,
+        "optimizer": "lbfgs",
+        "learning_rate": 0.02,
+        "seed": 0,
+        "init": "content",
+        "image_size": [
+          480,
+          360
+        ],
+        "style_size": null,
+        "print_every": 50,
+        "preserve_color": false,
+        "device": "auto"
+      },
+      "final": {
+        "step": 300,
+        "total": 2.7867431640625,
+        "content": 1.4324604272842407,
+        "style": 2.708565261855256e-06
+      },
+      "loss_history": [
+        {
+          "step": 1,
+          "total": 22.324111938476562,
+          "content": 0.20651312172412872,
+          "style": 4.4235199311515316e-05
+        },
+        {
+          "step": 50,
+          "total": 3.640470027923584,
+          "content": 1.7387040853500366,
+          "style": 3.803531626545009e-06
+        },
+        {
+          "step": 100,
+          "total": 3.083622694015503,
+          "content": 1.576051950454712,
+          "style": 3.015141601281357e-06
+        },
+        {
+          "step": 150,
+          "total": 2.9236345291137695,
+          "content": 1.5024805068969727,
+          "style": 2.8423078219930176e-06
+        },
+        {
+          "step": 200,
+          "total": 2.855266571044922,
+          "content": 1.4678572416305542,
+          "style": 2.774818995021633e-06
+        },
+        {
+          "step": 250,
+          "total": 2.8144402503967285,
+          "content": 1.4468307495117188,
+          "style": 2.7352191409590887e-06
+        },
+        {
+          "step": 300,
+          "total": 2.7867431640625,
+          "content": 1.4324604272842407,
+          "style": 2.708565261855256e-06
+        }
+      ],
+      "seconds": 23.945150700048544,
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_gpu_mb": 691.62890625,
+      "frames_web": [],
+      "content_name": "图宾根内卡河畔",
+      "style_name": "星夜",
+      "extra_style_name": null
+    },
+    {
+      "stage": "content_layers",
+      "label": "relu2_2",
+      "content_id": "tuebingen",
+      "style_id": "starry",
+      "extra_style_id": null,
+      "mix_lambda": null,
+      "out": "assets/img/results/content_layers/relu2_2.jpg",
+      "config": {
+        "content_layer": "relu2_2",
+        "style_layers": [
+          "relu1_1",
+          "relu2_1",
+          "relu3_1",
+          "relu4_1",
+          "relu5_1"
+        ],
+        "content_weight": 1.0,
+        "style_weight": 500000.0,
+        "iterations": 300,
+        "optimizer": "lbfgs",
+        "learning_rate": 0.02,
+        "seed": 0,
+        "init": "content",
+        "image_size": [
+          480,
+          360
+        ],
+        "style_size": null,
+        "print_every": 50,
+        "preserve_color": false,
+        "device": "auto"
+      },
+      "final": {
+        "step": 300,
+        "total": 1.6212245225906372,
+        "content": 1.2032290697097778,
+        "style": 8.359908747479494e-07
+      },
+      "loss_history": [
+        {
+          "step": 1,
+          "total": 22.32245635986328,
+          "content": 0.039615482091903687,
+          "style": 4.456568058230914e-05
+        },
+        {
+          "step": 50,
+          "total": 2.0034046173095703,
+          "content": 1.3934638500213623,
+          "style": 1.2198814829389448e-06
+        },
+        {
+          "step": 100,
+          "total": 1.7366771697998047,
+          "content": 1.2802940607070923,
+          "style": 9.127662679020432e-07
+        },
+        {
+          "step": 150,
+          "total": 1.6758652925491333,
+          "content": 1.2404693365097046,
+          "style": 8.707918937034265e-07
+        },
+        {
+          "step": 200,
+          "total": 1.648388385772705,
+          "content": 1.2217206954956055,
+          "style": 8.533355071449478e-07
+        },
+        {
+          "step": 250,
+          "total": 1.6322077512741089,
+          "content": 1.2109836339950562,
+          "style": 8.424482302871183e-07
+        },
+        {
+          "step": 300,
+          "total": 1.6212245225906372,
+          "content": 1.2032290697097778,
+          "style": 8.359908747479494e-07
+        }
+      ],
+      "seconds": 24.208844500011764,
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_gpu_mb": 738.8603515625,
+      "frames_web": [],
+      "content_name": "图宾根内卡河畔",
+      "style_name": "星夜",
+      "extra_style_name": null
+    },
+    {
+      "stage": "content_layers",
+      "label": "relu3_2",
+      "content_id": "tuebingen",
+      "style_id": "starry",
+      "extra_style_id": null,
+      "mix_lambda": null,
+      "out": "assets/img/results/content_layers/relu3_2.jpg",
+      "config": {
+        "content_layer": "relu3_2",
+        "style_layers": [
+          "relu1_1",
+          "relu2_1",
+          "relu3_1",
+          "relu4_1",
+          "relu5_1"
+        ],
+        "content_weight": 1.0,
+        "style_weight": 500000.0,
+        "iterations": 300,
+        "optimizer": "lbfgs",
+        "learning_rate": 0.02,
+        "seed": 0,
+        "init": "content",
+        "image_size": [
+          480,
+          360
+        ],
+        "style_size": null,
+        "print_every": 50,
+        "preserve_color": false,
+        "device": "auto"
+      },
+      "final": {
+        "step": 300,
+        "total": 3.448972702026367,
+        "content": 2.3367443084716797,
+        "style": 2.224456466137781e-06
+      },
+      "loss_history": [
+        {
+          "step": 1,
+          "total": 22.778541564941406,
+          "content": 0.12700700759887695,
+          "style": 4.5303069782676175e-05
+        },
+        {
+          "step": 50,
+          "total": 4.130659103393555,
+          "content": 2.6590003967285156,
+          "style": 2.943317440440296e-06
+        },
+        {
+          "step": 100,
+          "total": 3.692852020263672,
+          "content": 2.4864115715026855,
+          "style": 2.4128810309775872e-06
+        },
+        {
+          "step": 150,
+          "total": 3.567474365234375,
+          "content": 2.416015148162842,
+          "style": 2.3029185740597313e-06
+        },
+        {
+          "step": 200,
+          "total": 3.5094966888427734,
+          "content": 2.3779091835021973,
+          "style": 2.2631752472079825e-06
+        },
+        {
+          "step": 250,
+          "total": 3.473702907562256,
+          "content": 2.353633165359497,
+          "style": 2.240139792775153e-06
+        },
+        {
+          "step": 300,
+          "total": 3.448972702026367,
+          "content": 2.3367443084716797,
+          "style": 2.224456466137781e-06
+        }
+      ],
+      "seconds": 24.002525400021113,
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_gpu_mb": 707.0771484375,
+      "frames_web": [],
+      "content_name": "图宾根内卡河畔",
+      "style_name": "星夜",
+      "extra_style_name": null
+    },
+    {
+      "stage": "content_layers",
+      "label": "relu4_2",
+      "content_id": "tuebingen",
+      "style_id": "starry",
+      "extra_style_id": null,
+      "mix_lambda": null,
+      "out": "assets/img/results/content_layers/relu4_2.jpg",
+      "config": {
+        "content_layer": "relu4_2",
+        "style_layers": [
+          "relu1_1",
+          "relu2_1",
+          "relu3_1",
+          "relu4_1",
+          "relu5_1"
+        ],
+        "content_weight": 1.0,
+        "style_weight": 500000.0,
+        "iterations": 300,
+        "optimizer": "lbfgs",
+        "learning_rate": 0.02,
+        "seed": 0,
+        "init": "content",
+        "image_size": [
+          480,
+          360
+        ],
+        "style_size": null,
+        "print_every": 50,
+        "preserve_color": false,
+        "device": "auto"
+      },
+      "final": {
+        "step": 300,
+        "total": 2.7885255813598633,
+        "content": 1.4271328449249268,
+        "style": 2.7227852115174755e-06
+      },
+      "loss_history": [
+        {
+          "step": 1,
+          "total": 22.324111938476562,
+          "content": 0.20651204884052277,
+          "style": 4.4235199311515316e-05
+        },
+        {
+          "step": 50,
+          "total": 3.6303458213806152,
+          "content": 1.7288079261779785,
+          "style": 3.8030757423257455e-06
+        },
+        {
+          "step": 100,
+          "total": 3.0821967124938965,
+          "content": 1.5695222616195679,
+          "style": 3.0253488603193546e-06
+        },
+        {
+          "step": 150,
+          "total": 2.9251866340637207,
+          "content": 1.497135877609253,
+          "style": 2.8561014460137812e-06
+        },
+        {
+          "step": 200,
+          "total": 2.8574037551879883,
+          "content": 1.462573766708374,
+          "style": 2.7896601295651635e-06
+        },
+        {
+          "step": 250,
+          "total": 2.816222906112671,
+          "content": 1.4404845237731934,
+          "style": 2.7514768135006307e-06
+        },
+        {
+          "step": 300,
+          "total": 2.7885255813598633,
+          "content": 1.4271328449249268,
+          "style": 2.7227852115174755e-06
+        }
+      ],
+      "seconds": 23.92914700001711,
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_gpu_mb": 693.3828125,
+      "frames_web": [],
+      "content_name": "图宾根内卡河畔",
+      "style_name": "星夜",
+      "extra_style_name": null
+    },
+    {
+      "stage": "content_layers",
+      "label": "relu5_2",
+      "content_id": "tuebingen",
+      "style_id": "starry",
+      "extra_style_id": null,
+      "mix_lambda": null,
+      "out": "assets/img/results/content_layers/relu5_2.jpg",
+      "config": {
+        "content_layer": "relu5_2",
+        "style_layers": [
+          "relu1_1",
+          "relu2_1",
+          "relu3_1",
+          "relu4_1",
+          "relu5_1"
+        ],
+        "content_weight": 1.0,
+        "style_weight": 500000.0,
+        "iterations": 300,
+        "optimizer": "lbfgs",
+        "learning_rate": 0.02,
+        "seed": 0,
+        "init": "content",
+        "image_size": [
+          480,
+          360
+        ],
+        "style_size": null,
+        "print_every": 50,
+        "preserve_color": false,
+        "device": "auto"
+      },
+      "final": {
+        "step": 300,
+        "total": 0.6217536926269531,
+        "content": 0.24467363953590393,
+        "style": 7.541600552940508e-07
+      },
+      "loss_history": [
+        {
+          "step": 1,
+          "total": 23.36330795288086,
+          "content": 0.024378640577197075,
+          "style": 4.6677861973876134e-05
+        },
+        {
+          "step": 50,
+          "total": 1.1088587045669556,
+          "content": 0.3647299110889435,
+          "style": 1.4882576806485304e-06
+        },
+        {
+          "step": 100,
+          "total": 0.7516858577728271,
+          "content": 0.2912275195121765,
+          "style": 9.209165909851436e-07
+        },
+        {
+          "step": 150,
+          "total": 0.6807188987731934,
+          "content": 0.2680142819881439,
+          "style": 8.254091881099157e-07
+        },
+        {
+          "step": 200,
+          "total": 0.6508934497833252,
+          "content": 0.2557916045188904,
+          "style": 7.902036713858251e-07
+        },
+        {
+          "step": 250,
+          "total": 0.6336995959281921,
+          "content": 0.24967212975025177,
+          "style": 7.680549174438056e-07
+        },
+        {
+          "step": 300,
+          "total": 0.6217536926269531,
+          "content": 0.24467363953590393,
+          "style": 7.541600552940508e-07
+        }
+      ],
+      "seconds": 24.060411100042984,
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_gpu_mb": 687.6884765625,
+      "frames_web": [],
+      "content_name": "图宾根内卡河畔",
+      "style_name": "星夜",
+      "extra_style_name": null
+    },
+    {
+      "stage": "style_layers",
+      "label": "all",
+      "content_id": "tuebingen",
+      "style_id": "starry",
+      "extra_style_id": null,
+      "mix_lambda": null,
+      "out": "assets/img/results/style_layers/all.jpg",
+      "config": {
+        "content_layer": "relu4_2",
+        "style_layers": [
+          "relu1_1",
+          "relu2_1",
+          "relu3_1",
+          "relu4_1",
+          "relu5_1"
+        ],
+        "content_weight": 1.0,
+        "style_weight": 500000.0,
+        "iterations": 300,
+        "optimizer": "lbfgs",
+        "learning_rate": 0.02,
+        "seed": 0,
+        "init": "content",
+        "image_size": [
+          480,
+          360
+        ],
+        "style_size": null,
+        "print_every": 50,
+        "preserve_color": false,
+        "device": "auto"
+      },
+      "final": {
+        "step": 300,
+        "total": 2.789714813232422,
+        "content": 1.4379456043243408,
+        "style": 2.7035387120122323e-06
+      },
+      "loss_history": [
+        {
+          "step": 1,
+          "total": 22.32411003112793,
+          "content": 0.20651087164878845,
+          "style": 4.4235199311515316e-05
+        },
+        {
+          "step": 50,
+          "total": 3.6308465003967285,
+          "content": 1.7411901950836182,
+          "style": 3.7793129195051733e-06
+        },
+        {
+          "step": 100,
+          "total": 3.087705135345459,
+          "content": 1.5767210721969604,
+          "style": 3.0219682685128646e-06
+        },
+        {
+          "step": 150,
+          "total": 2.927323818206787,
+          "content": 1.508107304573059,
+          "style": 2.838432919816114e-06
+        },
+        {
+          "step": 200,
+          "total": 2.8571784496307373,
+          "content": 1.4725842475891113,
+          "style": 2.7691883133229567e-06
+        },
+        {
+          "step": 250,
+          "total": 2.816269874572754,
+          "content": 1.4519456624984741,
+          "style": 2.7286487238598056e-06
+        },
+        {
+          "step": 300,
+          "total": 2.789714813232422,
+          "content": 1.4379456043243408,
+          "style": 2.7035387120122323e-06
+        }
+      ],
+      "seconds": 23.94723210000666,
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_gpu_mb": 693.3828125,
+      "frames_web": [],
+      "content_name": "图宾根内卡河畔",
+      "style_name": "星夜",
+      "extra_style_name": null
+    },
+    {
+      "stage": "style_layers",
+      "label": "deep",
+      "content_id": "tuebingen",
+      "style_id": "starry",
+      "extra_style_id": null,
+      "mix_lambda": null,
+      "out": "assets/img/results/style_layers/deep.jpg",
+      "config": {
+        "content_layer": "relu4_2",
+        "style_layers": [
+          "relu4_1",
+          "relu5_1"
+        ],
+        "content_weight": 1.0,
+        "style_weight": 500000.0,
+        "iterations": 300,
+        "optimizer": "lbfgs",
+        "learning_rate": 0.02,
+        "seed": 0,
+        "init": "content",
+        "image_size": [
+          480,
+          360
+        ],
+        "style_size": null,
+        "print_every": 50,
+        "preserve_color": false,
+        "device": "auto"
+      },
+      "final": {
+        "step": 300,
+        "total": 3.780837059020996,
+        "content": 2.2463877201080322,
+        "style": 3.068898422498023e-06
+      },
+      "loss_history": [
+        {
+          "step": 1,
+          "total": 18.15212631225586,
+          "content": 0.13320402801036835,
+          "style": 3.6037847166880965e-05
+        },
+        {
+          "step": 50,
+          "total": 4.30787992477417,
+          "content": 2.5471997261047363,
+          "style": 3.5213606679462828e-06
+        },
+        {
+          "step": 100,
+          "total": 4.0168609619140625,
+          "content": 2.390549659729004,
+          "style": 3.2526220365980407e-06
+        },
+        {
+          "step": 150,
+          "total": 3.9145283699035645,
+          "content": 2.3308959007263184,
+          "style": 3.1672650493419496e-06
+        },
+        {
+          "step": 200,
+          "total": 3.8509397506713867,
+          "content": 2.290595293045044,
+          "style": 3.120688916169456e-06
+        },
+        {
+          "step": 250,
+          "total": 3.8152308464050293,
+          "content": 2.266307830810547,
+          "style": 3.0978460472397273e-06
+        },
+        {
+          "step": 300,
+          "total": 3.780837059020996,
+          "content": 2.2463877201080322,
+          "style": 3.068898422498023e-06
+        }
+      ],
+      "seconds": 27.544932499993593,
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_gpu_mb": 598.3740234375,
+      "frames_web": [],
+      "content_name": "图宾根内卡河畔",
+      "style_name": "星夜",
+      "extra_style_name": null
+    },
+    {
+      "stage": "style_layers",
+      "label": "shallow",
+      "content_id": "tuebingen",
+      "style_id": "starry",
+      "extra_style_id": null,
+      "mix_lambda": null,
+      "out": "assets/img/results/style_layers/shallow.jpg",
+      "config": {
+        "content_layer": "relu4_2",
+        "style_layers": [
+          "relu1_1",
+          "relu2_1"
+        ],
+        "content_weight": 1.0,
+        "style_weight": 500000.0,
+        "iterations": 300,
+        "optimizer": "lbfgs",
+        "learning_rate": 0.02,
+        "seed": 0,
+        "init": "content",
+        "image_size": [
+          480,
+          360
+        ],
+        "style_size": null,
+        "print_every": 50,
+        "preserve_color": false,
+        "device": "auto"
+      },
+      "final": {
+        "step": 300,
+        "total": 0.08179306238889694,
+        "content": 0.041582781821489334,
+        "style": 8.042056265367137e-08
+      },
+      "loss_history": [
+        {
+          "step": 1,
+          "total": 11.760621070861816,
+          "content": 0.07028155028820038,
+          "style": 2.3380678612738848e-05
+        },
+        {
+          "step": 50,
+          "total": 0.5263123512268066,
+          "content": 0.22319909930229187,
+          "style": 6.062265924811072e-07
+        },
+        {
+          "step": 100,
+          "total": 0.21004486083984375,
+          "content": 0.09946782141923904,
+          "style": 2.2115406750344846e-07
+        },
+        {
+          "step": 150,
+          "total": 0.14379100501537323,
+          "content": 0.06816268712282181,
+          "style": 1.5125664276638418e-07
+        },
+        {
+          "step": 200,
+          "total": 0.11263345927000046,
+          "content": 0.05480940639972687,
+          "style": 1.1564810620257049e-07
+        },
+        {
+          "step": 250,
+          "total": 0.09424224495887756,
+          "content": 0.046792879700660706,
+          "style": 9.489872354606632e-08
+        },
+        {
+          "step": 300,
+          "total": 0.08179306238889694,
+          "content": 0.041582781821489334,
+          "style": 8.042056265367137e-08
+        }
+      ],
+      "seconds": 19.680030899995472,
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_gpu_mb": 618.6728515625,
+      "frames_web": [],
+      "content_name": "图宾根内卡河畔",
+      "style_name": "星夜",
+      "extra_style_name": null
+    },
+    {
+      "stage": "mix",
+      "label": "000",
+      "content_id": "tuebingen",
+      "style_id": "starry",
+      "extra_style_id": "wave",
+      "mix_lambda": 0.0,
+      "out": "assets/img/results/mix/mix_000.jpg",
+      "config": {
+        "content_layer": "relu4_2",
+        "style_layers": [
+          "relu1_1",
+          "relu2_1",
+          "relu3_1",
+          "relu4_1",
+          "relu5_1"
+        ],
+        "content_weight": 1.0,
+        "style_weight": 500000.0,
+        "iterations": 300,
+        "optimizer": "lbfgs",
+        "learning_rate": 0.02,
+        "seed": 0,
+        "init": "content",
+        "image_size": [
+          480,
+          360
+        ],
+        "style_size": null,
+        "print_every": 50,
+        "preserve_color": false,
+        "device": "auto"
+      },
+      "final": {
+        "step": 300,
+        "total": 2.791598081588745,
+        "content": 1.438531756401062,
+        "style": 2.7061325909016887e-06
+      },
+      "loss_history": [
+        {
+          "step": 1,
+          "total": 22.324113845825195,
+          "content": 0.20650698244571686,
+          "style": 4.4235213863430545e-05
+        },
+        {
+          "step": 50,
+          "total": 3.640303134918213,
+          "content": 1.7397572994232178,
+          "style": 3.801091679633828e-06
+        },
+        {
+          "step": 100,
+          "total": 3.085604667663574,
+          "content": 1.577728271484375,
+          "style": 3.0157527817209484e-06
+        },
+        {
+          "step": 150,
+          "total": 2.926332950592041,
+          "content": 1.5055596828460693,
+          "style": 2.841546802301309e-06
+        },
+        {
+          "step": 200,
+          "total": 2.8586010932922363,
+          "content": 1.472275733947754,
+          "style": 2.7726509870262817e-06
+        },
+        {
+          "step": 250,
+          "total": 2.818429946899414,
+          "content": 1.452589988708496,
+          "style": 2.731679614953464e-06
+        },
+        {
+          "step": 300,
+          "total": 2.791598081588745,
+          "content": 1.438531756401062,
+          "style": 2.7061325909016887e-06
+        }
+      ],
+      "seconds": 24.164070800004993,
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_gpu_mb": 691.345703125,
+      "frames_web": [],
+      "content_name": "图宾根内卡河畔",
+      "style_name": "星夜",
+      "extra_style_name": "神奈川冲浪里"
+    },
+    {
+      "stage": "mix",
+      "label": "025",
+      "content_id": "tuebingen",
+      "style_id": "starry",
+      "extra_style_id": "wave",
+      "mix_lambda": 0.25,
+      "out": "assets/img/results/mix/mix_025.jpg",
+      "config": {
+        "content_layer": "relu4_2",
+        "style_layers": [
+          "relu1_1",
+          "relu2_1",
+          "relu3_1",
+          "relu4_1",
+          "relu5_1"
+        ],
+        "content_weight": 1.0,
+        "style_weight": 500000.0,
+        "iterations": 300,
+        "optimizer": "lbfgs",
+        "learning_rate": 0.02,
+        "seed": 0,
+        "init": "content",
+        "image_size": [
+          480,
+          360
+        ],
+        "style_size": null,
+        "print_every": 50,
+        "preserve_color": false,
+        "device": "auto"
+      },
+      "final": {
+        "step": 300,
+        "total": 2.531836986541748,
+        "content": 1.252441644668579,
+        "style": 2.5587903564883163e-06
+      },
+      "loss_history": [
+        {
+          "step": 1,
+          "total": 19.177513122558594,
+          "content": 0.13778014481067657,
+          "style": 3.8079466321505606e-05
+        },
+        {
+          "step": 50,
+          "total": 3.244554042816162,
+          "content": 1.474812388420105,
+          "style": 3.5394834867474856e-06
+        },
+        {
+          "step": 100,
+          "total": 2.8172154426574707,
+          "content": 1.363112211227417,
+          "style": 2.9082066248520277e-06
+        },
+        {
+          "step": 150,
+          "total": 2.6701157093048096,
+          "content": 1.313398838043213,
+          "style": 2.7134337869938463e-06
+        },
+        {
+          "step": 200,
+          "total": 2.6020314693450928,
+          "content": 1.2819631099700928,
+          "style": 2.6401366994832642e-06
+        },
+        {
+          "step": 250,
+          "total": 2.5608584880828857,
+          "content": 1.265312671661377,
+          "style": 2.5910915155691328e-06
+        },
+        {
+          "step": 300,
+          "total": 2.531836986541748,
+          "content": 1.252441644668579,
+          "style": 2.5587903564883163e-06
+        }
+      ],
+      "seconds": 23.83270969998557,
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_gpu_mb": 693.3828125,
+      "frames_web": [],
+      "content_name": "图宾根内卡河畔",
+      "style_name": "星夜",
+      "extra_style_name": "神奈川冲浪里"
+    },
+    {
+      "stage": "mix",
+      "label": "050",
+      "content_id": "tuebingen",
+      "style_id": "starry",
+      "extra_style_id": "wave",
+      "mix_lambda": 0.5,
+      "out": "assets/img/results/mix/mix_050.jpg",
+      "config": {
+        "content_layer": "relu4_2",
+        "style_layers": [
+          "relu1_1",
+          "relu2_1",
+          "relu3_1",
+          "relu4_1",
+          "relu5_1"
+        ],
+        "content_weight": 1.0,
+        "style_weight": 500000.0,
+        "iterations": 300,
+        "optimizer": "lbfgs",
+        "learning_rate": 0.02,
+        "seed": 0,
+        "init": "content",
+        "image_size": [
+          480,
+          360
+        ],
+        "style_size": null,
+        "print_every": 50,
+        "preserve_color": false,
+        "device": "auto"
+      },
+      "final": {
+        "step": 300,
+        "total": 2.725780963897705,
+        "content": 1.3280154466629028,
+        "style": 2.7955309178651078e-06
+      },
+      "loss_history": [
+        {
+          "step": 1,
+          "total": 19.251211166381836,
+          "content": 0.1142447218298912,
+          "style": 3.8273934478638694e-05
+        },
+        {
+          "step": 50,
+          "total": 3.422431468963623,
+          "content": 1.5161513090133667,
+          "style": 3.8125604078231845e-06
+        },
+        {
+          "step": 100,
+          "total": 3.03877592086792,
+          "content": 1.4195739030838013,
+          "style": 3.238403678551549e-06
+        },
+        {
+          "step": 150,
+          "total": 2.888911247253418,
+          "content": 1.3815382719039917,
+          "style": 3.0147457437124103e-06
+        },
+        {
+          "step": 200,
+          "total": 2.8097352981567383,
+          "content": 1.3590363264083862,
+          "style": 2.90139792014088e-06
+        },
+        {
+          "step": 250,
+          "total": 2.759495258331299,
+          "content": 1.3407840728759766,
+          "style": 2.8374220164550934e-06
+        },
+        {
+          "step": 300,
+          "total": 2.725780963897705,
+          "content": 1.3280154466629028,
+          "style": 2.7955309178651078e-06
+        }
+      ],
+      "seconds": 24.084185599989723,
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_gpu_mb": 691.9462890625,
+      "frames_web": [],
+      "content_name": "图宾根内卡河畔",
+      "style_name": "星夜",
+      "extra_style_name": "神奈川冲浪里"
+    },
+    {
+      "stage": "mix",
+      "label": "075",
+      "content_id": "tuebingen",
+      "style_id": "starry",
+      "extra_style_id": "wave",
+      "mix_lambda": 0.75,
+      "out": "assets/img/results/mix/mix_075.jpg",
+      "config": {
+        "content_layer": "relu4_2",
+        "style_layers": [
+          "relu1_1",
+          "relu2_1",
+          "relu3_1",
+          "relu4_1",
+          "relu5_1"
+        ],
+        "content_weight": 1.0,
+        "style_weight": 500000.0,
+        "iterations": 300,
+        "optimizer": "lbfgs",
+        "learning_rate": 0.02,
+        "seed": 0,
+        "init": "content",
+        "image_size": [
+          480,
+          360
+        ],
+        "style_size": null,
+        "print_every": 50,
+        "preserve_color": false,
+        "device": "auto"
+      },
+      "final": {
+        "step": 300,
+        "total": 3.175992250442505,
+        "content": 1.5548222064971924,
+        "style": 3.2423401989944978e-06
+      },
+      "loss_history": [
+        {
+          "step": 1,
+          "total": 22.280080795288086,
+          "content": 0.1287061870098114,
+          "style": 4.4302749302005395e-05
+        },
+        {
+          "step": 50,
+          "total": 3.948965072631836,
+          "content": 1.8403382301330566,
+          "style": 4.2172537177975755e-06
+        },
+        {
+          "step": 100,
+          "total": 3.4965786933898926,
+          "content": 1.6794453859329224,
+          "style": 3.634266931840102e-06
+        },
+        {
+          "step": 150,
+          "total": 3.332502841949463,
+          "content": 1.6161456108093262,
+          "style": 3.4327147204749053e-06
+        },
+        {
+          "step": 200,
+          "total": 3.24552583694458,
+          "content": 1.5820120573043823,
+          "style": 3.327027798150084e-06
+        },
+        {
+          "step": 250,
+          "total": 3.2031078338623047,
+          "content": 1.5654014348983765,
+          "style": 3.275412836956093e-06
+        },
+        {
+          "step": 300,
+          "total": 3.175992250442505,
+          "content": 1.5548222064971924,
+          "style": 3.2423401989944978e-06
+        }
+      ],
+      "seconds": 26.55984240001999,
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_gpu_mb": 693.38330078125,
+      "frames_web": [],
+      "content_name": "图宾根内卡河畔",
+      "style_name": "星夜",
+      "extra_style_name": "神奈川冲浪里"
+    },
+    {
+      "stage": "mix",
+      "label": "100",
+      "content_id": "tuebingen",
+      "style_id": "starry",
+      "extra_style_id": "wave",
+      "mix_lambda": 1.0,
+      "out": "assets/img/results/mix/mix_100.jpg",
+      "config": {
+        "content_layer": "relu4_2",
+        "style_layers": [
+          "relu1_1",
+          "relu2_1",
+          "relu3_1",
+          "relu4_1",
+          "relu5_1"
+        ],
+        "content_weight": 1.0,
+        "style_weight": 500000.0,
+        "iterations": 300,
+        "optimizer": "lbfgs",
+        "learning_rate": 0.02,
+        "seed": 0,
+        "init": "content",
+        "image_size": [
+          480,
+          360
+        ],
+        "style_size": null,
+        "print_every": 50,
+        "preserve_color": false,
+        "device": "auto"
+      },
+      "final": {
+        "step": 300,
+        "total": 3.985121726989746,
+        "content": 1.9718135595321655,
+        "style": 4.0266163523483556e-06
+      },
+      "loss_history": [
+        {
+          "step": 1,
+          "total": 29.871814727783203,
+          "content": 0.10237796604633331,
+          "style": 5.953887011855841e-05
+        },
+        {
+          "step": 50,
+          "total": 4.950826644897461,
+          "content": 2.3219900131225586,
+          "style": 5.257673819869524e-06
+        },
+        {
+          "step": 100,
+          "total": 4.369128227233887,
+          "content": 2.11557674407959,
+          "style": 4.5071028580423445e-06
+        },
+        {
+          "step": 150,
+          "total": 4.163290023803711,
+          "content": 2.03778338432312,
+          "style": 4.251013251632685e-06
+        },
+        {
+          "step": 200,
+          "total": 4.077338218688965,
+          "content": 2.006943464279175,
+          "style": 4.14078976973542e-06
+        },
+        {
+          "step": 250,
+          "total": 4.023874282836914,
+          "content": 1.9874796867370605,
+          "style": 4.072789579367964e-06
+        },
+        {
+          "step": 300,
+          "total": 3.985121726989746,
+          "content": 1.9718135595321655,
+          "style": 4.0266163523483556e-06
+        }
+      ],
+      "seconds": 29.03448259999277,
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_gpu_mb": 692.78271484375,
+      "frames_web": [],
+      "content_name": "图宾根内卡河畔",
+      "style_name": "星夜",
+      "extra_style_name": "神奈川冲浪里"
+    }
+  ]
+}
