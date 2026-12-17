@@ -1,0 +1,92 @@
+{
+  "stage": "gallery",
+  "label": "tuebingen_wave",
+  "content_id": "tuebingen",
+  "style_id": "wave",
+  "extra_style_id": null,
+  "mix_lambda": null,
+  "out": "assets/img/results/gallery/tuebingen_wave.jpg",
+  "config": {
+    "content_layer": "relu4_2",
+    "style_layers": [
+      "relu1_1",
+      "relu2_1",
+      "relu3_1",
+      "relu4_1",
+      "relu5_1"
+    ],
+    "content_weight": 1.0,
+    "style_weight": 500000.0,
+    "iterations": 300,
+    "optimizer": "lbfgs",
+    "learning_rate": 0.02,
+    "seed": 0,
+    "init": "content",
+    "image_size": [
+      480,
+      360
+    ],
+    "style_size": null,
+    "print_every": 50,
+    "preserve_color": false,
+    "device": "auto"
+  },
+  "final": {
+    "step": 300,
+    "total": 3.986145496368408,
+    "content": 1.9710949659347534,
+    "style": 4.0301015360455494e-06
+  },
+  "loss_history": [
+    {
+      "step": 1,
+      "total": 29.87171173095703,
+      "content": 0.10237967222929001,
+      "style": 5.953866639174521e-05
+    },
+    {
+      "step": 50,
+      "total": 4.934286594390869,
+      "content": 2.3161685466766357,
+      "style": 5.236236120254034e-06
+    },
+    {
+      "step": 100,
+      "total": 4.366951942443848,
+      "content": 2.1131415367126465,
+      "style": 4.507620815275004e-06
+    },
+    {
+      "step": 150,
+      "total": 4.165118217468262,
+      "content": 2.04259991645813,
+      "style": 4.245036961947335e-06
+    },
+    {
+      "step": 200,
+      "total": 4.077053070068359,
+      "content": 2.006659746170044,
+      "style": 4.140787041251315e-06
+    },
+    {
+      "step": 250,
+      "total": 4.0246124267578125,
+      "content": 1.9857755899429321,
+      "style": 4.077674020663835e-06
+    },
+    {
+      "step": 300,
+      "total": 3.986145496368408,
+      "content": 1.9710949659347534,
+      "style": 4.0301015360455494e-06
+    }
+  ],
+  "seconds": 28.798627300013322,
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "peak_gpu_mb": 693.38330078125,
+  "frames_web": [],
+  "content_name": "图宾根内卡河畔",
+  "style_name": "神奈川冲浪里",
+  "extra_style_name": null
+}
