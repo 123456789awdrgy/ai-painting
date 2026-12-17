@@ -1,0 +1,92 @@
+{
+  "stage": "gallery",
+  "label": "pearl_kandinsky",
+  "content_id": "pearl",
+  "style_id": "kandinsky",
+  "extra_style_id": null,
+  "mix_lambda": null,
+  "out": "assets/img/results/gallery/pearl_kandinsky.jpg",
+  "config": {
+    "content_layer": "relu4_2",
+    "style_layers": [
+      "relu1_1",
+      "relu2_1",
+      "relu3_1",
+      "relu4_1",
+      "relu5_1"
+    ],
+    "content_weight": 1.0,
+    "style_weight": 500000.0,
+    "iterations": 300,
+    "optimizer": "lbfgs",
+    "learning_rate": 0.02,
+    "seed": 0,
+    "init": "content",
+    "image_size": [
+      480,
+      360
+    ],
+    "style_size": null,
+    "print_every": 50,
+    "preserve_color": false,
+    "device": "auto"
+  },
+  "final": {
+    "step": 300,
+    "total": 6.2369537353515625,
+    "content": 3.5577166080474854,
+    "style": 5.35847448190907e-06
+  },
+  "loss_history": [
+    {
+      "step": 1,
+      "total": 90.22949981689453,
+      "content": 2.3724377155303955,
+      "style": 0.00017571412899997085
+    },
+    {
+      "step": 50,
+      "total": 8.53439712524414,
+      "content": 4.316120624542236,
+      "style": 8.436551979684737e-06
+    },
+    {
+      "step": 100,
+      "total": 7.341710090637207,
+      "content": 3.949369192123413,
+      "style": 6.784682227589656e-06
+    },
+    {
+      "step": 150,
+      "total": 6.861367225646973,
+      "content": 3.7849905490875244,
+      "style": 6.152753485366702e-06
+    },
+    {
+      "step": 200,
+      "total": 6.592373847961426,
+      "content": 3.6839427947998047,
+      "style": 5.816862540086731e-06
+    },
+    {
+      "step": 250,
+      "total": 6.389832496643066,
+      "content": 3.6189424991607666,
+      "style": 5.541779955819948e-06
+    },
+    {
+      "step": 300,
+      "total": 6.2369537353515625,
+      "content": 3.5577166080474854,
+      "style": 5.35847448190907e-06
+    }
+  ],
+  "seconds": 32.210497199965175,
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "peak_gpu_mb": 692.50048828125,
+  "frames_web": [],
+  "content_name": "戴珍珠耳环的少女",
+  "style_name": "构成第八号",
+  "extra_style_name": null
+}
