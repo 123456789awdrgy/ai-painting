@@ -144,18 +144,8 @@
     aspect-ratio:16/10;
     overflow:hidden;
   }
-  .pane-content{
-    background-color:#21262D;
-    background-image:
-      linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
-    background-size:32px 32px;
-  }
-  .pane-content::before{
-    content:"";
-    position:absolute;inset:12%;
-    border:1px solid rgba(255,255,255,.08);
-  }
+  .pane img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .pane-content{background-color:#21262D}
   .pane-stylized{
     background-color:#101826;
     background-image:
@@ -268,14 +258,14 @@
   .card[hidden]{display:none}
   .art{
     position:relative;
-    aspect-ratio:1/1;
-    background-color:var(--c);
-    background-image:
-      radial-gradient(circle at 28% 30%, rgba(13,17,23,.16) 0 12%, transparent 12.5%),
-      radial-gradient(circle at 74% 68%, rgba(255,255,255,.18) 0 16%, transparent 16.5%),
-      repeating-linear-gradient(120deg, rgba(13,17,23,.08) 0 2px, transparent 2px 18px);
+    aspect-ratio:4/3;
+    background:#0b0f15;
+    overflow:hidden;
   }
   .card.big .art{aspect-ratio:16/9}
+  .shot{display:block;height:100%;text-decoration:none}
+  .shot:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .art img{width:100%;height:100%;object-fit:cover;display:block}
   .art .chip{
     position:absolute;
     left:12px;
@@ -290,11 +280,8 @@
     color:var(--text);
   }
   .art .chip b{font-weight:500;color:var(--muted);margin-left:6px}
-  .card[data-style="candy"]{--c:var(--candy)}
-  .card[data-style="mosaic"]{--c:var(--mosaic)}
-  .card[data-style="udnie"]{--c:var(--udnie)}
-  .card[data-style="rain"]{--c:var(--rain)}
   .results-note{margin-top:22px;color:var(--muted);font-size:.78rem}
+  .credit{margin-top:8px;color:var(--muted);font-size:.72rem;line-height:1.7}
 
   /* ---------- Parameters ---------- */
   .params-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px, 5vw, 72px);align-items:start}
@@ -411,15 +398,17 @@
   </div>
 
   <div class="wrap">
-    <div class="compare" role="img" aria-label="风格迁移对比示意：左侧是内容图占位块，右侧是风格化结果占位块">
+    <div class="compare">
       <div class="pane pane-content">
+        <img src="assets/img/source/content_tuebingen.jpg" alt="内容图：图宾根内卡河畔，Rabe! 摄，CC BY-SA 3.0" width="480" height="360">
         <span class="tag">内容图</span>
       </div>
       <div class="pane pane-stylized">
+        <img src="assets/img/hero_tuebingen_starry.jpg" alt="风格化结果：图宾根内卡河畔在梵高《星夜》风格下" width="720" height="540">
         <span class="tag">Stylized</span>
       </div>
     </div>
-    <p class="compare-cap mono">示意：左为输入照片，右为风格化结果</p>
+    <p class="compare-cap mono">图宾根内卡河畔 × 梵高《星夜》 · 720×540 · L-BFGS 300 步</p>
   </div>
 </header>
 
@@ -469,64 +458,97 @@
 
       <div class="filters" role="group" aria-label="按风格筛选结果">
         <button type="button" class="filter" data-filter="all" aria-pressed="true">全部</button>
-        <button type="button" class="filter" data-filter="candy" aria-pressed="false">Candy</button>
-        <button type="button" class="filter" data-filter="mosaic" aria-pressed="false">Mosaic</button>
-        <button type="button" class="filter" data-filter="udnie" aria-pressed="false">Udnie</button>
-        <button type="button" class="filter" data-filter="rain" aria-pressed="false">Rain Princess</button>
+        <button type="button" class="filter" data-filter="starry" aria-pressed="false">星夜</button>
+        <button type="button" class="filter" data-filter="wave" aria-pressed="false">神奈川冲浪里</button>
+        <button type="button" class="filter" data-filter="scream" aria-pressed="false">呐喊</button>
+        <button type="button" class="filter" data-filter="kandinsky" aria-pressed="false">构成第八号</button>
       </div>
 
       <ul class="grid reveal" id="grid">
-        <li class="card big" data-style="candy">
-          <div class="art"><span class="chip">Candy <b>01</b></span></div>
+        <li class="card big" data-style="starry">
+          <a class="shot" href="assets/img/results/gallery/tuebingen_starry.jpg" target="_blank" rel="noopener" aria-label="查看大图：图宾根内卡河畔 × 星夜">
+            <div class="art"><img src="assets/img/results/gallery/tuebingen_starry.jpg" alt="图宾根内卡河畔，星夜风格" width="480" height="360" loading="lazy"><span class="chip">星夜<b>01</b></span></div>
+          </a>
         </li>
-        <li class="card big" data-style="mosaic">
-          <div class="art"><span class="chip">Mosaic <b>02</b></span></div>
+        <li class="card big" data-style="wave">
+          <a class="shot" href="assets/img/results/gallery/tuebingen_wave.jpg" target="_blank" rel="noopener" aria-label="查看大图：图宾根内卡河畔 × 神奈川冲浪里">
+            <div class="art"><img src="assets/img/results/gallery/tuebingen_wave.jpg" alt="图宾根内卡河畔，神奈川冲浪里风格" width="480" height="360" loading="lazy"><span class="chip">神奈川冲浪里<b>02</b></span></div>
+          </a>
         </li>
-        <li class="card" data-style="candy">
-          <div class="art"><span class="chip">Candy <b>03</b></span></div>
+        <li class="card" data-style="starry">
+          <a class="shot" href="assets/img/results/gallery/cat_starry.jpg" target="_blank" rel="noopener" aria-label="查看大图：雪地里的猫 × 星夜">
+            <div class="art"><img src="assets/img/results/gallery/cat_starry.jpg" alt="雪地里的猫，星夜风格" width="480" height="360" loading="lazy"><span class="chip">星夜<b>03</b></span></div>
+          </a>
         </li>
-        <li class="card" data-style="candy">
-          <div class="art"><span class="chip">Candy <b>04</b></span></div>
+        <li class="card" data-style="starry">
+          <a class="shot" href="assets/img/results/gallery/pearl_starry.jpg" target="_blank" rel="noopener" aria-label="查看大图：戴珍珠耳环的少女 × 星夜">
+            <div class="art"><img src="assets/img/results/gallery/pearl_starry.jpg" alt="戴珍珠耳环的少女，星夜风格" width="480" height="360" loading="lazy"><span class="chip">星夜<b>04</b></span></div>
+          </a>
         </li>
-        <li class="card" data-style="mosaic">
-          <div class="art"><span class="chip">Mosaic <b>05</b></span></div>
+        <li class="card" data-style="wave">
+          <a class="shot" href="assets/img/results/gallery/cat_wave.jpg" target="_blank" rel="noopener" aria-label="查看大图：雪地里的猫 × 神奈川冲浪里">
+            <div class="art"><img src="assets/img/results/gallery/cat_wave.jpg" alt="雪地里的猫，神奈川冲浪里风格" width="480" height="360" loading="lazy"><span class="chip">神奈川冲浪里<b>05</b></span></div>
+          </a>
         </li>
-        <li class="card" data-style="mosaic">
-          <div class="art"><span class="chip">Mosaic <b>06</b></span></div>
+        <li class="card" data-style="wave">
+          <a class="shot" href="assets/img/results/gallery/pearl_wave.jpg" target="_blank" rel="noopener" aria-label="查看大图：戴珍珠耳环的少女 × 神奈川冲浪里">
+            <div class="art"><img src="assets/img/results/gallery/pearl_wave.jpg" alt="戴珍珠耳环的少女，神奈川冲浪里风格" width="480" height="360" loading="lazy"><span class="chip">神奈川冲浪里<b>06</b></span></div>
+          </a>
         </li>
-        <li class="card big" data-style="udnie">
-          <div class="art"><span class="chip">Udnie <b>07</b></span></div>
+        <li class="card big" data-style="scream">
+          <a class="shot" href="assets/img/results/gallery/tuebingen_scream.jpg" target="_blank" rel="noopener" aria-label="查看大图：图宾根内卡河畔 × 呐喊">
+            <div class="art"><img src="assets/img/results/gallery/tuebingen_scream.jpg" alt="图宾根内卡河畔，呐喊风格" width="480" height="360" loading="lazy"><span class="chip">呐喊<b>07</b></span></div>
+          </a>
         </li>
-        <li class="card big" data-style="rain">
-          <div class="art"><span class="chip">Rain Princess <b>08</b></span></div>
+        <li class="card big" data-style="kandinsky">
+          <a class="shot" href="assets/img/results/gallery/tuebingen_kandinsky.jpg" target="_blank" rel="noopener" aria-label="查看大图：图宾根内卡河畔 × 构成第八号">
+            <div class="art"><img src="assets/img/results/gallery/tuebingen_kandinsky.jpg" alt="图宾根内卡河畔，构成第八号风格" width="480" height="360" loading="lazy"><span class="chip">构成第八号<b>08</b></span></div>
+          </a>
         </li>
-        <li class="card" data-style="udnie">
-          <div class="art"><span class="chip">Udnie <b>09</b></span></div>
+        <li class="card" data-style="scream">
+          <a class="shot" href="assets/img/results/gallery/cat_scream.jpg" target="_blank" rel="noopener" aria-label="查看大图：雪地里的猫 × 呐喊">
+            <div class="art"><img src="assets/img/results/gallery/cat_scream.jpg" alt="雪地里的猫，呐喊风格" width="480" height="360" loading="lazy"><span class="chip">呐喊<b>09</b></span></div>
+          </a>
         </li>
-        <li class="card" data-style="udnie">
-          <div class="art"><span class="chip">Udnie <b>10</b></span></div>
+        <li class="card" data-style="scream">
+          <a class="shot" href="assets/img/results/gallery/pearl_scream.jpg" target="_blank" rel="noopener" aria-label="查看大图：戴珍珠耳环的少女 × 呐喊">
+            <div class="art"><img src="assets/img/results/gallery/pearl_scream.jpg" alt="戴珍珠耳环的少女，呐喊风格" width="480" height="360" loading="lazy"><span class="chip">呐喊<b>10</b></span></div>
+          </a>
         </li>
-        <li class="card" data-style="rain">
-          <div class="art"><span class="chip">Rain Princess <b>11</b></span></div>
+        <li class="card" data-style="kandinsky">
+          <a class="shot" href="assets/img/results/gallery/cat_kandinsky.jpg" target="_blank" rel="noopener" aria-label="查看大图：雪地里的猫 × 构成第八号">
+            <div class="art"><img src="assets/img/results/gallery/cat_kandinsky.jpg" alt="雪地里的猫，构成第八号风格" width="480" height="360" loading="lazy"><span class="chip">构成第八号<b>11</b></span></div>
+          </a>
         </li>
-        <li class="card" data-style="rain">
-          <div class="art"><span class="chip">Rain Princess <b>12</b></span></div>
+        <li class="card" data-style="kandinsky">
+          <a class="shot" href="assets/img/results/gallery/pearl_kandinsky.jpg" target="_blank" rel="noopener" aria-label="查看大图：戴珍珠耳环的少女 × 构成第八号">
+            <div class="art"><img src="assets/img/results/gallery/pearl_kandinsky.jpg" alt="戴珍珠耳环的少女，构成第八号风格" width="480" height="360" loading="lazy"><span class="chip">构成第八号<b>12</b></span></div>
+          </a>
         </li>
-        <li class="card" data-style="candy">
-          <div class="art"><span class="chip">Candy <b>13</b></span></div>
+        <li class="card" data-style="starry">
+          <a class="shot" href="assets/img/results/gallery/earthrise_starry.jpg" target="_blank" rel="noopener" aria-label="查看大图：地球升起 × 星夜">
+            <div class="art"><img src="assets/img/results/gallery/earthrise_starry.jpg" alt="地球升起，星夜风格" width="480" height="360" loading="lazy"><span class="chip">星夜<b>13</b></span></div>
+          </a>
         </li>
-        <li class="card" data-style="mosaic">
-          <div class="art"><span class="chip">Mosaic <b>14</b></span></div>
+        <li class="card" data-style="wave">
+          <a class="shot" href="assets/img/results/gallery/earthrise_wave.jpg" target="_blank" rel="noopener" aria-label="查看大图：地球升起 × 神奈川冲浪里">
+            <div class="art"><img src="assets/img/results/gallery/earthrise_wave.jpg" alt="地球升起，神奈川冲浪里风格" width="480" height="360" loading="lazy"><span class="chip">神奈川冲浪里<b>14</b></span></div>
+          </a>
         </li>
-        <li class="card" data-style="udnie">
-          <div class="art"><span class="chip">Udnie <b>15</b></span></div>
+        <li class="card" data-style="scream">
+          <a class="shot" href="assets/img/results/gallery/earthrise_scream.jpg" target="_blank" rel="noopener" aria-label="查看大图：地球升起 × 呐喊">
+            <div class="art"><img src="assets/img/results/gallery/earthrise_scream.jpg" alt="地球升起，呐喊风格" width="480" height="360" loading="lazy"><span class="chip">呐喊<b>15</b></span></div>
+          </a>
         </li>
-        <li class="card" data-style="rain">
-          <div class="art"><span class="chip">Rain Princess <b>16</b></span></div>
+        <li class="card" data-style="kandinsky">
+          <a class="shot" href="assets/img/results/gallery/earthrise_kandinsky.jpg" target="_blank" rel="noopener" aria-label="查看大图：地球升起 × 构成第八号">
+            <div class="art"><img src="assets/img/results/gallery/earthrise_kandinsky.jpg" alt="地球升起，构成第八号风格" width="480" height="360" loading="lazy"><span class="chip">构成第八号<b>16</b></span></div>
+          </a>
         </li>
       </ul>
 
-      <p class="results-note mono">占位色块 · 实际图像见项目仓库</p>
+      <p class="results-note mono">16 张真实结果 · 480×360 · 内容层 relu4_2 · 风格层 relu1_1–relu5_1 · β = 5×10⁵ · 种子 0 · 点击看原图</p>
+      <p class="credit mono">图像：Rabe! / Von.grzanka（CC BY-SA 3.0）、Vermeer、NASA、梵高、葛饰北斋、蒙克、康定斯基（公有领域）</p>
     </div>
   </section>
 
