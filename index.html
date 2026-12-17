@@ -8,8 +8,8 @@
 <title>让照片向一幅画靠近 · AI 绘画大师</title>
 <meta name="theme-color" content="#0D1117">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="assets/img/hero_tuebingen_starry.webp" type="image/webp" fetchpriority="high">
-<link rel="preload" as="image" href="assets/img/source/content_tuebingen.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/hero_tuebingen_starry.avif" type="image/avif" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/source/content_tuebingen.avif" type="image/avif" fetchpriority="high">
 <style>
   :root{
     --bg:#0D1117;
@@ -87,6 +87,7 @@
 
   .compare{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line);border:1px solid var(--line-strong);overflow:hidden}
   .pane{position:relative;min-width:0;aspect-ratio:4/3;overflow:hidden;background:#0F1620}
+  .pane picture{display:block;width:100%;height:100%}
   .pane img{width:100%;height:100%;object-fit:cover}
   .pane-label{position:absolute;left:10px;bottom:10px;padding:4px 8px;background:rgba(13,17,23,.82);font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:#E6EDF3}
   .pane-sub{position:absolute;right:10px;top:10px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.72);text-shadow:0 1px 2px rgba(0,0,0,.6)}
@@ -424,12 +425,18 @@
       <div class="compare-wrap">
         <div class="compare" role="img" aria-label="风格迁移前后对比：左侧是图宾根内卡河畔的照片，右侧是同一张照片在《星夜》风格下的结果">
           <div class="pane pane-a">
-            <img src="assets/img/source/content_tuebingen.webp" alt="内容图：图宾根内卡河畔" width="720" height="540" fetchpriority="high">
+            <picture>
+              <source srcset="assets/img/source/content_tuebingen.avif" type="image/avif">
+              <img src="assets/img/source/content_tuebingen.webp" alt="内容图：图宾根内卡河畔" width="720" height="540" fetchpriority="high">
+            </picture>
             <span class="pane-sub">content</span>
             <span class="pane-label">内容图</span>
           </div>
           <div class="pane pane-b">
-            <img src="assets/img/hero_tuebingen_starry.webp" alt="风格化结果：图宾根内卡河畔 × 梵高《星夜》" width="720" height="540" fetchpriority="high">
+            <picture>
+              <source srcset="assets/img/hero_tuebingen_starry.avif" type="image/avif">
+              <img src="assets/img/hero_tuebingen_starry.webp" alt="风格化结果：图宾根内卡河畔 × 梵高《星夜》" width="720" height="540" fetchpriority="high">
+            </picture>
             <span class="pane-sub">output</span>
             <span class="pane-label">风格化</span>
           </div>
