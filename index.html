@@ -858,14 +858,44 @@ python experiments.py --stage all</pre>
       setStatus('已选择新图片，点「生成画风」开始。');
     });
 
+    var CDN_BASE = 'https://cdn.jsdelivr.net/gh/123456789awdrgy/ai-painting@main/';
+
+    function fetchWithTimeout(url, ms) {
+      var ctl = new AbortController();
+      var timer = setTimeout(function () { ctl.abort(); }, ms);
+      return fetch(url, { signal: ctl.signal }).then(function (r) {
+        clearTimeout(timer); return r;
+      }, function (e) { clearTimeout(timer); throw e; });
+    }
+
+    async function getModelBuffer(style) {
+      var name = 'demo/models/' + style + '-9.onnx';
+      try {
+        var r = await fetchWithTimeout(CDN_BASE + name, 30000);
+        if (r.ok) return await r.arrayBuffer();
+      } catch (e) { /* 落到本地 */ }
+      var r2 = await fetch(name);
+      if (!r2.ok) throw new Error('模型下载失败 ' + r2.status);
+      return await r2.arrayBuffer();
+    }
+
+    async function makeSession(buf) {
+      var paths = [CDN_BASE + 'demo/ort/', new URL('demo/ort/', document.baseURI).href];
+      var lastErr = null;
+      for (var i = 0; i < paths.length; i++) {
+        try {
+          ort.env.wasm.wasmPaths = paths[i];
+          ort.env.wasm.numThreads = 1;
+          return await ort.InferenceSession.create(buf, { executionProviders: ['wasm'] });
+        } catch (e) { lastErr = e; }
+      }
+      throw lastErr;
+    }
+
     async function loadSession(style) {
       if (sessions[style]) return sessions[style];
-      var res = await fetch('demo/models/' + style + '-9.onnx');
-      if (!res.ok) throw new Error('模型下载失败 ' + res.status);
-      var buf = await res.arrayBuffer();
-      ort.env.wasm.wasmPaths = new URL('demo/ort/', document.baseURI).href;
-      ort.env.wasm.numThreads = 1;
-      var sess = await ort.InferenceSession.create(buf, { executionProviders: ['wasm'] });
+      var buf = await getModelBuffer(style);
+      var sess = await makeSession(buf);
       sessions[style] = sess;
       return sess;
     }
