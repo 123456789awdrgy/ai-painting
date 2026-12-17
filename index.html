@@ -27,7 +27,7 @@
     --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
   }
   *,*::before,*::after{box-sizing:border-box}
-  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
   body{
     margin:0;background:var(--bg);color:var(--text);
     font-family:var(--sans);font-size:16px;line-height:1.7;
@@ -57,7 +57,11 @@
   .nav{display:flex;gap:22px;font-family:var(--mono);font-size:12px;letter-spacing:.04em}
   .nav a{color:var(--muted);text-decoration:none;padding:5px 0;border-bottom:1px solid transparent;transition:color .2s ease,border-color .2s ease}
   .nav a:hover{color:var(--text);border-color:var(--accent)}
-  @media (max-width:700px){.nav{display:none}}
+  @media (max-width:700px){
+    .top-in{flex-wrap:wrap;height:auto;padding:10px 0;gap:6px 16px}
+    .nav{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;gap:18px;padding-bottom:2px}
+    .nav a{white-space:nowrap}
+  }
 
   /* ---------- hero ---------- */
   .hero{position:relative;overflow:hidden;padding:clamp(64px,10vh,112px) 0 clamp(76px,12vh,132px);border-bottom:1px solid var(--line)}
@@ -229,6 +233,8 @@
     .meta .name{font-size:10px}
   }
 
+  @media (max-width:700px){html{scroll-padding-top:118px}}
+
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{animation:none!important;transition:none!important}
@@ -246,6 +252,7 @@
       <a href="#results">结果</a>
       <a href="#process">过程</a>
       <a href="#ablation">对照</a>
+      <a href="#limits">边界</a>
       <a href="#params">参数</a>
       <a href="#sources">来源</a>
     </nav>
