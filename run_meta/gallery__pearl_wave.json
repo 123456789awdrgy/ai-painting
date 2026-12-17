@@ -1,0 +1,92 @@
+{
+  "stage": "gallery",
+  "label": "pearl_wave",
+  "content_id": "pearl",
+  "style_id": "wave",
+  "extra_style_id": null,
+  "mix_lambda": null,
+  "out": "assets/img/results/gallery/pearl_wave.jpg",
+  "config": {
+    "content_layer": "relu4_2",
+    "style_layers": [
+      "relu1_1",
+      "relu2_1",
+      "relu3_1",
+      "relu4_1",
+      "relu5_1"
+    ],
+    "content_weight": 1.0,
+    "style_weight": 500000.0,
+    "iterations": 300,
+    "optimizer": "lbfgs",
+    "learning_rate": 0.02,
+    "seed": 0,
+    "init": "content",
+    "image_size": [
+      480,
+      360
+    ],
+    "style_size": null,
+    "print_every": 50,
+    "preserve_color": false,
+    "device": "auto"
+  },
+  "final": {
+    "step": 300,
+    "total": 2.7165133953094482,
+    "content": 1.5040720701217651,
+    "style": 2.4248827230621828e-06
+  },
+  "loss_history": [
+    {
+      "step": 1,
+      "total": 50.50993728637695,
+      "content": 1.3426940441131592,
+      "style": 9.833448712015525e-05
+    },
+    {
+      "step": 50,
+      "total": 4.091982841491699,
+      "content": 2.0530147552490234,
+      "style": 4.077935500390595e-06
+    },
+    {
+      "step": 100,
+      "total": 3.3193249702453613,
+      "content": 1.7759592533111572,
+      "style": 3.0867311124893604e-06
+    },
+    {
+      "step": 150,
+      "total": 3.036494731903076,
+      "content": 1.6494091749191284,
+      "style": 2.7741709800466197e-06
+    },
+    {
+      "step": 200,
+      "total": 2.8821182250976562,
+      "content": 1.5858741998672485,
+      "style": 2.592488044683705e-06
+    },
+    {
+      "step": 250,
+      "total": 2.789539337158203,
+      "content": 1.5399880409240723,
+      "style": 2.499102265574038e-06
+    },
+    {
+      "step": 300,
+      "total": 2.7165133953094482,
+      "content": 1.5040720701217651,
+      "style": 2.4248827230621828e-06
+    }
+  ],
+  "seconds": 27.61662589997286,
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "peak_gpu_mb": 691.62890625,
+  "frames_web": [],
+  "content_name": "戴珍珠耳环的少女",
+  "style_name": "神奈川冲浪里",
+  "extra_style_name": null
+}
