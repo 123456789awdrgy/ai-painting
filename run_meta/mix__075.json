@@ -1,0 +1,92 @@
+{
+  "stage": "mix",
+  "label": "075",
+  "content_id": "tuebingen",
+  "style_id": "starry",
+  "extra_style_id": "wave",
+  "mix_lambda": 0.75,
+  "out": "assets/img/results/mix/mix_075.jpg",
+  "config": {
+    "content_layer": "relu4_2",
+    "style_layers": [
+      "relu1_1",
+      "relu2_1",
+      "relu3_1",
+      "relu4_1",
+      "relu5_1"
+    ],
+    "content_weight": 1.0,
+    "style_weight": 500000.0,
+    "iterations": 300,
+    "optimizer": "lbfgs",
+    "learning_rate": 0.02,
+    "seed": 0,
+    "init": "content",
+    "image_size": [
+      480,
+      360
+    ],
+    "style_size": null,
+    "print_every": 50,
+    "preserve_color": false,
+    "device": "auto"
+  },
+  "final": {
+    "step": 300,
+    "total": 3.175992250442505,
+    "content": 1.5548222064971924,
+    "style": 3.2423401989944978e-06
+  },
+  "loss_history": [
+    {
+      "step": 1,
+      "total": 22.280080795288086,
+      "content": 0.1287061870098114,
+      "style": 4.4302749302005395e-05
+    },
+    {
+      "step": 50,
+      "total": 3.948965072631836,
+      "content": 1.8403382301330566,
+      "style": 4.2172537177975755e-06
+    },
+    {
+      "step": 100,
+      "total": 3.4965786933898926,
+      "content": 1.6794453859329224,
+      "style": 3.634266931840102e-06
+    },
+    {
+      "step": 150,
+      "total": 3.332502841949463,
+      "content": 1.6161456108093262,
+      "style": 3.4327147204749053e-06
+    },
+    {
+      "step": 200,
+      "total": 3.24552583694458,
+      "content": 1.5820120573043823,
+      "style": 3.327027798150084e-06
+    },
+    {
+      "step": 250,
+      "total": 3.2031078338623047,
+      "content": 1.5654014348983765,
+      "style": 3.275412836956093e-06
+    },
+    {
+      "step": 300,
+      "total": 3.175992250442505,
+      "content": 1.5548222064971924,
+      "style": 3.2423401989944978e-06
+    }
+  ],
+  "seconds": 26.55984240001999,
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "peak_gpu_mb": 693.38330078125,
+  "frames_web": [],
+  "content_name": "图宾根内卡河畔",
+  "style_name": "星夜",
+  "extra_style_name": "神奈川冲浪里"
+}
