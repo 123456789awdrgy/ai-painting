@@ -1,0 +1,92 @@
+{
+  "stage": "gallery",
+  "label": "earthrise_wave",
+  "content_id": "earthrise",
+  "style_id": "wave",
+  "extra_style_id": null,
+  "mix_lambda": null,
+  "out": "assets/img/results/gallery/earthrise_wave.jpg",
+  "config": {
+    "content_layer": "relu4_2",
+    "style_layers": [
+      "relu1_1",
+      "relu2_1",
+      "relu3_1",
+      "relu4_1",
+      "relu5_1"
+    ],
+    "content_weight": 1.0,
+    "style_weight": 500000.0,
+    "iterations": 300,
+    "optimizer": "lbfgs",
+    "learning_rate": 0.02,
+    "seed": 0,
+    "init": "content",
+    "image_size": [
+      480,
+      360
+    ],
+    "style_size": null,
+    "print_every": 50,
+    "preserve_color": false,
+    "device": "auto"
+  },
+  "final": {
+    "step": 300,
+    "total": 3.193497896194458,
+    "content": 1.8512825965881348,
+    "style": 2.684430683075334e-06
+  },
+  "loss_history": [
+    {
+      "step": 1,
+      "total": 66.75680541992188,
+      "content": 0.6416106224060059,
+      "style": 0.0001322303869528696
+    },
+    {
+      "step": 50,
+      "total": 5.585411071777344,
+      "content": 2.655644178390503,
+      "style": 5.859533757757163e-06
+    },
+    {
+      "step": 100,
+      "total": 4.2302398681640625,
+      "content": 2.2382659912109375,
+      "style": 3.983947408414679e-06
+    },
+    {
+      "step": 150,
+      "total": 3.7692582607269287,
+      "content": 2.0803794860839844,
+      "style": 3.3777575936255744e-06
+    },
+    {
+      "step": 200,
+      "total": 3.49790096282959,
+      "content": 1.977957844734192,
+      "style": 3.0398864510061685e-06
+    },
+    {
+      "step": 250,
+      "total": 3.3272528648376465,
+      "content": 1.9109337329864502,
+      "style": 2.8326385290711187e-06
+    },
+    {
+      "step": 300,
+      "total": 3.193497896194458,
+      "content": 1.8512825965881348,
+      "style": 2.684430683075334e-06
+    }
+  ],
+  "seconds": 31.339505299984012,
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "peak_gpu_mb": 692.50048828125,
+  "frames_web": [],
+  "content_name": "地球升起",
+  "style_name": "神奈川冲浪里",
+  "extra_style_name": null
+}
