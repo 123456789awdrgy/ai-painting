@@ -47,7 +47,7 @@ pip install torch torchvision pillow
 
 ONNX Runtime 脚本、wasm 和模型都只在第一次点击（或悬停/聚焦按钮）后才加载；运行环境约 10 MB，模型约 1.7 MB。缓存后单次生成不再请求服务器。图片只在本机 canvas 中处理，不会上传。运行时和模型优先走 jsDelivr，失败时回退到 GitHub Pages；单次下载有超时，CDN 无响应时不会一直等。
 
-页面的展示图同时保留了 JPG 原图和网页用 WebP：WebP 更小，仅首屏两张图是 eager，其余延迟加载。
+页面的展示图同时保留了 JPG 原图和网页用压缩版：首屏两张优先用 AVIF、WebP 回退，其余用 WebP 延迟加载。
 
 ## 单张图
 
