@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="VGG-19 神经风格迁移：方法、结果与参数。暗房画廊风格的学术项目展示。">
+<title>让照片向一幅画靠近 · 神经风格迁移</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Spline+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0D1117;
+    --surface:#161B22;
+    --text:#E6EDF3;
+    --muted:#8B949E;
+    --accent:#2F81F7;
+    --line:rgba(255,255,255,.08);
+    --line-hover:rgba(255,255,255,.16);
+    --candy:#FF6B9D;
+    --mosaic:#4ECDC4;
+    --udnie:#FFE66D;
+    --rain:#6C5CE7;
+    --serif:"Instrument Serif","Noto Serif SC",Georgia,"Songti SC",serif;
+    --sans:"Spline Sans","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+    --wrap:1100px;
+    --gutter:clamp(80px, 12vw, 160px);
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    font-size:clamp(1rem, .95rem + .2vw, 1.125rem);
+    line-height:1.6;
+    overflow-x:clip;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* 2% 静态噪点 */
+  body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:60;
+    pointer-events:none;
+    opacity:.02;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  ::selection{background:rgba(47,129,247,.35);color:#fff}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  h1,h2,h3,p,ol,ul,figure{margin:0}
+  ol,ul{padding:0;list-style:none}
+
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .skip{
+    position:fixed;top:-64px;left:16px;z-index:200;
+    padding:10px 16px;background:var(--accent);color:#fff;
+    font-family:var(--mono);font-size:.82rem;text-decoration:none;
+    border-radius:8px;
+  }
+  .skip:focus{top:12px}
+
+  .wrap{width:min(var(--wrap), calc(100% - 48px));margin-inline:auto}
+  @media (max-width:600px){.wrap{width:calc(100% - 32px)}}
+
+  .mono{font-family:var(--mono)}
+  .kicker{
+    font-family:var(--mono);
+    font-size:.8rem;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    padding-top:clamp(84px, 12vw, 156px);
+    padding-bottom:clamp(72px, 10vw, 120px);
+  }
+  .hero-glow{
+    position:absolute;
+    left:50%;
+    top:-18%;
+    width:min(1100px, 120vw);
+    height:80vh;
+    transform:translateX(-50%);
+    background:radial-gradient(closest-side, rgba(47,129,247,.10), rgba(47,129,247,.04) 45%, transparent 72%);
+    pointer-events:none;
+    will-change:opacity, transform;
+    animation:breathe 8s ease-in-out infinite;
+  }
+  @keyframes breathe{
+    0%,100%{opacity:.65; transform:translateX(-50%) scale(1)}
+    50%{opacity:1; transform:translateX(-50%) scale(1.05)}
+  }
+  .hero-inner{position:relative;z-index:1}
+  .hero h1{
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:clamp(2.8rem, 6vw, 5rem);
+    line-height:1.05;
+    letter-spacing:-.02em;
+    margin:20px 0 0;
+    max-width:13em;
+  }
+  .hero h1 em{font-style:italic; color:var(--text)}
+  .hero .lede{
+    margin-top:18px;
+    max-width:34em;
+    color:#B6C0CB;
+    font-size:clamp(1rem, .96rem + .25vw, 1.125rem);
+  }
+  .hero-meta{
+    margin-top:22px;
+    color:var(--muted);
+    font-size:.82rem;
+    letter-spacing:.04em;
+  }
+  .compare{
+    position:relative;
+    z-index:1;
+    margin-top:clamp(44px, 6vw, 76px);
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:12px;
+    overflow:hidden;
+  }
+  .pane{
+    position:relative;
+    min-width:0;
+    aspect-ratio:16/10;
+    overflow:hidden;
+  }
+  .pane img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .pane-content{background-color:#21262D}
+  .pane-stylized{
+    background-color:#101826;
+    background-image:
+      radial-gradient(120% 100% at 20% 20%, rgba(47,129,247,.14), rgba(47,129,247,.035) 48%, transparent 72%),
+      linear-gradient(135deg, rgba(47,129,247,.06), transparent 55%);
+    animation:develop 1.2s var(--ease) .3s both;
+  }
+  @keyframes develop{
+    from{clip-path:inset(0 100% 0 0)}
+    to{clip-path:inset(0 0 0 0)}
+  }
+  .tag{
+    position:absolute;
+    left:14px;
+    bottom:14px;
+    padding:6px 12px;
+    border-radius:999px;
+    background:rgba(13,17,23,.72);
+    border:1px solid var(--line);
+    font-family:var(--mono);
+    font-size:.78rem;
+    letter-spacing:.06em;
+    color:var(--text);
+  }
+  .pane-stylized .tag{color:#CFE3FF}
+  .compare-cap{margin-top:12px;color:var(--muted);font-size:.78rem}
+
+  /* ---------- 通用 section ---------- */
+  .section{padding-block:var(--gutter)}
+  .sec-head{margin-bottom:clamp(36px, 5vw, 56px)}
+  .sec-head h2{
+    margin-top:14px;
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:clamp(2.1rem, 4.2vw, 3.1rem);
+    line-height:1.08;
+    letter-spacing:-.015em;
+  }
+
+  /* ---------- Method 时间线 ---------- */
+  .timeline{position:relative;padding-left:72px}
+  .rail{
+    position:absolute;left:21px;top:6px;bottom:6px;width:2px;
+    background:var(--line);
+  }
+  .rail-progress{
+    position:absolute;inset:0;
+    background:var(--accent);
+    transform:scaleY(0);
+    transform-origin:top;
+    will-change:transform;
+  }
+  .steps{display:grid;gap:clamp(32px, 4.5vw, 52px)}
+  .step{display:grid;grid-template-columns:1fr;gap:6px}
+  .step .num{
+    position:absolute;left:-72px;top:0;
+    width:44px;height:44px;
+    display:grid;place-items:center;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:var(--bg);
+    font-family:var(--mono);
+    font-size:.82rem;
+    letter-spacing:.04em;
+    color:var(--muted);
+    opacity:.55;
+    transition:opacity .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease);
+  }
+  .step.lit .num{opacity:1;border-color:var(--accent);color:var(--text)}
+  .step h3{font-weight:600;font-size:1.06rem;line-height:1.4}
+  .step p{color:var(--muted);font-size:.98rem;max-width:34em}
+  .step{position:relative}
+
+  /* ---------- Results ---------- */
+  .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+  .filter{
+    min-height:44px;
+    padding:0 20px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    background:transparent;
+    color:var(--muted);
+    font-family:var(--mono);
+    font-size:.8rem;
+    letter-spacing:.04em;
+    cursor:pointer;
+    transition:border-color .2s var(--ease), color .2s var(--ease), background-color .2s var(--ease);
+  }
+  .filter:hover{border-color:var(--line-hover);color:var(--text)}
+  .filter[aria-pressed="true"]{
+    border-color:var(--accent);
+    background:rgba(47,129,247,.10);
+    color:var(--text);
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(12, minmax(0,1fr));
+    gap:16px;
+  }
+  .card{
+    grid-column:span 3;
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:var(--surface);
+    overflow:hidden;
+    transition:transform .2s var(--ease), border-color .2s var(--ease);
+  }
+  .card.big{grid-column:span 6}
+  .card:hover{transform:translateY(-2px); border-color:var(--line-hover)}
+  .card[hidden]{display:none}
+  .art{
+    position:relative;
+    aspect-ratio:4/3;
+    background:#0b0f15;
+    overflow:hidden;
+  }
+  .card.big .art{aspect-ratio:16/9}
+  .shot{display:block;height:100%;text-decoration:none}
+  .shot:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .art img{width:100%;height:100%;object-fit:cover;display:block}
+  .art .chip{
+    position:absolute;
+    left:12px;
+    bottom:12px;
+    padding:5px 11px;
+    border-radius:999px;
+    background:rgba(13,17,23,.72);
+    border:1px solid rgba(255,255,255,.10);
+    font-family:var(--mono);
+    font-size:.78rem;
+    letter-spacing:.05em;
+    color:var(--text);
+  }
+  .art .chip b{font-weight:500;color:var(--muted);margin-left:6px}
+  .results-note{margin-top:22px;color:var(--muted);font-size:.78rem}
+  .credit{margin-top:8px;color:var(--muted);font-size:.72rem;line-height:1.7}
+
+  /* ---------- Parameters ---------- */
+  .params-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px, 5vw, 72px);align-items:start}
+  .badge{
+    display:inline-flex;align-items:center;
+    min-height:28px;padding:0 12px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    font-family:var(--mono);
+    font-size:.75rem;
+    letter-spacing:.08em;
+    color:var(--muted);
+  }
+  .params-wrap{margin-top:16px}
+  .params{
+    width:100%;
+    border-collapse:collapse;
+    font-family:var(--mono);
+    font-size:.855rem;
+    font-variant-numeric:tabular-nums;
+  }
+  .params th,.params td{padding:14px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .params th{font-weight:400;color:var(--muted);white-space:nowrap}
+  .params td{text-align:right;color:var(--text)}
+  .params thead th{border-top:1px solid var(--line);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase}
+  .params tbody tr{transition:background-color .18s var(--ease)}
+  .params tbody tr:hover{background-color:rgba(255,255,255,.04)}
+
+  /* ---------- Footer ---------- */
+  .foot{padding:28px 0 44px;border-top:1px solid var(--line)}
+  .foot-in{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+  .foot-links{display:flex;flex-wrap:wrap;gap:8px 28px}
+  .foot-links a{
+    display:inline-flex;align-items:center;min-height:44px;
+    font-family:var(--mono);font-size:.8rem;letter-spacing:.04em;
+    color:var(--muted);text-decoration:none;
+    transition:color .2s var(--ease);
+  }
+  .foot-links a:hover{color:var(--text)}
+
+  /* ---------- 入场 ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(12px);
+    transition:opacity .6s var(--ease), transform .6s var(--ease);
+  }
+  .reveal.is-in{opacity:1; transform:none}
+
+  @supports (animation-timeline: view()){
+    html.sda .reveal{
+      opacity:1;
+      transform:none;
+      transition:none;
+      animation:revealUp .6s var(--ease) both;
+      animation-timeline:view();
+      animation-range:entry 0% cover 30%;
+    }
+    @keyframes revealUp{
+      from{opacity:0; transform:translateY(12px)}
+      to{opacity:1; transform:none}
+    }
+    html.sda .rail-progress{
+      animation:railGrow linear both;
+      animation-timeline:view();
+      animation-range:entry 0% exit 100%;
+    }
+    @keyframes railGrow{
+      from{transform:scaleY(0)}
+      to{transform:scaleY(1)}
+    }
+  }
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width:900px){
+    .grid{grid-template-columns:repeat(2, minmax(0,1fr))}
+    .card, .card.big{grid-column:auto}
+    .card.big{grid-column:span 2}
+    .params-grid{grid-template-columns:1fr}
+    .pane{aspect-ratio:4/3}
+  }
+  @media (max-width:600px){
+    .hero h1{font-size:clamp(2.4rem, 11vw, 3rem)}
+    .timeline{padding-left:60px}
+    .rail{left:15px}
+    .step .num{left:-60px;width:40px;height:40px}
+    .compare{grid-template-columns:1fr}
+    .pane{aspect-ratio:16/10}
+    .params th,.params td{padding:12px 8px}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{
+      animation:none !important;
+      transition:none !important;
+    }
+    .reveal{opacity:1 !important; transform:none !important}
+    .pane-stylized{clip-path:none !important}
+    .rail-progress{transform:scaleY(1) !important}
+    .hero-glow{opacity:1 !important}
+  }
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="hero" aria-labelledby="hero-title">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <p class="kicker">人工智能通识 · 选题 24 · 风格迁移</p>
+    <h1 id="hero-title">让照片<br><em>向一幅画</em>靠近</h1>
+    <p class="lede">用预训练的 VGG-19，把内容图的结构与风格图的颜色、笔触揉在一张图里。</p>
+    <p class="hero-meta mono">Gatys et al. 2015 · VGG-19 · L-BFGS 300 步</p>
+  </div>
+
+  <div class="wrap">
+    <div class="compare">
+      <div class="pane pane-content">
+        <img src="assets/img/source/content_tuebingen.jpg" alt="内容图：图宾根内卡河畔，Rabe! 摄，CC BY-SA 3.0" width="480" height="360">
+        <span class="tag">内容图</span>
+      </div>
+      <div class="pane pane-stylized">
+        <img src="assets/img/hero_tuebingen_starry.jpg" alt="风格化结果：图宾根内卡河畔在梵高《星夜》风格下" width="720" height="540">
+        <span class="tag">Stylized</span>
+      </div>
+    </div>
+    <p class="compare-cap mono">图宾根内卡河畔 × 梵高《星夜》 · 720×540 · L-BFGS 300 步</p>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="section" id="method" aria-labelledby="method-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="kicker">01 — Method</p>
+        <h2 id="method-title">四步，把统计量搬过去</h2>
+      </header>
+
+      <div class="timeline" id="timeline">
+        <div class="rail" aria-hidden="true"><i class="rail-progress" id="railProgress"></i></div>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="num" aria-hidden="true">01</span>
+            <h3>输入内容图与风格图</h3>
+            <p>一张定构图，一张定颜色与笔触。</p>
+          </li>
+          <li class="step reveal">
+            <span class="num" aria-hidden="true">02</span>
+            <h3>VGG-19 提取多层特征</h3>
+            <p>冻结的网络，只取约定的几层激活。</p>
+          </li>
+          <li class="step reveal">
+            <span class="num" aria-hidden="true">03</span>
+            <h3>计算内容损失与风格损失</h3>
+            <p>内容比深层激活，风格比 Gram 矩阵。</p>
+          </li>
+          <li class="step reveal">
+            <span class="num" aria-hidden="true">04</span>
+            <h3>迭代优化生成图像</h3>
+            <p>只改输出像素、不动权重，300 步后停。</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="results" aria-labelledby="results-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="kicker">02 — Results</p>
+        <h2 id="results-title">四张内容图，四种画风</h2>
+      </header>
+
+      <div class="filters" role="group" aria-label="按风格筛选结果">
+        <button type="button" class="filter" data-filter="all" aria-pressed="true">全部</button>
+        <button type="button" class="filter" data-filter="starry" aria-pressed="false">星夜</button>
+        <button type="button" class="filter" data-filter="wave" aria-pressed="false">神奈川冲浪里</button>
+        <button type="button" class="filter" data-filter="scream" aria-pressed="false">呐喊</button>
+        <button type="button" class="filter" data-filter="kandinsky" aria-pressed="false">构成第八号</button>
+      </div>
+
+      <ul class="grid reveal" id="grid">
+        <li class="card big" data-style="starry">
+          <a class="shot" href="assets/img/results/gallery/tuebingen_starry.jpg" target="_blank" rel="noopener" aria-label="查看大图：图宾根内卡河畔 × 星夜">
+            <div class="art"><img src="assets/img/results/gallery/tuebingen_starry.jpg" alt="图宾根内卡河畔，星夜风格" width="480" height="360" loading="lazy"><span class="chip">星夜<b>01</b></span></div>
+          </a>
+        </li>
+        <li class="card big" data-style="wave">
+          <a class="shot" href="assets/img/results/gallery/tuebingen_wave.jpg" target="_blank" rel="noopener" aria-label="查看大图：图宾根内卡河畔 × 神奈川冲浪里">
+            <div class="art"><img src="assets/img/results/gallery/tuebingen_wave.jpg" alt="图宾根内卡河畔，神奈川冲浪里风格" width="480" height="360" loading="lazy"><span class="chip">神奈川冲浪里<b>02</b></span></div>
+          </a>
+        </li>
+        <li class="card" data-style="starry">
+          <a class="shot" href="assets/img/results/gallery/cat_starry.jpg" target="_blank" rel="noopener" aria-label="查看大图：雪地里的猫 × 星夜">
+            <div class="art"><img src="assets/img/results/gallery/cat_starry.jpg" alt="雪地里的猫，星夜风格" width="480" height="360" loading="lazy"><span class="chip">星夜<b>03</b></span></div>
+          </a>
+        </li>
+        <li class="card" data-style="starry">
+          <a class="shot" href="assets/img/results/gallery/pearl_starry.jpg" target="_blank" rel="noopener" aria-label="查看大图：戴珍珠耳环的少女 × 星夜">
+            <div class="art"><img src="assets/img/results/gallery/pearl_starry.jpg" alt="戴珍珠耳环的少女，星夜风格" width="480" height="360" loading="lazy"><span class="chip">星夜<b>04</b></span></div>
+          </a>
+        </li>
+        <li class="card" data-style="wave">
+          <a class="shot" href="assets/img/results/gallery/cat_wave.jpg" target="_blank" rel="noopener" aria-label="查看大图：雪地里的猫 × 神奈川冲浪里">
+            <div class="art"><img src="assets/img/results/gallery/cat_wave.jpg" alt="雪地里的猫，神奈川冲浪里风格" width="480" height="360" loading="lazy"><span class="chip">神奈川冲浪里<b>05</b></span></div>
+          </a>
+        </li>
+        <li class="card" data-style="wave">
+          <a class="shot" href="assets/img/results/gallery/pearl_wave.jpg" target="_blank" rel="noopener" aria-label="查看大图：戴珍珠耳环的少女 × 神奈川冲浪里">
+            <div class="art"><img src="assets/img/results/gallery/pearl_wave.jpg" alt="戴珍珠耳环的少女，神奈川冲浪里风格" width="480" height="360" loading="lazy"><span class="chip">神奈川冲浪里<b>06</b></span></div>
+          </a>
+        </li>
+        <li class="card big" data-style="scream">
+          <a class="shot" href="assets/img/results/gallery/tuebingen_scream.jpg" target="_blank" rel="noopener" aria-label="查看大图：图宾根内卡河畔 × 呐喊">
+            <div class="art"><img src="assets/img/results/gallery/tuebingen_scream.jpg" alt="图宾根内卡河畔，呐喊风格" width="480" height="360" loading="lazy"><span class="chip">呐喊<b>07</b></span></div>
+          </a>
+        </li>
+        <li class="card big" data-style="kandinsky">
+          <a class="shot" href="assets/img/results/gallery/tuebingen_kandinsky.jpg" target="_blank" rel="noopener" aria-label="查看大图：图宾根内卡河畔 × 构成第八号">
+            <div class="art"><img src="assets/img/results/gallery/tuebingen_kandinsky.jpg" alt="图宾根内卡河畔，构成第八号风格" width="480" height="360" loading="lazy"><span class="chip">构成第八号<b>08</b></span></div>
+          </a>
+        </li>
+        <li class="card" data-style="scream">
+          <a class="shot" href="assets/img/results/gallery/cat_scream.jpg" target="_blank" rel="noopener" aria-label="查看大图：雪地里的猫 × 呐喊">
+            <div class="art"><img src="assets/img/results/gallery/cat_scream.jpg" alt="雪地里的猫，呐喊风格" width="480" height="360" loading="lazy"><span class="chip">呐喊<b>09</b></span></div>
+          </a>
+        </li>
+        <li class="card" data-style="scream">
+          <a class="shot" href="assets/img/results/gallery/pearl_scream.jpg" target="_blank" rel="noopener" aria-label="查看大图：戴珍珠耳环的少女 × 呐喊">
+            <div class="art"><img src="assets/img/results/gallery/pearl_scream.jpg" alt="戴珍珠耳环的少女，呐喊风格" width="480" height="360" loading="lazy"><span class="chip">呐喊<b>10</b></span></div>
+          </a>
+        </li>
+        <li class="card" data-style="kandinsky">
+          <a class="shot" href="assets/img/results/gallery/cat_kandinsky.jpg" target="_blank" rel="noopener" aria-label="查看大图：雪地里的猫 × 构成第八号">
+            <div class="art"><img src="assets/img/results/gallery/cat_kandinsky.jpg" alt="雪地里的猫，构成第八号风格" width="480" height="360" loading="lazy"><span class="chip">构成第八号<b>11</b></span></div>
+          </a>
+        </li>
+        <li class="card" data-style="kandinsky">
+          <a class="shot" href="assets/img/results/gallery/pearl_kandinsky.jpg" target="_blank" rel="noopener" aria-label="查看大图：戴珍珠耳环的少女 × 构成第八号">
+            <div class="art"><img src="assets/img/results/gallery/pearl_kandinsky.jpg" alt="戴珍珠耳环的少女，构成第八号风格" width="480" height="360" loading="lazy"><span class="chip">构成第八号<b>12</b></span></div>
+          </a>
+        </li>
+        <li class="card" data-style="starry">
+          <a class="shot" href="assets/img/results/gallery/earthrise_starry.jpg" target="_blank" rel="noopener" aria-label="查看大图：地球升起 × 星夜">
+            <div class="art"><img src="assets/img/results/gallery/earthrise_starry.jpg" alt="地球升起，星夜风格" width="480" height="360" loading="lazy"><span class="chip">星夜<b>13</b></span></div>
+          </a>
+        </li>
+        <li class="card" data-style="wave">
+          <a class="shot" href="assets/img/results/gallery/earthrise_wave.jpg" target="_blank" rel="noopener" aria-label="查看大图：地球升起 × 神奈川冲浪里">
+            <div class="art"><img src="assets/img/results/gallery/earthrise_wave.jpg" alt="地球升起，神奈川冲浪里风格" width="480" height="360" loading="lazy"><span class="chip">神奈川冲浪里<b>14</b></span></div>
+          </a>
+        </li>
+        <li class="card" data-style="scream">
+          <a class="shot" href="assets/img/results/gallery/earthrise_scream.jpg" target="_blank" rel="noopener" aria-label="查看大图：地球升起 × 呐喊">
+            <div class="art"><img src="assets/img/results/gallery/earthrise_scream.jpg" alt="地球升起，呐喊风格" width="480" height="360" loading="lazy"><span class="chip">呐喊<b>15</b></span></div>
+          </a>
+        </li>
+        <li class="card" data-style="kandinsky">
+          <a class="shot" href="assets/img/results/gallery/earthrise_kandinsky.jpg" target="_blank" rel="noopener" aria-label="查看大图：地球升起 × 构成第八号">
+            <div class="art"><img src="assets/img/results/gallery/earthrise_kandinsky.jpg" alt="地球升起，构成第八号风格" width="480" height="360" loading="lazy"><span class="chip">构成第八号<b>16</b></span></div>
+          </a>
+        </li>
+      </ul>
+
+      <p class="results-note mono">16 张真实结果 · 480×360 · 内容层 relu4_2 · 风格层 relu1_1–relu5_1 · β = 5×10⁵ · 种子 0 · 点击看原图</p>
+      <p class="credit mono">图像：Rabe! / Von.grzanka（CC BY-SA 3.0）、Vermeer、NASA、梵高、葛饰北斋、蒙克、康定斯基（公有领域）</p>
+    </div>
+  </section>
+
+  <section class="section" id="params" aria-labelledby="params-title">
+    <div class="wrap params-grid">
+      <header class="sec-head" style="margin-bottom:0">
+        <p class="kicker">03 — Parameters</p>
+        <h2 id="params-title">本次实验的参数</h2>
+        <p style="margin-top:16px"><span class="badge">示意值</span></p>
+        <p class="results-note mono" style="margin-top:14px">用于展示排版，非实测数值。</p>
+      </header>
+
+      <div>
+        <div class="params-wrap">
+          <table class="params">
+            <caption class="sr-only">神经风格迁移参数示意表</caption>
+            <thead>
+              <tr><th scope="col">参数</th><th scope="col" style="text-align:right">取值</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">内容权重</th><td>1</td></tr>
+              <tr><th scope="row">风格权重</th><td>1e5</td></tr>
+              <tr><th scope="row">迭代步数</th><td>300</td></tr>
+              <tr><th scope="row">学习率</th><td>0.02</td></tr>
+              <tr><th scope="row">特征层</th><td>conv1_1, conv2_1, conv3_1, conv4_1</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <nav class="foot-links" aria-label="页脚链接">
+      <a href="https://github.com/123456789awdrgy/ai-painting" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://arxiv.org/abs/1508.06576" target="_blank" rel="noopener">Paper</a>
+      <a href="https://github.com/123456789awdrgy/ai-painting/issues" target="_blank" rel="noopener">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : false;
+    var hasIO = 'IntersectionObserver' in window;
+
+    var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+    var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
+
+    if (hasIO) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            en.target.classList.add('is-in');
+            io.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+      revealEls.forEach(function (el) { io.observe(el); });
+
+      var ioS = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add('lit'); }
+        });
+      }, { threshold: 0.45 });
+      steps.forEach(function (el) { ioS.observe(el); });
+
+    } else {
+      revealEls.forEach(function (el) { el.classList.add('is-in'); });
+      steps.forEach(function (el) { el.classList.add('lit'); });
+    }
+
+    /* 滚动进度线：支持 CSS scroll-driven 时交给 CSS；否则 JS 回退 */
+    var sda = !!(window.CSS && CSS.supports && CSS.supports('animation-timeline', 'view()'));
+    if (sda) { document.documentElement.classList.add('sda'); }
+
+    var rail = document.getElementById('railProgress');
+    var timeline = document.getElementById('timeline');
+    function updateRail() {
+      if (!rail || !timeline) return;
+      var r = timeline.getBoundingClientRect();
+      var vh = window.innerHeight || 800;
+      var p = (vh * 0.85 - r.top) / (r.height + vh * 0.5);
+      p = Math.max(0, Math.min(1, p));
+      rail.style.transform = 'scaleY(' + p.toFixed(4) + ')';
+    }
+    if (rail && timeline && !sda) {
+      window.addEventListener('scroll', updateRail, { passive: true });
+      window.addEventListener('resize', updateRail);
+      updateRail();
+    }
+
+    /* 筛选 */
+    var grid = document.getElementById('grid');
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+    var buttons = Array.prototype.slice.call(document.querySelectorAll('.filter'));
+
+    function applyFilter(filter) {
+      buttons.forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-filter') === filter));
+      });
+      cards.forEach(function (c) {
+        var show = filter === 'all' || c.getAttribute('data-style') === filter;
+        c.hidden = !show;
+        if (show && !reduce && c.animate) {
+          c.animate(
+            [{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }],
+            { duration: 180, easing: 'cubic-bezier(.2,.7,.2,1)' }
+          );
+        }
+      });
+    }
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () { applyFilter(b.getAttribute('data-filter')); });
+    });
+  })();
+</script>
+</body>
+</html>
