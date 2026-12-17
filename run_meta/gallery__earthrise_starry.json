@@ -1,0 +1,92 @@
+{
+  "stage": "gallery",
+  "label": "earthrise_starry",
+  "content_id": "earthrise",
+  "style_id": "starry",
+  "extra_style_id": null,
+  "mix_lambda": null,
+  "out": "assets/img/results/gallery/earthrise_starry.jpg",
+  "config": {
+    "content_layer": "relu4_2",
+    "style_layers": [
+      "relu1_1",
+      "relu2_1",
+      "relu3_1",
+      "relu4_1",
+      "relu5_1"
+    ],
+    "content_weight": 1.0,
+    "style_weight": 500000.0,
+    "iterations": 300,
+    "optimizer": "lbfgs",
+    "learning_rate": 0.02,
+    "seed": 0,
+    "init": "content",
+    "image_size": [
+      480,
+      360
+    ],
+    "style_size": null,
+    "print_every": 50,
+    "preserve_color": false,
+    "device": "auto"
+  },
+  "final": {
+    "step": 300,
+    "total": 1.7694573402404785,
+    "content": 1.0128403902053833,
+    "style": 1.513233996774943e-06
+  },
+  "loss_history": [
+    {
+      "step": 1,
+      "total": 34.662410736083984,
+      "content": 0.6055706739425659,
+      "style": 6.811368075432256e-05
+    },
+    {
+      "step": 50,
+      "total": 3.3199782371520996,
+      "content": 1.5897151231765747,
+      "style": 3.4605259315867443e-06
+    },
+    {
+      "step": 100,
+      "total": 2.365915536880493,
+      "content": 1.306609034538269,
+      "style": 2.1186131107242545e-06
+    },
+    {
+      "step": 150,
+      "total": 2.041719675064087,
+      "content": 1.1699284315109253,
+      "style": 1.7435825157008367e-06
+    },
+    {
+      "step": 200,
+      "total": 1.8937287330627441,
+      "content": 1.0883146524429321,
+      "style": 1.610828235243389e-06
+    },
+    {
+      "step": 250,
+      "total": 1.8141591548919678,
+      "content": 1.0411139726638794,
+      "style": 1.5460904023711919e-06
+    },
+    {
+      "step": 300,
+      "total": 1.7694573402404785,
+      "content": 1.0128403902053833,
+      "style": 1.513233996774943e-06
+    }
+  ],
+  "seconds": 23.890187999990303,
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "peak_gpu_mb": 690.1923828125,
+  "frames_web": [],
+  "content_name": "地球升起",
+  "style_name": "星夜",
+  "extra_style_name": null
+}
