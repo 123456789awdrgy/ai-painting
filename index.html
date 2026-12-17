@@ -626,7 +626,7 @@ python experiments.py --stage all</pre>
           </div>
           <button type="button" class="demo-run" id="demo-run">生成画风</button>
         </div>
-        <p class="demo-status" id="demo-status" role="status" aria-live="polite">模型 6.4 MB，首次生成时下载，之后走浏览器缓存。</p>
+        <p class="demo-status" id="demo-status" role="status" aria-live="polite">模型 6.4 MB，首次生成时下载（可能较慢），之后走浏览器缓存。</p>
         <div class="demo-panes">
           <figure class="photo">
             <img id="demo-in" src="assets/img/source/content_tuebingen.jpg" alt="待风格化的输入图片，默认是图宾根内卡河畔" width="480" height="360">
@@ -871,7 +871,7 @@ python experiments.py --stage all</pre>
     async function getModelBuffer(style) {
       var name = 'demo/models/' + style + '-9.onnx';
       try {
-        var r = await fetchWithTimeout(CDN_BASE + name, 30000);
+        var r = await fetchWithTimeout(CDN_BASE + name, 120000);
         if (r.ok) return await r.arrayBuffer();
       } catch (e) { /* 落到本地 */ }
       var r2 = await fetch(name);
