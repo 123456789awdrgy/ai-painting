@@ -720,7 +720,7 @@ python experiments.py --stage all</pre>
       </div>
 
       <div class="stats">
-        <div class="stat"><b>&lt; 1 s</b><span>单张生成时间：本页浏览器演示实测约 0.4 秒（CPU，224×224）</span></div>
+        <div class="stat"><b>&lt; 1 s</b><span>单张生成时间：本页浏览器演示实测约 0.7 秒（CPU，224×224，int8）</span></div>
         <div class="stat"><b>0</b><span>生成阶段服务器请求：模型下载到本地后离线推理</span></div>
         <div class="stat"><b>4</b><span>预置画风：Candy / Mosaic / Udnie / Rain Princess</span></div>
         <div class="stat"><b>4:3</b><span>明信片成品比例，可直接排版打印</span></div>
@@ -750,7 +750,7 @@ python experiments.py --stage all</pre>
           </div>
           <button type="button" class="demo-run" id="demo-run">生成画风</button>
         </div>
-        <p class="demo-status" id="demo-status" role="status" aria-live="polite">模型 6.4 MB，首次生成时下载（可能较慢），之后走浏览器缓存。</p>
+        <p class="demo-status" id="demo-status" role="status" aria-live="polite">模型 1.7 MB（int8 量化），首次生成时下载，之后走浏览器缓存。</p>
         <div class="demo-panes">
           <figure class="photo">
             <img id="demo-in" src="assets/img/source/content_tuebingen.jpg" alt="待风格化的输入图片，默认是图宾根内卡河畔" width="480" height="360">
@@ -763,7 +763,7 @@ python experiments.py --stage all</pre>
         </div>
       </div>
 
-      <p class="note">模型来自 ONNX Model Zoo 的 fast-neural-style（Johnson et al. 2016），每个 6.4 MB；四个画风的参考图与本页前面用的四张画作不同。输入固定 224×224：先按中心裁成正方形，再缩放到 224。</p>
+      <p class="note">模型来自 ONNX Model Zoo 的 fast-neural-style（Johnson et al. 2016），原始每个 6.4 MB，经 int8 量化后 1.7 MB；四个画风的参考图与本页前面用的四张画作不同。输入固定 224×224：先按中心裁成正方形，再缩放到 224。</p>
     </div>
   </section>
 
@@ -983,6 +983,9 @@ python experiments.py --stage all</pre>
     });
 
     var CDN_BASE = 'https://cdn.jsdelivr.net/gh/123456789awdrgy/ai-painting@main/';
+    var LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+    var wasmWarm = null;
+    var busy = false;
 
     function fetchWithTimeout(url, ms) {
       var ctl = new AbortController();
@@ -992,19 +995,68 @@ python experiments.py --stage all</pre>
       }, function (e) { clearTimeout(timer); throw e; });
     }
 
+    function fetchProgress(url, onPct) {
+      return fetch(url).then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        var total = parseInt(res.headers.get('content-length') || '0', 10);
+        if (!res.body || !res.body.getReader || !total) {
+          return res.arrayBuffer().then(function (buf) { if (onPct) onPct(1); return buf; });
+        }
+        var reader = res.body.getReader();
+        var chunks = [], received = 0;
+        function pump() {
+          return reader.read().then(function (r) {
+            if (r.done) {
+              var out = new Uint8Array(received), off = 0;
+              chunks.forEach(function (c) { out.set(c, off); off += c.length; });
+              return out.buffer;
+            }
+            chunks.push(r.value); received += r.value.length;
+            if (onPct) onPct(received / total);
+            return pump();
+          });
+        }
+        return pump();
+      });
+    }
+
+    function warmRuntime() {
+      if (wasmWarm) return wasmWarm;
+      var url = LOCAL ? new URL('demo/ort/ort-wasm-simd.wasm', document.baseURI).href : (CDN_BASE + 'demo/ort/ort-wasm-simd.wasm');
+      wasmWarm = fetchProgress(url, function (p) {
+        if (!busy && p < 1) setStatus('正在预载运行环境 ' + Math.round(p * 100) + '% …');
+      }).then(function (buf) {
+        if (!busy) setStatus('运行环境就绪，点「生成画风」开始。');
+        return buf;
+      }).catch(function () {
+        wasmWarm = null;
+      });
+      return wasmWarm;
+    }
+
     async function getModelBuffer(style) {
-      var name = 'demo/models/' + style + '-9.onnx';
-      try {
-        var r = await fetchWithTimeout(CDN_BASE + name, 120000);
-        if (r.ok) return await r.arrayBuffer();
-      } catch (e) { /* 落到本地 */ }
-      var r2 = await fetch(name);
-      if (!r2.ok) throw new Error('模型下载失败 ' + r2.status);
-      return await r2.arrayBuffer();
+      var q = 'demo/models_q/' + style + '-9.q.onnx';
+      var tries = LOCAL
+        ? [{ url: q }, { url: CDN_BASE + q }]
+        : [{ url: CDN_BASE + q }, { url: q }];
+      tries.push({ url: 'demo/models/' + style + '-9.onnx' });
+      var lastErr = null;
+      for (var i = 0; i < tries.length; i++) {
+        var url = tries[i].url;
+        try {
+          var buf = await fetchProgress(url, function (p) {
+            if (p < 1) setStatus('正在下载模型 ' + Math.round(p * 100) + '% …');
+          });
+          setStatus('模型下载完成，正在初始化…');
+          return buf;
+        } catch (e) { lastErr = e; }
+      }
+      throw lastErr || new Error('模型下载失败');
     }
 
     async function makeSession(buf) {
-      var paths = [CDN_BASE + 'demo/ort/', new URL('demo/ort/', document.baseURI).href];
+      var localDir = new URL('demo/ort/', document.baseURI).href;
+      var paths = LOCAL ? [localDir, CDN_BASE + 'demo/ort/'] : [CDN_BASE + 'demo/ort/', localDir];
       var lastErr = null;
       for (var i = 0; i < paths.length; i++) {
         try {
@@ -1018,10 +1070,24 @@ python experiments.py --stage all</pre>
 
     async function loadSession(style) {
       if (sessions[style]) return sessions[style];
+      await warmRuntime();
       var buf = await getModelBuffer(style);
       var sess = await makeSession(buf);
       sessions[style] = sess;
       return sess;
+    }
+
+    // 滚动到试用区附近时，提前缓存 wasm（jsDelivr 缓存一周）
+    if ('IntersectionObserver' in window) {
+      var demoEl = document.getElementById('demo');
+      if (demoEl) {
+        var ioDemo = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { warmRuntime(); ioDemo.disconnect(); }
+          });
+        }, { rootMargin: '600px 0px' });
+        ioDemo.observe(demoEl);
+      }
     }
 
     function prep(img) {
@@ -1043,6 +1109,7 @@ python experiments.py --stage all</pre>
 
     async function run() {
       runBtn.disabled = true;
+      busy = true;
       try {
         if (!inImg.complete || !inImg.naturalWidth) await inImg.decode();
         setStatus('正在加载模型（' + current + '）…');
@@ -1071,6 +1138,7 @@ python experiments.py --stage all</pre>
         setStatus('出错了：' + (e && e.message ? e.message : e));
       }
       runBtn.disabled = false;
+      busy = false;
     }
 
     runBtn.addEventListener('click', run);
