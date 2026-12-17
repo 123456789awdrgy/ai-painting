@@ -27,10 +27,6 @@ STYLE_NAMES = {x["id"]: x["name"] for x in STYLES}
 
 SITE_URL = "https://123456789awdrgy.github.io/ai-painting/"
 REPO_URL = "https://github.com/123456789awdrgy/ai-painting"
-PREVIOUS = [
-    ("MLP 学 XOR", "https://123456789awdrgy.github.io/mlp-xor/"),
-    ("语音识别", "https://123456789awdrgy.github.io/asr-demo/"),
-]
 
 CREDITS = {
     "tuebingen": {
@@ -858,10 +854,8 @@ total = content_weight * content_loss(feats[<span class="s">"relu4_2"</span>], c
       <p>无外部字体、分析脚本或第三方图片请求。代码与记录在本仓库。</p>
     </div>
     <div class="footer-col">
-      <p class="footer-title">其他作业</p>
+      <p class="footer-title">代码</p>
       <ul class="footer-links">
-        <li><a href="{PREVIOUS[0][1]}" target="_blank" rel="noopener">MLP 学 XOR</a></li>
-        <li><a href="{PREVIOUS[1][1]}" target="_blank" rel="noopener">语音识别</a></li>
         <li><a href="{REPO_URL}" target="_blank" rel="noopener">GitHub</a></li>
       </ul>
     </div>
