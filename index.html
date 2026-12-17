@@ -986,6 +986,7 @@ python experiments.py --stage all</pre>
     var LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
     var wasmWarm = null;
     var busy = false;
+    var modelBuffers = {};
 
     function fetchWithTimeout(url, ms) {
       var ctl = new AbortController();
@@ -1034,7 +1035,17 @@ python experiments.py --stage all</pre>
       return wasmWarm;
     }
 
+    function prefetchModel(style) {
+      if (modelBuffers[style] || sessions[style]) return;
+      var q = 'demo/models_q/' + style + '-9.q.onnx';
+      var url = LOCAL ? q : (CDN_BASE + q);
+      fetchProgress(url, function () {}).then(function (buf) {
+        if (!modelBuffers[style]) modelBuffers[style] = buf;
+      }).catch(function () {});
+    }
+
     async function getModelBuffer(style) {
+      if (modelBuffers[style]) { var cached = modelBuffers[style]; delete modelBuffers[style]; return cached; }
       var q = 'demo/models_q/' + style + '-9.q.onnx';
       var tries = LOCAL
         ? [{ url: q }, { url: CDN_BASE + q }]
@@ -1070,8 +1081,10 @@ python experiments.py --stage all</pre>
 
     async function loadSession(style) {
       if (sessions[style]) return sessions[style];
-      await warmRuntime();
-      var buf = await getModelBuffer(style);
+      var wasmP = warmRuntime();
+      var bufP = getModelBuffer(style);
+      var buf = await bufP;
+      await wasmP;
       var sess = await makeSession(buf);
       sessions[style] = sess;
       return sess;
@@ -1083,7 +1096,7 @@ python experiments.py --stage all</pre>
       if (demoEl) {
         var ioDemo = new IntersectionObserver(function (entries) {
           entries.forEach(function (en) {
-            if (en.isIntersecting) { warmRuntime(); ioDemo.disconnect(); }
+            if (en.isIntersecting) { warmRuntime(); prefetchModel('candy'); ioDemo.disconnect(); }
           });
         }, { rootMargin: '600px 0px' });
         ioDemo.observe(demoEl);
