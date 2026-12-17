@@ -1,0 +1,92 @@
+{
+  "stage": "weights",
+  "label": "1e5",
+  "content_id": "tuebingen",
+  "style_id": "starry",
+  "extra_style_id": null,
+  "mix_lambda": null,
+  "out": "assets/img/results/weights/beta_1e5.jpg",
+  "config": {
+    "content_layer": "relu4_2",
+    "style_layers": [
+      "relu1_1",
+      "relu2_1",
+      "relu3_1",
+      "relu4_1",
+      "relu5_1"
+    ],
+    "content_weight": 1.0,
+    "style_weight": 100000.0,
+    "iterations": 300,
+    "optimizer": "lbfgs",
+    "learning_rate": 0.02,
+    "seed": 0,
+    "init": "content",
+    "image_size": [
+      480,
+      360
+    ],
+    "style_size": null,
+    "print_every": 50,
+    "preserve_color": false,
+    "device": "auto"
+  },
+  "final": {
+    "step": 300,
+    "total": 1.1200573444366455,
+    "content": 0.35320281982421875,
+    "style": 7.66854554967722e-06
+  },
+  "loss_history": [
+    {
+      "step": 1,
+      "total": 4.894498825073242,
+      "content": 0.0774599090218544,
+      "style": 4.817039007321e-05
+    },
+    {
+      "step": 50,
+      "total": 1.652600646018982,
+      "content": 0.4944833815097809,
+      "style": 1.158117265731562e-05
+    },
+    {
+      "step": 100,
+      "total": 1.3561581373214722,
+      "content": 0.42765820026397705,
+      "style": 9.284999578085262e-06
+    },
+    {
+      "step": 150,
+      "total": 1.2413088083267212,
+      "content": 0.38882261514663696,
+      "style": 8.524862096237484e-06
+    },
+    {
+      "step": 200,
+      "total": 1.1811071634292603,
+      "content": 0.37028923630714417,
+      "style": 8.10817891760962e-06
+    },
+    {
+      "step": 250,
+      "total": 1.1433994770050049,
+      "content": 0.3610460162162781,
+      "style": 7.823534360795747e-06
+    },
+    {
+      "step": 300,
+      "total": 1.1200573444366455,
+      "content": 0.35320281982421875,
+      "style": 7.66854554967722e-06
+    }
+  ],
+  "seconds": 23.85992149997037,
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "peak_gpu_mb": 693.3828125,
+  "frames_web": [],
+  "content_name": "图宾根内卡河畔",
+  "style_name": "星夜",
+  "extra_style_name": null
+}
