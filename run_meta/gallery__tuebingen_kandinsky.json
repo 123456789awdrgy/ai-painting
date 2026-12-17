@@ -1,0 +1,92 @@
+{
+  "stage": "gallery",
+  "label": "tuebingen_kandinsky",
+  "content_id": "tuebingen",
+  "style_id": "kandinsky",
+  "extra_style_id": null,
+  "mix_lambda": null,
+  "out": "assets/img/results/gallery/tuebingen_kandinsky.jpg",
+  "config": {
+    "content_layer": "relu4_2",
+    "style_layers": [
+      "relu1_1",
+      "relu2_1",
+      "relu3_1",
+      "relu4_1",
+      "relu5_1"
+    ],
+    "content_weight": 1.0,
+    "style_weight": 500000.0,
+    "iterations": 300,
+    "optimizer": "lbfgs",
+    "learning_rate": 0.02,
+    "seed": 0,
+    "init": "content",
+    "image_size": [
+      480,
+      360
+    ],
+    "style_size": null,
+    "print_every": 50,
+    "preserve_color": false,
+    "device": "auto"
+  },
+  "final": {
+    "step": 300,
+    "total": 8.351303100585938,
+    "content": 4.5809125900268555,
+    "style": 7.540782007708913e-06
+  },
+  "loss_history": [
+    {
+      "step": 1,
+      "total": 71.9854965209961,
+      "content": 0.3603275418281555,
+      "style": 0.00014325033407658339
+    },
+    {
+      "step": 50,
+      "total": 10.299174308776855,
+      "content": 5.262027740478516,
+      "style": 1.0074292731587775e-05
+    },
+    {
+      "step": 100,
+      "total": 9.160531997680664,
+      "content": 4.901649475097656,
+      "style": 8.51776530907955e-06
+    },
+    {
+      "step": 150,
+      "total": 8.806063652038574,
+      "content": 4.756911754608154,
+      "style": 8.09830362413777e-06
+    },
+    {
+      "step": 200,
+      "total": 8.596128463745117,
+      "content": 4.6829047203063965,
+      "style": 7.826448381820228e-06
+    },
+    {
+      "step": 250,
+      "total": 8.450628280639648,
+      "content": 4.623224258422852,
+      "style": 7.654808541701641e-06
+    },
+    {
+      "step": 300,
+      "total": 8.351303100585938,
+      "content": 4.5809125900268555,
+      "style": 7.540782007708913e-06
+    }
+  ],
+  "seconds": 31.383006000018213,
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "peak_gpu_mb": 692.50048828125,
+  "frames_web": [],
+  "content_name": "图宾根内卡河畔",
+  "style_name": "构成第八号",
+  "extra_style_name": null
+}
