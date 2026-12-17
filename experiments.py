@@ -33,10 +33,10 @@ CONTENTS = [
     {"id": "earthrise", "name": "地球升起", "short": "地球升起", "file": "earthrise.jpg"},
 ]
 STYLES = [
-    {"id": "starry", "name": "星夜", "short": "星夜", "file": "starry.jpg"},
-    {"id": "wave", "name": "神奈川冲浪里", "short": "神奈川", "file": "wave.jpg"},
-    {"id": "scream", "name": "呐喊", "short": "呐喊", "file": "scream.jpg"},
-    {"id": "kandinsky", "name": "构成第八号", "short": "构成第八号", "file": "kandinsky.jpg"},
+    {"id": "candy", "name": "Candy", "short": "Candy", "file": "candy.jpg"},
+    {"id": "mosaic", "name": "Mosaic", "short": "Mosaic", "file": "mosaic.jpg"},
+    {"id": "udnie", "name": "Udnie", "short": "Udnie", "file": "udnie.jpg"},
+    {"id": "rain", "name": "Rain Princess", "short": "Rain Princess", "file": "rain-princess.jpg"},
 ]
 CONTENT_BY_ID = {x["id"]: x for x in CONTENTS}
 STYLE_BY_ID = {x["id"]: x for x in STYLES}
@@ -162,22 +162,22 @@ def stage_gallery(resume: bool) -> None:
 def stage_hero(resume: bool) -> None:
     run_and_save(
         stage="hero",
-        label="tuebingen_starry",
+        label="tuebingen_candy",
         content_id="tuebingen",
-        style_id="starry",
-        out_path=ROOT / "assets" / "img" / "hero_tuebingen_starry.jpg",
+        style_id="candy",
+        out_path=ROOT / "assets" / "img" / "hero_tuebingen_candy.jpg",
         cfg=make_cfg(image_size=(720, 540), style_weight=5.0e5),
         resume=resume,
     )
 
 
 def stage_trace(resume: bool) -> None:
-    out = RESULTS / "trace" / "tuebingen_starry_300.jpg"
+    out = RESULTS / "trace" / "tuebingen_candy_300.jpg"
     run_and_save(
         stage="trace",
-        label="tuebingen_starry",
+        label="tuebingen_candy",
         content_id="tuebingen",
-        style_id="starry",
+        style_id="candy",
         out_path=out,
         cfg=make_cfg(image_size=(480, 360), style_weight=5.0e5, print_every=5),
         resume=resume,
@@ -192,7 +192,7 @@ def stage_weights(resume: bool) -> None:
             stage="weights",
             label=label,
             content_id="tuebingen",
-            style_id="starry",
+            style_id="candy",
             out_path=RESULTS / "weights" / f"beta_{label}.jpg",
             cfg=make_cfg(image_size=(480, 360), style_weight=beta),
             resume=resume,
@@ -205,7 +205,7 @@ def stage_content_layers(resume: bool) -> None:
             stage="content_layers",
             label=layer,
             content_id="tuebingen",
-            style_id="starry",
+            style_id="candy",
             out_path=RESULTS / "content_layers" / f"{layer}.jpg",
             cfg=make_cfg(image_size=(480, 360), content_layer=layer),
             resume=resume,
@@ -223,7 +223,7 @@ def stage_style_layers(resume: bool) -> None:
             stage="style_layers",
             label=name,
             content_id="tuebingen",
-            style_id="starry",
+            style_id="candy",
             out_path=RESULTS / "style_layers" / f"{name}.jpg",
             cfg=make_cfg(image_size=(480, 360), style_layers=layers),
             resume=resume,
@@ -237,11 +237,11 @@ def stage_mix(resume: bool) -> None:
             stage="mix",
             label=label,
             content_id="tuebingen",
-            style_id="starry",
+            style_id="candy",
             out_path=RESULTS / "mix" / f"mix_{label}.jpg",
             cfg=make_cfg(image_size=(480, 360)),
             resume=resume,
-            extra_style_id="wave",
+            extra_style_id="mosaic",
             mix_lambda=lam,
         )
 

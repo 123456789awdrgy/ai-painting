@@ -21,8 +21,8 @@ FIG.mkdir(parents=True, exist_ok=True)
 
 def make_crops() -> None:
     specs = [
-        ("cat", "cat_wave", (60, 0, 220, 160)),
-        ("pearl", "pearl_kandinsky", (125, 0, 345, 220)),
+        ("cat", "cat_mosaic", (60, 0, 220, 160)),
+        ("pearl", "pearl_rain", (125, 0, 345, 220)),
     ]
     for content_id, stylized_name, box in specs:
         content_path = SOURCE / f"{content_id}.jpg"
@@ -53,8 +53,8 @@ def colormap(values: np.ndarray, vmax: float) -> np.ndarray:
 
 
 def make_gram() -> None:
-    style = pil_to_tensor(prepare_image(SOURCE / "starry.jpg", (480, 360), crop=False))
-    output = pil_to_tensor(Image.open(GALLERY / "tuebingen_starry.jpg").convert("RGB"))
+    style = pil_to_tensor(prepare_image(SOURCE / "candy.jpg", (480, 360), crop=False))
+    output = pil_to_tensor(Image.open(GALLERY / "tuebingen_candy.jpg").convert("RGB"))
     net = VGG19Features(["relu3_1"]).eval()
     device = next(net.parameters()).device
     with torch.no_grad():
