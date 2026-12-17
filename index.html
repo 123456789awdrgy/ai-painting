@@ -8,6 +8,8 @@
 <title>让照片向一幅画靠近 · AI 绘画大师</title>
 <meta name="theme-color" content="#0D1117">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="assets/img/hero_tuebingen_starry.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/source/content_tuebingen.webp" type="image/webp" fetchpriority="high">
 <style>
   :root{
     --bg:#0D1117;
@@ -422,12 +424,12 @@
       <div class="compare-wrap">
         <div class="compare" role="img" aria-label="风格迁移前后对比：左侧是图宾根内卡河畔的照片，右侧是同一张照片在《星夜》风格下的结果">
           <div class="pane pane-a">
-            <img src="assets/img/source/content_tuebingen.jpg" alt="内容图：图宾根内卡河畔" width="480" height="360">
+            <img src="assets/img/source/content_tuebingen.webp" alt="内容图：图宾根内卡河畔" width="720" height="540" fetchpriority="high">
             <span class="pane-sub">content</span>
             <span class="pane-label">内容图</span>
           </div>
           <div class="pane pane-b">
-            <img src="assets/img/hero_tuebingen_starry.jpg" alt="风格化结果：图宾根内卡河畔 × 梵高《星夜》" width="720" height="540">
+            <img src="assets/img/hero_tuebingen_starry.webp" alt="风格化结果：图宾根内卡河畔 × 梵高《星夜》" width="720" height="540" fetchpriority="high">
             <span class="pane-sub">output</span>
             <span class="pane-label">风格化</span>
           </div>
@@ -484,11 +486,11 @@
 
       <div class="figrow">
         <figure class="photo">
-          <img class="gram" src="assets/img/figures/gram_target.jpg" alt="风格图《星夜》在 relu3_1 的 Gram 矩阵" loading="lazy">
+          <img class="gram" src="assets/img/figures/gram_target.webp" alt="风格图《星夜》在 relu3_1 的 Gram 矩阵" loading="lazy">
           <figcaption><b>目标：风格图在 relu3_1 的 Gram</b>横纵轴 256 个通道，颜色越深相关性越强。</figcaption>
         </figure>
         <figure class="photo">
-          <img class="gram" src="assets/img/figures/gram_output.jpg" alt="生成图在第 300 步的 Gram 矩阵" loading="lazy">
+          <img class="gram" src="assets/img/figures/gram_output.webp" alt="生成图在第 300 步的 Gram 矩阵" loading="lazy">
           <figcaption><b>输出：第 300 步同一层的 Gram</b>同一层、同一归一化尺度。</figcaption>
         </figure>
       </div>
@@ -520,70 +522,70 @@
 
       <ul class="grid" id="grid">
         <li class="tile" data-style="starry">
-          <a class="shot" href="assets/img/results/gallery/tuebingen_starry.jpg" target="_blank" rel="noopener" aria-label="打开大图：图宾根内卡河畔 × 星夜"><img src="assets/img/results/gallery/tuebingen_starry.jpg" alt="图宾根内卡河畔，星夜风格" width="480" height="360" loading="lazy"></a>
+          <a class="shot" href="assets/img/results/gallery/tuebingen_starry.webp" target="_blank" rel="noopener" aria-label="打开大图：图宾根内卡河畔 × 星夜"><img src="assets/img/results/gallery/tuebingen_starry.webp" alt="图宾根内卡河畔，星夜风格" width="480" height="360" loading="lazy"></a>
           <div class="meta"><span class="name">图宾根</span><span class="sub">星夜</span></div>
         </li>
         <li class="tile" data-style="starry">
-          <a class="shot" href="assets/img/results/gallery/cat_starry.jpg" target="_blank" rel="noopener" aria-label="打开大图：雪地里的猫 × 星夜"><img src="assets/img/results/gallery/cat_starry.jpg" alt="雪地里的猫，星夜风格" width="480" height="360" loading="lazy"></a>
+          <a class="shot" href="assets/img/results/gallery/cat_starry.webp" target="_blank" rel="noopener" aria-label="打开大图：雪地里的猫 × 星夜"><img src="assets/img/results/gallery/cat_starry.webp" alt="雪地里的猫，星夜风格" width="480" height="360" loading="lazy"></a>
           <div class="meta"><span class="name">雪地猫</span><span class="sub">星夜</span></div>
         </li>
         <li class="tile" data-style="starry">
-          <a class="shot" href="assets/img/results/gallery/pearl_starry.jpg" target="_blank" rel="noopener" aria-label="打开大图：戴珍珠耳环的少女 × 星夜"><img src="assets/img/results/gallery/pearl_starry.jpg" alt="戴珍珠耳环的少女，星夜风格" width="480" height="360" loading="lazy"></a>
+          <a class="shot" href="assets/img/results/gallery/pearl_starry.webp" target="_blank" rel="noopener" aria-label="打开大图：戴珍珠耳环的少女 × 星夜"><img src="assets/img/results/gallery/pearl_starry.webp" alt="戴珍珠耳环的少女，星夜风格" width="480" height="360" loading="lazy"></a>
           <div class="meta"><span class="name">少女</span><span class="sub">星夜</span></div>
         </li>
         <li class="tile" data-style="starry">
-          <a class="shot" href="assets/img/results/gallery/earthrise_starry.jpg" target="_blank" rel="noopener" aria-label="打开大图：地球升起 × 星夜"><img src="assets/img/results/gallery/earthrise_starry.jpg" alt="地球升起，星夜风格" width="480" height="360" loading="lazy"></a>
+          <a class="shot" href="assets/img/results/gallery/earthrise_starry.webp" target="_blank" rel="noopener" aria-label="打开大图：地球升起 × 星夜"><img src="assets/img/results/gallery/earthrise_starry.webp" alt="地球升起，星夜风格" width="480" height="360" loading="lazy"></a>
           <div class="meta"><span class="name">地球升起</span><span class="sub">星夜</span></div>
         </li>
 
         <li class="tile" data-style="wave">
-          <a class="shot" href="assets/img/results/gallery/tuebingen_wave.jpg" target="_blank" rel="noopener" aria-label="打开大图：图宾根内卡河畔 × 神奈川冲浪里"><img src="assets/img/results/gallery/tuebingen_wave.jpg" alt="图宾根内卡河畔，神奈川冲浪里风格" width="480" height="360" loading="lazy"></a>
+          <a class="shot" href="assets/img/results/gallery/tuebingen_wave.webp" target="_blank" rel="noopener" aria-label="打开大图：图宾根内卡河畔 × 神奈川冲浪里"><img src="assets/img/results/gallery/tuebingen_wave.webp" alt="图宾根内卡河畔，神奈川冲浪里风格" width="480" height="360" loading="lazy"></a>
           <div class="meta"><span class="name">图宾根</span><span class="sub">神奈川冲浪里</span></div>
         </li>
         <li class="tile" data-style="wave">
-          <a class="shot" href="assets/img/results/gallery/cat_wave.jpg" target="_blank" rel="noopener" aria-label="打开大图：雪地里的猫 × 神奈川冲浪里"><img src="assets/img/results/gallery/cat_wave.jpg" alt="雪地里的猫，神奈川冲浪里风格" width="480" height="360" loading="lazy"></a>
+          <a class="shot" href="assets/img/results/gallery/cat_wave.webp" target="_blank" rel="noopener" aria-label="打开大图：雪地里的猫 × 神奈川冲浪里"><img src="assets/img/results/gallery/cat_wave.webp" alt="雪地里的猫，神奈川冲浪里风格" width="480" height="360" loading="lazy"></a>
           <div class="meta"><span class="name">雪地猫</span><span class="sub">神奈川冲浪里</span></div>
         </li>
         <li class="tile" data-style="wave">
-          <a class="shot" href="assets/img/results/gallery/pearl_wave.jpg" target="_blank" rel="noopener" aria-label="打开大图：戴珍珠耳环的少女 × 神奈川冲浪里"><img src="assets/img/results/gallery/pearl_wave.jpg" alt="戴珍珠耳环的少女，神奈川冲浪里风格" width="480" height="360" loading="lazy"></a>
+          <a class="shot" href="assets/img/results/gallery/pearl_wave.webp" target="_blank" rel="noopener" aria-label="打开大图：戴珍珠耳环的少女 × 神奈川冲浪里"><img src="assets/img/results/gallery/pearl_wave.webp" alt="戴珍珠耳环的少女，神奈川冲浪里风格" width="480" height="360" loading="lazy"></a>
           <div class="meta"><span class="name">少女</span><span class="sub">神奈川冲浪里</span></div>
         </li>
         <li class="tile" data-style="wave">
-          <a class="shot" href="assets/img/results/gallery/earthrise_wave.jpg" target="_blank" rel="noopener" aria-label="打开大图：地球升起 × 神奈川冲浪里"><img src="assets/img/results/gallery/earthrise_wave.jpg" alt="地球升起，神奈川冲浪里风格" width="480" height="360" loading="lazy"></a>
+          <a class="shot" href="assets/img/results/gallery/earthrise_wave.webp" target="_blank" rel="noopener" aria-label="打开大图：地球升起 × 神奈川冲浪里"><img src="assets/img/results/gallery/earthrise_wave.webp" alt="地球升起，神奈川冲浪里风格" width="480" height="360" loading="lazy"></a>
           <div class="meta"><span class="name">地球升起</span><span class="sub">神奈川冲浪里</span></div>
         </li>
 
         <li class="tile" data-style="scream">
-          <a class="shot" href="assets/img/results/gallery/tuebingen_scream.jpg" target="_blank" rel="noopener" aria-label="打开大图：图宾根内卡河畔 × 呐喊"><img src="assets/img/results/gallery/tuebingen_scream.jpg" alt="图宾根内卡河畔，呐喊风格" width="480" height="360" loading="lazy"></a>
+          <a class="shot" href="assets/img/results/gallery/tuebingen_scream.webp" target="_blank" rel="noopener" aria-label="打开大图：图宾根内卡河畔 × 呐喊"><img src="assets/img/results/gallery/tuebingen_scream.webp" alt="图宾根内卡河畔，呐喊风格" width="480" height="360" loading="lazy"></a>
           <div class="meta"><span class="name">图宾根</span><span class="sub">呐喊</span></div>
         </li>
         <li class="tile" data-style="scream">
-          <a class="shot" href="assets/img/results/gallery/cat_scream.jpg" target="_blank" rel="noopener" aria-label="打开大图：雪地里的猫 × 呐喊"><img src="assets/img/results/gallery/cat_scream.jpg" alt="雪地里的猫，呐喊风格" width="480" height="360" loading="lazy"></a>
+          <a class="shot" href="assets/img/results/gallery/cat_scream.webp" target="_blank" rel="noopener" aria-label="打开大图：雪地里的猫 × 呐喊"><img src="assets/img/results/gallery/cat_scream.webp" alt="雪地里的猫，呐喊风格" width="480" height="360" loading="lazy"></a>
           <div class="meta"><span class="name">雪地猫</span><span class="sub">呐喊</span></div>
         </li>
         <li class="tile" data-style="scream">
-          <a class="shot" href="assets/img/results/gallery/pearl_scream.jpg" target="_blank" rel="noopener" aria-label="打开大图：戴珍珠耳环的少女 × 呐喊"><img src="assets/img/results/gallery/pearl_scream.jpg" alt="戴珍珠耳环的少女，呐喊风格" width="480" height="360" loading="lazy"></a>
+          <a class="shot" href="assets/img/results/gallery/pearl_scream.webp" target="_blank" rel="noopener" aria-label="打开大图：戴珍珠耳环的少女 × 呐喊"><img src="assets/img/results/gallery/pearl_scream.webp" alt="戴珍珠耳环的少女，呐喊风格" width="480" height="360" loading="lazy"></a>
           <div class="meta"><span class="name">少女</span><span class="sub">呐喊</span></div>
         </li>
         <li class="tile" data-style="scream">
-          <a class="shot" href="assets/img/results/gallery/earthrise_scream.jpg" target="_blank" rel="noopener" aria-label="打开大图：地球升起 × 呐喊"><img src="assets/img/results/gallery/earthrise_scream.jpg" alt="地球升起，呐喊风格" width="480" height="360" loading="lazy"></a>
+          <a class="shot" href="assets/img/results/gallery/earthrise_scream.webp" target="_blank" rel="noopener" aria-label="打开大图：地球升起 × 呐喊"><img src="assets/img/results/gallery/earthrise_scream.webp" alt="地球升起，呐喊风格" width="480" height="360" loading="lazy"></a>
           <div class="meta"><span class="name">地球升起</span><span class="sub">呐喊</span></div>
         </li>
 
         <li class="tile" data-style="kandinsky">
-          <a class="shot" href="assets/img/results/gallery/tuebingen_kandinsky.jpg" target="_blank" rel="noopener" aria-label="打开大图：图宾根内卡河畔 × 构成第八号"><img src="assets/img/results/gallery/tuebingen_kandinsky.jpg" alt="图宾根内卡河畔，构成第八号风格" width="480" height="360" loading="lazy"></a>
+          <a class="shot" href="assets/img/results/gallery/tuebingen_kandinsky.webp" target="_blank" rel="noopener" aria-label="打开大图：图宾根内卡河畔 × 构成第八号"><img src="assets/img/results/gallery/tuebingen_kandinsky.webp" alt="图宾根内卡河畔，构成第八号风格" width="480" height="360" loading="lazy"></a>
           <div class="meta"><span class="name">图宾根</span><span class="sub">构成第八号</span></div>
         </li>
         <li class="tile" data-style="kandinsky">
-          <a class="shot" href="assets/img/results/gallery/cat_kandinsky.jpg" target="_blank" rel="noopener" aria-label="打开大图：雪地里的猫 × 构成第八号"><img src="assets/img/results/gallery/cat_kandinsky.jpg" alt="雪地里的猫，构成第八号风格" width="480" height="360" loading="lazy"></a>
+          <a class="shot" href="assets/img/results/gallery/cat_kandinsky.webp" target="_blank" rel="noopener" aria-label="打开大图：雪地里的猫 × 构成第八号"><img src="assets/img/results/gallery/cat_kandinsky.webp" alt="雪地里的猫，构成第八号风格" width="480" height="360" loading="lazy"></a>
           <div class="meta"><span class="name">雪地猫</span><span class="sub">构成第八号</span></div>
         </li>
         <li class="tile" data-style="kandinsky">
-          <a class="shot" href="assets/img/results/gallery/pearl_kandinsky.jpg" target="_blank" rel="noopener" aria-label="打开大图：戴珍珠耳环的少女 × 构成第八号"><img src="assets/img/results/gallery/pearl_kandinsky.jpg" alt="戴珍珠耳环的少女，构成第八号风格" width="480" height="360" loading="lazy"></a>
+          <a class="shot" href="assets/img/results/gallery/pearl_kandinsky.webp" target="_blank" rel="noopener" aria-label="打开大图：戴珍珠耳环的少女 × 构成第八号"><img src="assets/img/results/gallery/pearl_kandinsky.webp" alt="戴珍珠耳环的少女，构成第八号风格" width="480" height="360" loading="lazy"></a>
           <div class="meta"><span class="name">少女</span><span class="sub">构成第八号</span></div>
         </li>
         <li class="tile" data-style="kandinsky">
-          <a class="shot" href="assets/img/results/gallery/earthrise_kandinsky.jpg" target="_blank" rel="noopener" aria-label="打开大图：地球升起 × 构成第八号"><img src="assets/img/results/gallery/earthrise_kandinsky.jpg" alt="地球升起，构成第八号风格" width="480" height="360" loading="lazy"></a>
+          <a class="shot" href="assets/img/results/gallery/earthrise_kandinsky.webp" target="_blank" rel="noopener" aria-label="打开大图：地球升起 × 构成第八号"><img src="assets/img/results/gallery/earthrise_kandinsky.webp" alt="地球升起，构成第八号风格" width="480" height="360" loading="lazy"></a>
           <div class="meta"><span class="name">地球升起</span><span class="sub">构成第八号</span></div>
         </li>
       </ul>
@@ -605,13 +607,13 @@
       </div>
 
       <div class="strip" role="group" aria-label="优化过程帧" tabindex="0">
-        <figure><img src="assets/img/results/trace/frames/step_0001.jpg" alt="第 1 步" width="480" height="360" loading="lazy"><figcaption>1 步</figcaption></figure>
-        <figure><img src="assets/img/results/trace/frames/step_0005.jpg" alt="第 5 步" width="480" height="360" loading="lazy"><figcaption>5 步</figcaption></figure>
-        <figure><img src="assets/img/results/trace/frames/step_0020.jpg" alt="第 20 步" width="480" height="360" loading="lazy"><figcaption>20 步</figcaption></figure>
-        <figure><img src="assets/img/results/trace/frames/step_0050.jpg" alt="第 50 步" width="480" height="360" loading="lazy"><figcaption>50 步</figcaption></figure>
-        <figure><img src="assets/img/results/trace/frames/step_0100.jpg" alt="第 100 步" width="480" height="360" loading="lazy"><figcaption>100 步</figcaption></figure>
-        <figure><img src="assets/img/results/trace/frames/step_0200.jpg" alt="第 200 步" width="480" height="360" loading="lazy"><figcaption>200 步</figcaption></figure>
-        <figure><img src="assets/img/results/trace/frames/step_0300.jpg" alt="第 300 步" width="480" height="360" loading="lazy"><figcaption>300 步</figcaption></figure>
+        <figure><img src="assets/img/results/trace/frames/step_0001.webp" alt="第 1 步" width="480" height="360" loading="lazy"><figcaption>1 步</figcaption></figure>
+        <figure><img src="assets/img/results/trace/frames/step_0005.webp" alt="第 5 步" width="480" height="360" loading="lazy"><figcaption>5 步</figcaption></figure>
+        <figure><img src="assets/img/results/trace/frames/step_0020.webp" alt="第 20 步" width="480" height="360" loading="lazy"><figcaption>20 步</figcaption></figure>
+        <figure><img src="assets/img/results/trace/frames/step_0050.webp" alt="第 50 步" width="480" height="360" loading="lazy"><figcaption>50 步</figcaption></figure>
+        <figure><img src="assets/img/results/trace/frames/step_0100.webp" alt="第 100 步" width="480" height="360" loading="lazy"><figcaption>100 步</figcaption></figure>
+        <figure><img src="assets/img/results/trace/frames/step_0200.webp" alt="第 200 步" width="480" height="360" loading="lazy"><figcaption>200 步</figcaption></figure>
+        <figure><img src="assets/img/results/trace/frames/step_0300.webp" alt="第 300 步" width="480" height="360" loading="lazy"><figcaption>300 步</figcaption></figure>
       </div>
 
       <div class="chart" role="group" aria-label="总损失曲线">
@@ -663,10 +665,10 @@ python experiments.py --stage all</pre>
         <h4>风格权重 β</h4>
         <p>β 越大，风格越重。下面四张都是「图宾根 × 星夜」，只改 β。</p>
         <div class="figrow four">
-          <figure class="photo"><img src="assets/img/results/weights/beta_1e4.jpg" alt="β = 1e4" loading="lazy"><figcaption><b>β = 1×10⁴</b>几乎还贴着原图</figcaption></figure>
-          <figure class="photo"><img src="assets/img/results/weights/beta_1e5.jpg" alt="β = 1e5" loading="lazy"><figcaption><b>β = 1×10⁵</b>轻微笔触</figcaption></figure>
-          <figure class="photo"><img src="assets/img/results/weights/beta_5e5.jpg" alt="β = 5e5" loading="lazy"><figcaption><b>β = 5×10⁵</b>本页默认</figcaption></figure>
-          <figure class="photo"><img src="assets/img/results/weights/beta_2e6.jpg" alt="β = 2e6" loading="lazy"><figcaption><b>β = 2×10⁶</b>风格更重，细节更碎</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/weights/beta_1e4.webp" alt="β = 1e4" loading="lazy"><figcaption><b>β = 1×10⁴</b>几乎还贴着原图</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/weights/beta_1e5.webp" alt="β = 1e5" loading="lazy"><figcaption><b>β = 1×10⁵</b>轻微笔触</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/weights/beta_5e5.webp" alt="β = 5e5" loading="lazy"><figcaption><b>β = 5×10⁵</b>本页默认</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/weights/beta_2e6.webp" alt="β = 2e6" loading="lazy"><figcaption><b>β = 2×10⁶</b>风格更重，细节更碎</figcaption></figure>
         </div>
       </div>
 
@@ -674,10 +676,10 @@ python experiments.py --stage all</pre>
         <h4>内容层</h4>
         <p>β = 5×10⁵，风格层五层。内容层越浅，窗框、树叶边缘保留得越多；越深，局部细节越交给风格。</p>
         <div class="figrow four">
-          <figure class="photo"><img src="assets/img/results/content_layers/relu2_2.jpg" alt="内容层 relu2_2" loading="lazy"><figcaption><b>relu2_2</b>最保守，细节保留最多</figcaption></figure>
-          <figure class="photo"><img src="assets/img/results/content_layers/relu3_2.jpg" alt="内容层 relu3_2" loading="lazy"><figcaption><b>relu3_2</b>稍多笔触，整体仍贴原图</figcaption></figure>
-          <figure class="photo"><img src="assets/img/results/content_layers/relu4_2.jpg" alt="内容层 relu4_2" loading="lazy"><figcaption><b>relu4_2</b>本页默认</figcaption></figure>
-          <figure class="photo"><img src="assets/img/results/content_layers/relu5_2.jpg" alt="内容层 relu5_2" loading="lazy"><figcaption><b>relu5_2</b>构图还在，细节让给纹理</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/content_layers/relu2_2.webp" alt="内容层 relu2_2" loading="lazy"><figcaption><b>relu2_2</b>最保守，细节保留最多</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/content_layers/relu3_2.webp" alt="内容层 relu3_2" loading="lazy"><figcaption><b>relu3_2</b>稍多笔触，整体仍贴原图</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/content_layers/relu4_2.webp" alt="内容层 relu4_2" loading="lazy"><figcaption><b>relu4_2</b>本页默认</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/content_layers/relu5_2.webp" alt="内容层 relu5_2" loading="lazy"><figcaption><b>relu5_2</b>构图还在，细节让给纹理</figcaption></figure>
         </div>
       </div>
 
@@ -685,9 +687,9 @@ python experiments.py --stage all</pre>
         <h4>风格层</h4>
         <p>β = 5×10⁵，内容层 relu4_2。五层一起用时每层占 1/5，只留两层时每层占 1/2。</p>
         <div class="figrow three">
-          <figure class="photo"><img src="assets/img/results/style_layers/shallow.jpg" alt="风格层 relu1_1 + relu2_1" loading="lazy"><figcaption><b>relu1_1 + relu2_1</b>偏蓝灰，笔触细碎</figcaption></figure>
-          <figure class="photo"><img src="assets/img/results/style_layers/all.jpg" alt="风格层五层" loading="lazy"><figcaption><b>五层全用</b>深蓝阴影、浅色屋顶、长笔触</figcaption></figure>
-          <figure class="photo"><img src="assets/img/results/style_layers/deep.jpg" alt="风格层 relu4_1 + relu5_1" loading="lazy"><figcaption><b>relu4_1 + relu5_1</b>颜色更近原图，碎笔触更醒目</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/style_layers/shallow.webp" alt="风格层 relu1_1 + relu2_1" loading="lazy"><figcaption><b>relu1_1 + relu2_1</b>偏蓝灰，笔触细碎</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/style_layers/all.webp" alt="风格层五层" loading="lazy"><figcaption><b>五层全用</b>深蓝阴影、浅色屋顶、长笔触</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/style_layers/deep.webp" alt="风格层 relu4_1 + relu5_1" loading="lazy"><figcaption><b>relu4_1 + relu5_1</b>颜色更近原图，碎笔触更醒目</figcaption></figure>
         </div>
       </div>
 
@@ -695,11 +697,11 @@ python experiments.py --stage all</pre>
         <h4>两种风格混合</h4>
         <p>内容仍是图宾根，把《星夜》和《神奈川冲浪里》的五层 Gram 目标按 λ 加权：λ=0 只有星夜，λ=1 只有神奈川。中间值不是两张成品叠加，而是混合后的统计。</p>
         <div class="figrow five">
-          <figure class="photo"><img src="assets/img/results/mix/mix_000.jpg" alt="λ = 0" loading="lazy"><figcaption><b>λ = 0.00</b>星夜</figcaption></figure>
-          <figure class="photo"><img src="assets/img/results/mix/mix_025.jpg" alt="λ = 0.25" loading="lazy"><figcaption><b>λ = 0.25</b>偏星夜</figcaption></figure>
-          <figure class="photo"><img src="assets/img/results/mix/mix_050.jpg" alt="λ = 0.50" loading="lazy"><figcaption><b>λ = 0.50</b>各一半</figcaption></figure>
-          <figure class="photo"><img src="assets/img/results/mix/mix_075.jpg" alt="λ = 0.75" loading="lazy"><figcaption><b>λ = 0.75</b>偏神奈川</figcaption></figure>
-          <figure class="photo"><img src="assets/img/results/mix/mix_100.jpg" alt="λ = 1" loading="lazy"><figcaption><b>λ = 1.00</b>神奈川</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/mix/mix_000.webp" alt="λ = 0" loading="lazy"><figcaption><b>λ = 0.00</b>星夜</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/mix/mix_025.webp" alt="λ = 0.25" loading="lazy"><figcaption><b>λ = 0.25</b>偏星夜</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/mix/mix_050.webp" alt="λ = 0.50" loading="lazy"><figcaption><b>λ = 0.50</b>各一半</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/mix/mix_075.webp" alt="λ = 0.75" loading="lazy"><figcaption><b>λ = 0.75</b>偏神奈川</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/mix/mix_100.webp" alt="λ = 1" loading="lazy"><figcaption><b>λ = 1.00</b>神奈川</figcaption></figure>
         </div>
       </div>
 
@@ -756,7 +758,7 @@ python experiments.py --stage all</pre>
         <p class="demo-status" id="demo-status" role="status" aria-live="polite">模型 1.7 MB（int8 量化），首次生成时下载，之后走浏览器缓存。</p>
         <div class="demo-panes">
           <figure class="photo">
-            <img id="demo-in" src="assets/img/source/content_tuebingen.jpg" alt="待风格化的输入图片，默认是图宾根内卡河畔" width="480" height="360">
+            <img id="demo-in" src="assets/img/source/content_tuebingen.webp" alt="待风格化的输入图片，默认是图宾根内卡河畔" width="480" height="360">
             <figcaption><b>输入</b>默认是图宾根那张；点「选择照片」可换成你的图。</figcaption>
           </figure>
           <figure class="photo">
@@ -785,15 +787,15 @@ python experiments.py --stage all</pre>
       <div class="pair2">
         <figure class="photo">
           <div class="duo">
-            <img src="assets/img/results/crops/cat_original.jpg" alt="猫的原图局部" loading="lazy">
-            <img src="assets/img/results/crops/cat_wave.jpg" alt="猫在神奈川冲浪里风格下的局部" loading="lazy">
+            <img src="assets/img/results/crops/cat_original.webp" alt="猫的原图局部" loading="lazy">
+            <img src="assets/img/results/crops/cat_wave.webp" alt="猫在神奈川冲浪里风格下的局部" loading="lazy">
           </div>
           <figcaption><b>猫的脸 × 神奈川冲浪里</b>轮廓还在，眼睛里原来的高光和胡须被浪花状的纹理改写。</figcaption>
         </figure>
         <figure class="photo">
           <div class="duo">
-            <img src="assets/img/results/crops/pearl_original.jpg" alt="少女的原图局部" loading="lazy">
-            <img src="assets/img/results/crops/pearl_kandinsky.jpg" alt="少女在构成第八号风格下的局部" loading="lazy">
+            <img src="assets/img/results/crops/pearl_original.webp" alt="少女的原图局部" loading="lazy">
+            <img src="assets/img/results/crops/pearl_kandinsky.webp" alt="少女在构成第八号风格下的局部" loading="lazy">
           </div>
           <figcaption><b>少女的脸 × 构成第八号</b>五官仍能认出来，但脸上的阴影被黑色直线切开。</figcaption>
         </figure>
@@ -849,18 +851,18 @@ python experiments.py --stage all</pre>
 
       <h3 style="margin-top:0">内容图</h3>
       <div class="src-grid">
-        <figure class="src"><a href="https://commons.wikimedia.org/wiki/File:T%C3%BCbingen_-_Neckarfront_01.JPG" target="_blank" rel="noopener"><img src="assets/img/source/content_tuebingen.jpg" alt="图宾根内卡河畔" loading="lazy"></a><figcaption><b>图宾根内卡河畔</b>Rabe! · CC BY-SA 3.0</figcaption></figure>
-        <figure class="src"><a href="https://commons.wikimedia.org/wiki/File:Felis_catus-cat_on_snow.jpg" target="_blank" rel="noopener"><img src="assets/img/source/content_cat.jpg" alt="雪地里的猫" loading="lazy"></a><figcaption><b>雪地里的猫</b>Von.grzanka · CC BY-SA 3.0</figcaption></figure>
-        <figure class="src"><a href="https://commons.wikimedia.org/wiki/File:Girl_with_a_Pearl_Earring.jpg" target="_blank" rel="noopener"><img src="assets/img/source/content_pearl.jpg" alt="戴珍珠耳环的少女" loading="lazy"></a><figcaption><b>戴珍珠耳环的少女</b>Vermeer · 公有领域</figcaption></figure>
-        <figure class="src"><a href="https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg" target="_blank" rel="noopener"><img src="assets/img/source/content_earthrise.jpg" alt="地球升起" loading="lazy"></a><figcaption><b>地球升起</b>NASA / Bill Anders · 公有领域</figcaption></figure>
+        <figure class="src"><a href="https://commons.wikimedia.org/wiki/File:T%C3%BCbingen_-_Neckarfront_01.JPG" target="_blank" rel="noopener"><img src="assets/img/source/content_tuebingen.webp" alt="图宾根内卡河畔" loading="lazy"></a><figcaption><b>图宾根内卡河畔</b>Rabe! · CC BY-SA 3.0</figcaption></figure>
+        <figure class="src"><a href="https://commons.wikimedia.org/wiki/File:Felis_catus-cat_on_snow.jpg" target="_blank" rel="noopener"><img src="assets/img/source/content_cat.webp" alt="雪地里的猫" loading="lazy"></a><figcaption><b>雪地里的猫</b>Von.grzanka · CC BY-SA 3.0</figcaption></figure>
+        <figure class="src"><a href="https://commons.wikimedia.org/wiki/File:Girl_with_a_Pearl_Earring.jpg" target="_blank" rel="noopener"><img src="assets/img/source/content_pearl.webp" alt="戴珍珠耳环的少女" loading="lazy"></a><figcaption><b>戴珍珠耳环的少女</b>Vermeer · 公有领域</figcaption></figure>
+        <figure class="src"><a href="https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg" target="_blank" rel="noopener"><img src="assets/img/source/content_earthrise.webp" alt="地球升起" loading="lazy"></a><figcaption><b>地球升起</b>NASA / Bill Anders · 公有领域</figcaption></figure>
       </div>
 
       <h3>风格图</h3>
       <div class="src-grid">
-        <figure class="src"><a href="https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg" target="_blank" rel="noopener"><img src="assets/img/source/style_starry.jpg" alt="星夜" loading="lazy"></a><figcaption><b>《星夜》</b>梵高 · 1889 · 公有领域</figcaption></figure>
-        <figure class="src"><a href="https://commons.wikimedia.org/wiki/File:Great_Wave_off_Kanagawa2.jpg" target="_blank" rel="noopener"><img src="assets/img/source/style_wave.jpg" alt="神奈川冲浪里" loading="lazy"></a><figcaption><b>《神奈川冲浪里》</b>葛饰北斋 · 1831 · 公有领域</figcaption></figure>
-        <figure class="src"><a href="https://commons.wikimedia.org/wiki/File:The_Scream.jpg" target="_blank" rel="noopener"><img src="assets/img/source/style_scream.jpg" alt="呐喊" loading="lazy"></a><figcaption><b>《呐喊》</b>蒙克 · 1893 · 公有领域</figcaption></figure>
-        <figure class="src"><a href="https://commons.wikimedia.org/wiki/File:Vassily_Kandinsky,_1923_-_Composition_8,_huile_sur_toile,_140_cm_x_201_cm,_Mus%C3%A9e_Guggenheim,_New_York.jpg" target="_blank" rel="noopener"><img src="assets/img/source/style_kandinsky.jpg" alt="构成第八号" loading="lazy"></a><figcaption><b>《构成第八号》</b>康定斯基 · 1923 · 公有领域</figcaption></figure>
+        <figure class="src"><a href="https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg" target="_blank" rel="noopener"><img src="assets/img/source/style_starry.webp" alt="星夜" loading="lazy"></a><figcaption><b>《星夜》</b>梵高 · 1889 · 公有领域</figcaption></figure>
+        <figure class="src"><a href="https://commons.wikimedia.org/wiki/File:Great_Wave_off_Kanagawa2.jpg" target="_blank" rel="noopener"><img src="assets/img/source/style_wave.webp" alt="神奈川冲浪里" loading="lazy"></a><figcaption><b>《神奈川冲浪里》</b>葛饰北斋 · 1831 · 公有领域</figcaption></figure>
+        <figure class="src"><a href="https://commons.wikimedia.org/wiki/File:The_Scream.jpg" target="_blank" rel="noopener"><img src="assets/img/source/style_scream.webp" alt="呐喊" loading="lazy"></a><figcaption><b>《呐喊》</b>蒙克 · 1893 · 公有领域</figcaption></figure>
+        <figure class="src"><a href="https://commons.wikimedia.org/wiki/File:Vassily_Kandinsky,_1923_-_Composition_8,_huile_sur_toile,_140_cm_x_201_cm,_Mus%C3%A9e_Guggenheim,_New_York.jpg" target="_blank" rel="noopener"><img src="assets/img/source/style_kandinsky.webp" alt="构成第八号" loading="lazy"></a><figcaption><b>《构成第八号》</b>康定斯基 · 1923 · 公有领域</figcaption></figure>
       </div>
 
       <p class="note">内容图居中裁成 4:3，风格图缩放到 480×360 后送入 VGG；网页缩略图另做了缩放。Tübingen 与猫的照片按 <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> 署名；含 CC BY-SA 输入的生成图按其许可提供，其余生成图仅用于本课程作业展示。</p>
@@ -894,7 +896,6 @@ python experiments.py --stage all</pre>
   </div>
 </footer>
 
-<script src="demo/ort/ort.min.js"></script>
 <script>
   (function () {
     var grid = document.getElementById('grid');
@@ -960,14 +961,34 @@ python experiments.py --stage all</pre>
     var styleBtns = Array.prototype.slice.call(document.querySelectorAll('.style-btn'));
     var current = 'candy';
     var sessions = {};
+    var ortLoad = null;
 
     function setStatus(t) { statusEl.textContent = t; }
 
-    if (typeof ort === 'undefined') {
-      setStatus('这个浏览器不支持 WebAssembly 演示，请换用较新的 Chrome / Edge / Safari。');
-      runBtn.disabled = true;
-      return;
+    // Load the 550 KB ONNX Runtime only when the demo is about to be used.
+    function ensureORT() {
+      if (typeof ort !== 'undefined') return Promise.resolve(ort);
+      if (ortLoad) return ortLoad;
+      ortLoad = new Promise(function (resolve, reject) {
+        var script = document.createElement('script');
+        script.src = new URL('demo/ort/ort.min.js', document.baseURI).href;
+        script.async = true;
+        script.onload = function () {
+          if (typeof ort !== 'undefined') resolve(ort);
+          else { ortLoad = null; reject(new Error('ONNX Runtime 加载失败')); }
+        };
+        script.onerror = function () {
+          ortLoad = null;
+          reject(new Error('ONNX Runtime 加载失败'));
+        };
+        document.head.appendChild(script);
+      });
+      return ortLoad;
     }
+
+    function preloadRuntime() { ensureORT().catch(function () {}); }
+    runBtn.addEventListener('pointerenter', preloadRuntime, { once: true });
+    runBtn.addEventListener('focus', preloadRuntime, { once: true });
 
     styleBtns.forEach(function (b) {
       b.addEventListener('click', function () {
@@ -1058,16 +1079,6 @@ python experiments.py --stage all</pre>
       return wasmWarm;
     }
 
-    function prefetchModel(style) {
-      if (modelBuffers[style] || sessions[style]) return;
-      var key = modelKey(style);
-      var q = 'demo/models_q/' + key + '-9.q.onnx';
-      var url = LOCAL ? q : (CDN_BASE + q);
-      fetchProgress(url, function () {}, 30000).then(function (buf) {
-        if (!modelBuffers[style]) modelBuffers[style] = buf;
-      }).catch(function () {});
-    }
-
     async function getModelBuffer(style) {
       if (modelBuffers[style]) { var cached = modelBuffers[style]; delete modelBuffers[style]; return cached; }
       var key = modelKey(style);
@@ -1109,24 +1120,12 @@ python experiments.py --stage all</pre>
       if (sessions[style]) return sessions[style];
       var wasmP = warmRuntime();
       var bufP = getModelBuffer(style);
+      await ensureORT();
       var buf = await bufP;
       await wasmP;
       var sess = await makeSession(buf);
       sessions[style] = sess;
       return sess;
-    }
-
-    // 滚动到试用区附近时，提前缓存 wasm（jsDelivr 缓存一周）
-    if ('IntersectionObserver' in window) {
-      var demoEl = document.getElementById('demo');
-      if (demoEl) {
-        var ioDemo = new IntersectionObserver(function (entries) {
-          entries.forEach(function (en) {
-            if (en.isIntersecting) { warmRuntime(); prefetchModel('candy'); ioDemo.disconnect(); }
-          });
-        }, { rootMargin: '600px 0px' });
-        ioDemo.observe(demoEl);
-      }
     }
 
     function prep(img) {
