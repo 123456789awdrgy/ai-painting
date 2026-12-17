@@ -45,7 +45,9 @@ pip install torch torchvision pillow
 
 第 6 节的上传演示在浏览器里运行 ONNX Runtime Web，模型来自 ONNX Model Zoo 的 fast-neural-style，现用 int8 量化版，约 1.7 MB/个。`demo/models/` 是未量化原模型，`demo/models_q/` 是当前页面优先加载的量化模型，`demo/ort/` 是运行时。
 
-第一次生成要下载运行环境 wasm 和模型；模型缓存后，单次生成不再请求服务器。图片只在本机 canvas 中处理，不会上传。运行时和模型优先走 jsDelivr，失败时回退到 GitHub Pages；单次下载有超时，CDN 无响应时不会一直等。
+ONNX Runtime 脚本、wasm 和模型都只在第一次点击（或聚焦按钮）后才加载；模型缓存后，单次生成不再请求服务器。图片只在本机 canvas 中处理，不会上传。运行时和模型优先走 jsDelivr，失败时回退到 GitHub Pages；单次下载有超时，CDN 无响应时不会一直等。
+
+页面的展示图同时保留了 JPG 原图和网页用 WebP：WebP 更小，仅首屏两张图是 eager，其余延迟加载。
 
 ## 单张图
 
