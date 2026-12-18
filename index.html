@@ -1249,6 +1249,7 @@ python experiments.py --stage all</pre>
       outImg.removeAttribute('src');
       setPlaceholder('正在生成', '首次运行需要下载运行环境，之后会缓存。');
       try {
+        setStatus('正在准备图片…');
         if (!inImg.complete || !inImg.naturalWidth) await inImg.decode();
         setStatus('正在准备模型（' + styleLabel(current) + '）…');
         var sess = await loadSession(current);
