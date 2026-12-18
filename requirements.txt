@@ -1,4 +1,8 @@
-torch>=2.0
-torchvision>=0.15
-Pillow>=9
-numpy>=1.24
+# Versions used for the page's recorded runs.
+torch==2.9.1
+torchvision==0.24.1
+Pillow==12.3.0
+numpy==2.3.5
+# Optional, only for quantize_demo_models.py:
+# onnxruntime
+# onnx
