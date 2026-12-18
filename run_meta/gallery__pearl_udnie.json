@@ -1,0 +1,92 @@
+{
+  "stage": "gallery",
+  "label": "pearl_udnie",
+  "content_id": "pearl",
+  "style_id": "udnie",
+  "extra_style_id": null,
+  "mix_lambda": null,
+  "out": "assets/img/results/gallery/pearl_udnie.jpg",
+  "config": {
+    "content_layer": "relu4_2",
+    "style_layers": [
+      "relu1_1",
+      "relu2_1",
+      "relu3_1",
+      "relu4_1",
+      "relu5_1"
+    ],
+    "content_weight": 1.0,
+    "style_weight": 500000.0,
+    "iterations": 300,
+    "optimizer": "lbfgs",
+    "learning_rate": 0.02,
+    "seed": 0,
+    "init": "content",
+    "image_size": [
+      480,
+      360
+    ],
+    "style_size": null,
+    "print_every": 50,
+    "preserve_color": false,
+    "device": "auto"
+  },
+  "final": {
+    "step": 300,
+    "total": 1.8311171531677246,
+    "content": 0.8873735666275024,
+    "style": 1.8874873148888582e-06
+  },
+  "loss_history": [
+    {
+      "step": 1,
+      "total": 8.26318359375,
+      "content": 0.09141601622104645,
+      "style": 1.6343534298357554e-05
+    },
+    {
+      "step": 50,
+      "total": 2.4424421787261963,
+      "content": 1.034348726272583,
+      "style": 2.8161869067844236e-06
+    },
+    {
+      "step": 100,
+      "total": 2.139275074005127,
+      "content": 0.9692949056625366,
+      "style": 2.3399600195261883e-06
+    },
+    {
+      "step": 150,
+      "total": 2.003661870956421,
+      "content": 0.932033896446228,
+      "style": 2.143255869668792e-06
+    },
+    {
+      "step": 200,
+      "total": 1.9168649911880493,
+      "content": 0.9100956916809082,
+      "style": 2.0135385057074018e-06
+    },
+    {
+      "step": 250,
+      "total": 1.869187831878662,
+      "content": 0.8952851891517639,
+      "style": 1.9478054582577897e-06
+    },
+    {
+      "step": 300,
+      "total": 1.8311171531677246,
+      "content": 0.8873735666275024,
+      "style": 1.8874873148888582e-06
+    }
+  ],
+  "seconds": 29.214176499983296,
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "peak_gpu_mb": 693.38330078125,
+  "frames_web": [],
+  "content_name": "戴珍珠耳环的少女",
+  "style_name": "Udnie",
+  "extra_style_name": null
+}

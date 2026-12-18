@@ -1,0 +1,92 @@
+{
+  "stage": "gallery",
+  "label": "pearl_rain",
+  "content_id": "pearl",
+  "style_id": "rain",
+  "extra_style_id": null,
+  "mix_lambda": null,
+  "out": "assets/img/results/gallery/pearl_rain.jpg",
+  "config": {
+    "content_layer": "relu4_2",
+    "style_layers": [
+      "relu1_1",
+      "relu2_1",
+      "relu3_1",
+      "relu4_1",
+      "relu5_1"
+    ],
+    "content_weight": 1.0,
+    "style_weight": 500000.0,
+    "iterations": 300,
+    "optimizer": "lbfgs",
+    "learning_rate": 0.02,
+    "seed": 0,
+    "init": "content",
+    "image_size": [
+      480,
+      360
+    ],
+    "style_size": null,
+    "print_every": 50,
+    "preserve_color": false,
+    "device": "auto"
+  },
+  "final": {
+    "step": 300,
+    "total": 4.486140727996826,
+    "content": 2.928589105606079,
+    "style": 3.115103481832193e-06
+  },
+  "loss_history": [
+    {
+      "step": 1,
+      "total": 78.05047607421875,
+      "content": 2.2057182788848877,
+      "style": 0.00015168951358646154
+    },
+    {
+      "step": 50,
+      "total": 6.524387359619141,
+      "content": 4.0291314125061035,
+      "style": 4.9905124797078315e-06
+    },
+    {
+      "step": 100,
+      "total": 5.340488433837891,
+      "content": 3.433969259262085,
+      "style": 3.8130381199152907e-06
+    },
+    {
+      "step": 150,
+      "total": 4.913830280303955,
+      "content": 3.1834585666656494,
+      "style": 3.4607430734467926e-06
+    },
+    {
+      "step": 200,
+      "total": 4.682343006134033,
+      "content": 3.048442840576172,
+      "style": 3.267800593675929e-06
+    },
+    {
+      "step": 250,
+      "total": 4.558666706085205,
+      "content": 2.9709157943725586,
+      "style": 3.175501888108556e-06
+    },
+    {
+      "step": 300,
+      "total": 4.486140727996826,
+      "content": 2.928589105606079,
+      "style": 3.115103481832193e-06
+    }
+  ],
+  "seconds": 29.046338899992406,
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "peak_gpu_mb": 693.38330078125,
+  "frames_web": [],
+  "content_name": "戴珍珠耳环的少女",
+  "style_name": "Rain Princess",
+  "extra_style_name": null
+}

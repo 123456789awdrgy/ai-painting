@@ -1,0 +1,92 @@
+{
+  "stage": "gallery",
+  "label": "tuebingen_udnie",
+  "content_id": "tuebingen",
+  "style_id": "udnie",
+  "extra_style_id": null,
+  "mix_lambda": null,
+  "out": "assets/img/results/gallery/tuebingen_udnie.jpg",
+  "config": {
+    "content_layer": "relu4_2",
+    "style_layers": [
+      "relu1_1",
+      "relu2_1",
+      "relu3_1",
+      "relu4_1",
+      "relu5_1"
+    ],
+    "content_weight": 1.0,
+    "style_weight": 500000.0,
+    "iterations": 300,
+    "optimizer": "lbfgs",
+    "learning_rate": 0.02,
+    "seed": 0,
+    "init": "content",
+    "image_size": [
+      480,
+      360
+    ],
+    "style_size": null,
+    "print_every": 50,
+    "preserve_color": false,
+    "device": "auto"
+  },
+  "final": {
+    "step": 300,
+    "total": 3.847005605697632,
+    "content": 1.666841745376587,
+    "style": 4.3603276935755275e-06
+  },
+  "loss_history": [
+    {
+      "step": 1,
+      "total": 31.287023544311523,
+      "content": 0.1352086365222931,
+      "style": 6.230363214854151e-05
+    },
+    {
+      "step": 50,
+      "total": 4.6919026374816895,
+      "content": 1.815221905708313,
+      "style": 5.753361165261595e-06
+    },
+    {
+      "step": 100,
+      "total": 4.217769145965576,
+      "content": 1.7386085987091064,
+      "style": 4.958320914738579e-06
+    },
+    {
+      "step": 150,
+      "total": 4.044305324554443,
+      "content": 1.7057602405548096,
+      "style": 4.67709014628781e-06
+    },
+    {
+      "step": 200,
+      "total": 3.951282262802124,
+      "content": 1.68794846534729,
+      "style": 4.526667453319533e-06
+    },
+    {
+      "step": 250,
+      "total": 3.8904507160186768,
+      "content": 1.67667818069458,
+      "style": 4.4275452637521084e-06
+    },
+    {
+      "step": 300,
+      "total": 3.847005605697632,
+      "content": 1.666841745376587,
+      "style": 4.3603276935755275e-06
+    }
+  ],
+  "seconds": 25.84055280004395,
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "peak_gpu_mb": 690.6279296875,
+  "frames_web": [],
+  "content_name": "图宾根内卡河畔",
+  "style_name": "Udnie",
+  "extra_style_name": null
+}

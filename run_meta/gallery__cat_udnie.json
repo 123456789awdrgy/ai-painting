@@ -1,0 +1,92 @@
+{
+  "stage": "gallery",
+  "label": "cat_udnie",
+  "content_id": "cat",
+  "style_id": "udnie",
+  "extra_style_id": null,
+  "mix_lambda": null,
+  "out": "assets/img/results/gallery/cat_udnie.jpg",
+  "config": {
+    "content_layer": "relu4_2",
+    "style_layers": [
+      "relu1_1",
+      "relu2_1",
+      "relu3_1",
+      "relu4_1",
+      "relu5_1"
+    ],
+    "content_weight": 1.0,
+    "style_weight": 500000.0,
+    "iterations": 300,
+    "optimizer": "lbfgs",
+    "learning_rate": 0.02,
+    "seed": 0,
+    "init": "content",
+    "image_size": [
+      480,
+      360
+    ],
+    "style_size": null,
+    "print_every": 50,
+    "preserve_color": false,
+    "device": "auto"
+  },
+  "final": {
+    "step": 300,
+    "total": 2.221623420715332,
+    "content": 0.9223683476448059,
+    "style": 2.598510036477819e-06
+  },
+  "loss_history": [
+    {
+      "step": 1,
+      "total": 7.83113956451416,
+      "content": 0.12325988709926605,
+      "style": 1.541575875307899e-05
+    },
+    {
+      "step": 50,
+      "total": 2.774474620819092,
+      "content": 0.9956395626068115,
+      "style": 3.5576704249251634e-06
+    },
+    {
+      "step": 100,
+      "total": 2.474740505218506,
+      "content": 0.9708818197250366,
+      "style": 3.00771762340446e-06
+    },
+    {
+      "step": 150,
+      "total": 2.349733829498291,
+      "content": 0.9513930678367615,
+      "style": 2.7966814286628505e-06
+    },
+    {
+      "step": 200,
+      "total": 2.2892649173736572,
+      "content": 0.9405747056007385,
+      "style": 2.6973805233865278e-06
+    },
+    {
+      "step": 250,
+      "total": 2.249274253845215,
+      "content": 0.9296042323112488,
+      "style": 2.6393402094981866e-06
+    },
+    {
+      "step": 300,
+      "total": 2.221623420715332,
+      "content": 0.9223683476448059,
+      "style": 2.598510036477819e-06
+    }
+  ],
+  "seconds": 31.575453100027516,
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "peak_gpu_mb": 692.78271484375,
+  "frames_web": [],
+  "content_name": "雪地里的猫",
+  "style_name": "Udnie",
+  "extra_style_name": null
+}

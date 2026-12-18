@@ -1,0 +1,92 @@
+{
+  "stage": "gallery",
+  "label": "cat_rain",
+  "content_id": "cat",
+  "style_id": "rain",
+  "extra_style_id": null,
+  "mix_lambda": null,
+  "out": "assets/img/results/gallery/cat_rain.jpg",
+  "config": {
+    "content_layer": "relu4_2",
+    "style_layers": [
+      "relu1_1",
+      "relu2_1",
+      "relu3_1",
+      "relu4_1",
+      "relu5_1"
+    ],
+    "content_weight": 1.0,
+    "style_weight": 500000.0,
+    "iterations": 300,
+    "optimizer": "lbfgs",
+    "learning_rate": 0.02,
+    "seed": 0,
+    "init": "content",
+    "image_size": [
+      480,
+      360
+    ],
+    "style_size": null,
+    "print_every": 50,
+    "preserve_color": false,
+    "device": "auto"
+  },
+  "final": {
+    "step": 300,
+    "total": 5.466238975524902,
+    "content": 3.403583526611328,
+    "style": 4.1253115341532975e-06
+  },
+  "loss_history": [
+    {
+      "step": 1,
+      "total": 83.2405014038086,
+      "content": 0.5514681339263916,
+      "style": 0.0001653780636843294
+    },
+    {
+      "step": 50,
+      "total": 7.43789005279541,
+      "content": 4.508908271789551,
+      "style": 5.857963969901903e-06
+    },
+    {
+      "step": 100,
+      "total": 6.280411720275879,
+      "content": 3.8707964420318604,
+      "style": 4.819230071007041e-06
+    },
+    {
+      "step": 150,
+      "total": 5.925555229187012,
+      "content": 3.6673495769500732,
+      "style": 4.516410626820289e-06
+    },
+    {
+      "step": 200,
+      "total": 5.711263656616211,
+      "content": 3.545602321624756,
+      "style": 4.331322998041287e-06
+    },
+    {
+      "step": 250,
+      "total": 5.575775146484375,
+      "content": 3.4686508178710938,
+      "style": 4.214249202050269e-06
+    },
+    {
+      "step": 300,
+      "total": 5.466238975524902,
+      "content": 3.403583526611328,
+      "style": 4.1253115341532975e-06
+    }
+  ],
+  "seconds": 33.90467199997511,
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "peak_gpu_mb": 692.50048828125,
+  "frames_web": [],
+  "content_name": "雪地里的猫",
+  "style_name": "Rain Princess",
+  "extra_style_name": null
+}

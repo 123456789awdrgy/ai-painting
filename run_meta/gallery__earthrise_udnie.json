@@ -1,0 +1,92 @@
+{
+  "stage": "gallery",
+  "label": "earthrise_udnie",
+  "content_id": "earthrise",
+  "style_id": "udnie",
+  "extra_style_id": null,
+  "mix_lambda": null,
+  "out": "assets/img/results/gallery/earthrise_udnie.jpg",
+  "config": {
+    "content_layer": "relu4_2",
+    "style_layers": [
+      "relu1_1",
+      "relu2_1",
+      "relu3_1",
+      "relu4_1",
+      "relu5_1"
+    ],
+    "content_weight": 1.0,
+    "style_weight": 500000.0,
+    "iterations": 300,
+    "optimizer": "lbfgs",
+    "learning_rate": 0.02,
+    "seed": 0,
+    "init": "content",
+    "image_size": [
+      480,
+      360
+    ],
+    "style_size": null,
+    "print_every": 50,
+    "preserve_color": false,
+    "device": "auto"
+  },
+  "final": {
+    "step": 300,
+    "total": 2.325242042541504,
+    "content": 1.1703481674194336,
+    "style": 2.309787760168547e-06
+  },
+  "loss_history": [
+    {
+      "step": 1,
+      "total": 12.77633285522461,
+      "content": 0.588370680809021,
+      "style": 2.4375925931963138e-05
+    },
+    {
+      "step": 50,
+      "total": 4.323417663574219,
+      "content": 1.4839890003204346,
+      "style": 5.67885717828176e-06
+    },
+    {
+      "step": 100,
+      "total": 3.298272132873535,
+      "content": 1.3743973970413208,
+      "style": 3.84774921258213e-06
+    },
+    {
+      "step": 150,
+      "total": 2.8391261100769043,
+      "content": 1.2910834550857544,
+      "style": 3.0960854928707704e-06
+    },
+    {
+      "step": 200,
+      "total": 2.584615707397461,
+      "content": 1.238243818283081,
+      "style": 2.6927434646495385e-06
+    },
+    {
+      "step": 250,
+      "total": 2.439761161804199,
+      "content": 1.2054089307785034,
+      "style": 2.4687046789040323e-06
+    },
+    {
+      "step": 300,
+      "total": 2.325242042541504,
+      "content": 1.1703481674194336,
+      "style": 2.309787760168547e-06
+    }
+  ],
+  "seconds": 26.800343499984592,
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "peak_gpu_mb": 691.62890625,
+  "frames_web": [],
+  "content_name": "地球升起",
+  "style_name": "Udnie",
+  "extra_style_name": null
+}

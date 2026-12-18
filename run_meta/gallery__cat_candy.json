@@ -1,0 +1,92 @@
+{
+  "stage": "gallery",
+  "label": "cat_candy",
+  "content_id": "cat",
+  "style_id": "candy",
+  "extra_style_id": null,
+  "mix_lambda": null,
+  "out": "assets/img/results/gallery/cat_candy.jpg",
+  "config": {
+    "content_layer": "relu4_2",
+    "style_layers": [
+      "relu1_1",
+      "relu2_1",
+      "relu3_1",
+      "relu4_1",
+      "relu5_1"
+    ],
+    "content_weight": 1.0,
+    "style_weight": 500000.0,
+    "iterations": 300,
+    "optimizer": "lbfgs",
+    "learning_rate": 0.02,
+    "seed": 0,
+    "init": "content",
+    "image_size": [
+      480,
+      360
+    ],
+    "style_size": null,
+    "print_every": 50,
+    "preserve_color": false,
+    "device": "auto"
+  },
+  "final": {
+    "step": 300,
+    "total": 9.941644668579102,
+    "content": 6.160699367523193,
+    "style": 7.561890470242361e-06
+  },
+  "loss_history": [
+    {
+      "step": 1,
+      "total": 117.88478088378906,
+      "content": 0.27529364824295044,
+      "style": 0.00023521897674072534
+    },
+    {
+      "step": 50,
+      "total": 12.358570098876953,
+      "content": 7.451740264892578,
+      "style": 9.813659744395409e-06
+    },
+    {
+      "step": 100,
+      "total": 10.967269897460938,
+      "content": 6.716049671173096,
+      "style": 8.502439413859975e-06
+    },
+    {
+      "step": 150,
+      "total": 10.530967712402344,
+      "content": 6.491271018981934,
+      "style": 8.07939431979321e-06
+    },
+    {
+      "step": 200,
+      "total": 10.27031421661377,
+      "content": 6.350765228271484,
+      "style": 7.839098543627188e-06
+    },
+    {
+      "step": 250,
+      "total": 10.08209228515625,
+      "content": 6.240978717803955,
+      "style": 7.68222707847599e-06
+    },
+    {
+      "step": 300,
+      "total": 9.941644668579102,
+      "content": 6.160699367523193,
+      "style": 7.561890470242361e-06
+    }
+  ],
+  "seconds": 33.53583480004454,
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "peak_gpu_mb": 692.50048828125,
+  "frames_web": [],
+  "content_name": "雪地里的猫",
+  "style_name": "Candy",
+  "extra_style_name": null
+}

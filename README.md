@@ -11,7 +11,7 @@
 - 输出：内容损失 + β × 风格损失，β = 5×10⁵；
 - 每张图 300 步，输出 480×360；网页首页的对比图是 720×540。
 
-VGG-19 的权重始终冻结，改的只有输出图像。页面包含 4 张内容图 × 4 种风格的结果、方法公式、过程帧、参数对照、应用场景、失败案例和完整代码，另有一个在浏览器内运行的 ONNX 风格迁移演示。
+VGG-19 的权重始终冻结，改的只有输出图像。页面包含 4 张内容图 × 4 种风格（Candy / Mosaic / Udnie / Rain Princess）的结果、方法公式、过程帧、参数对照、应用场景、失败案例和完整代码，另有一个在浏览器内运行的 ONNX 风格迁移演示。风格参考图取自 fast-neural-style 示例（pytorch/examples）。
 
 ## 文件
 
@@ -22,10 +22,9 @@ VGG-19 的权重始终冻结，改的只有输出图像。页面包含 4 张内�
 | `style_transfer.py` | 风格迁移的核心实现与命令行入口 |
 | `experiments.py` | 跑完页面所有实验并写出 `results.json` |
 | `make_figures.py` | 生成失败案例的局部裁切和 Gram 矩阵图 |
-| `make_site.py` | 早期浅色版的生成器；输出到 `index-warm.html`，不会覆盖当前页面 |
 | `results.json` | 每次实验的配置、损失、耗时和显存 |
-| `assets/img/` | 输入图、生成图、过程帧、图表 |
-| `source/` | 8 张输入原图 |
+| `assets/img/` | 输入图、生成图、过程帧、图表（另有网页用 WebP/AVIF） |
+| `source/` | 内容图与风格参考原图 |
 | `run_meta/` | 每次实验的原始记录（复现用） |
 
 ## 环境
@@ -34,11 +33,12 @@ VGG-19 的权重始终冻结，改的只有输出图像。页面包含 4 张内�
 - PyTorch 2.9.1（本页用 CUDA 13.0 版，RTX 5060 Laptop 8GB）
 - torchvision 0.24.1
 - Pillow 12.3.0
+- NumPy（只用于 `make_figures.py` 的 Gram 矩阵图）
 
 CPU 也能跑。代码会自动选择 CUDA，没有 GPU 时退回 CPU；但每张图需要重新做 300 次 VGG 前向/反向，CPU 会慢很多。
 
 ```bash
-pip install torch torchvision pillow
+pip install torch torchvision pillow numpy
 ```
 
 ## 浏览器演示
@@ -52,7 +52,7 @@ ONNX Runtime 脚本、wasm 和模型都只在第一次点击（或悬停/聚焦�
 ## 单张图
 
 ```bash
-python style_transfer.py --content source/tuebingen.jpg --style source/starry.jpg --out output.jpg --iterations 300 --style-weight 500000
+python style_transfer.py --content source/tuebingen.jpg --style source/candy.jpg --out output.jpg --iterations 300 --style-weight 500000
 ```
 
 其他开关：
@@ -73,8 +73,8 @@ from style_transfer import NSTConfig, run_transfer
 
 cfg = NSTConfig(iterations=300, style_weight=5e5)
 run_transfer(
-    "source/tuebingen.jpg", "source/starry.jpg", "mix.jpg", cfg,
-    extra_style_path="source/wave.jpg", mix_lambda=0.5,
+    "source/tuebingen.jpg", "source/candy.jpg", "mix.jpg", cfg,
+    extra_style_path="source/mosaic.jpg", mix_lambda=0.5,
 )
 ```
 
@@ -87,7 +87,7 @@ python experiments.py --stage trace      # 过程帧和损失记录
 python experiments.py --stage weights    # β = 1e4, 1e5, 5e5, 2e6
 python experiments.py --stage content_layers
 python experiments.py --stage style_layers
-python experiments.py --stage mix        # 星夜 + 神奈川冲浪里
+python experiments.py --stage mix        # Candy + Mosaic
 python experiments.py --stage all        # 全部重跑
 ```
 
@@ -100,7 +100,8 @@ python experiments.py --stage all        # 全部重跑
 - 内容层越深，允许的局部变形越大。
 - 失去的东西也很具体：窗户框、胡须、眼睛高光会被纹理改写。Gram 只约束统计量，它不知道“海浪不该长在脸上”。
 - 没有计算 LPIPS、FID 或 ArtFID，也没有人工评分。训练损失不是审美分数。
-- 输入图来自 Wikimedia Commons；两张照片是 CC BY-SA 3.0，其余为公有领域。页面底部有逐张署名和链接。
+- 所有结果固定随机种子 0，每个组合只跑一次，没有做多种子重复和误差统计。
+- 内容图来自 Wikimedia Commons；两张照片是 CC BY-SA 3.0，其余为公有领域。风格参考图取自 fast-neural-style 示例（pytorch/examples）。页面来源一节有逐张署名，内容图链接到 Wikimedia Commons。
 
 ## 参考
 

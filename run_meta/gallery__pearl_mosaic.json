@@ -1,0 +1,92 @@
+{
+  "stage": "gallery",
+  "label": "pearl_mosaic",
+  "content_id": "pearl",
+  "style_id": "mosaic",
+  "extra_style_id": null,
+  "mix_lambda": null,
+  "out": "assets/img/results/gallery/pearl_mosaic.jpg",
+  "config": {
+    "content_layer": "relu4_2",
+    "style_layers": [
+      "relu1_1",
+      "relu2_1",
+      "relu3_1",
+      "relu4_1",
+      "relu5_1"
+    ],
+    "content_weight": 1.0,
+    "style_weight": 500000.0,
+    "iterations": 300,
+    "optimizer": "lbfgs",
+    "learning_rate": 0.02,
+    "seed": 0,
+    "init": "content",
+    "image_size": [
+      480,
+      360
+    ],
+    "style_size": null,
+    "print_every": 50,
+    "preserve_color": false,
+    "device": "auto"
+  },
+  "final": {
+    "step": 300,
+    "total": 9.772451400756836,
+    "content": 6.488021373748779,
+    "style": 6.56885913485894e-06
+  },
+  "loss_history": [
+    {
+      "step": 1,
+      "total": 238.43955993652344,
+      "content": 1.3184950351715088,
+      "style": 0.00047424211516045034
+    },
+    {
+      "step": 50,
+      "total": 15.300020217895508,
+      "content": 8.292407035827637,
+      "style": 1.4015225133334752e-05
+    },
+    {
+      "step": 100,
+      "total": 12.322308540344238,
+      "content": 7.451804161071777,
+      "style": 9.741008398123085e-06
+    },
+    {
+      "step": 150,
+      "total": 11.207688331604004,
+      "content": 7.071555137634277,
+      "style": 8.272266313724685e-06
+    },
+    {
+      "step": 200,
+      "total": 10.59617805480957,
+      "content": 6.834819316864014,
+      "style": 7.522717623942299e-06
+    },
+    {
+      "step": 250,
+      "total": 10.149049758911133,
+      "content": 6.65409517288208,
+      "style": 6.989910161792068e-06
+    },
+    {
+      "step": 300,
+      "total": 9.772451400756836,
+      "content": 6.488021373748779,
+      "style": 6.56885913485894e-06
+    }
+  ],
+  "seconds": 35.73557989997789,
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "peak_gpu_mb": 692.50048828125,
+  "frames_web": [],
+  "content_name": "戴珍珠耳环的少女",
+  "style_name": "Mosaic",
+  "extra_style_name": null
+}

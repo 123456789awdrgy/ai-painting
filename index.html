@@ -87,7 +87,8 @@
   .eyebrow::before{content:"";width:18px;height:1px;background:var(--accent);flex:none}
   h1{margin:0 0 26px;font-family:var(--serif);font-weight:400;font-size:clamp(3.3rem,9vw,6.9rem);line-height:.98;letter-spacing:-.015em}
   h1 em{font-style:italic;color:var(--accent)}
-  .lede{max-width:30em;margin:0 0 26px;color:#B8C2CD;font-size:17px;line-height:1.8}
+  .lede{max-width:30em;margin:0 0 26px;color:#B8C2CD;font-size:17px;line-height:1.8;text-wrap:balance;text-wrap:pretty}
+  .nb{white-space:nowrap}
   .hero-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0;padding:0;list-style:none;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
   .hero-meta li{display:flex;align-items:center;gap:8px}
   .hero-meta li+li::before{content:"";width:3px;height:3px;background:var(--muted);border-radius:50%}
@@ -186,7 +187,7 @@
 
   /* ---------- ablations ---------- */
   .ablate{margin:0 0 34px}
-  .ablate h4{margin:0 0 6px;font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+  .ablate h3{margin:0 0 6px;font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
   .ablate p{margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.7;max-width:52em}
 
   /* ---------- boundaries ---------- */
@@ -421,7 +422,7 @@
       <div class="hero-copy">
         <p class="eyebrow">人工智能通识 · 选题 24</p>
         <h1 id="hero-title">让照片<br><em>向一幅画</em>靠近</h1>
-        <p class="lede">用预训练的 VGG-19 反复改像素：内容图定构图，风格图定颜色与笔触。</p>
+        <p class="lede">用预训练的 VGG-19 反复改像素：内容图定<span class="nb">构图</span>，风格图定颜色与<span class="nb">笔触</span>。</p>
         <ul class="hero-meta" aria-label="关键信息">
           <li>Gatys 2015</li>
           <li>VGG-19</li>
@@ -501,7 +502,7 @@
       <div class="figrow">
         <figure class="photo">
           <img class="gram" src="assets/img/figures/gram_target.webp" alt="风格图Candy在 relu3_1 的 Gram 矩阵" loading="lazy">
-          <figcaption><b>目标：风格图在 relu3_1 的 Gram</b>横纵轴 256 个通道，颜色越深相关性越强。</figcaption>
+          <figcaption><b>目标：风格图在 relu3_1 的 Gram</b>横纵轴 256 个通道，颜色越亮相关性越强。</figcaption>
         </figure>
         <figure class="photo">
           <img class="gram" src="assets/img/figures/gram_output.webp" alt="生成图在第 300 步的 Gram 矩阵" loading="lazy">
@@ -637,9 +638,9 @@
 
       <div class="stats">
         <div class="stat"><b>34</b><span>次独立优化（首页、16 张结果、过程帧与全部对照）</span></div>
-        <div class="stat"><b>27.6 s</b><span>16 张结果的平均耗时（300 步，含权重加载）</span></div>
+        <div class="stat"><b>32.2 s</b><span>16 张结果的平均耗时（300 步，含权重加载）</span></div>
         <div class="stat"><b>739 MB</b><span>480×360 单次运行的显存峰值</span></div>
-        <div class="stat"><b>51.3 s</b><span>首页 720×540 单独一次，峰值 1452 MB</span></div>
+        <div class="stat"><b>74.3 s</b><span>首页 720×540 单独一次，峰值 1452 MB</span></div>
       </div>
 
       <div class="prose" style="margin-top:26px">
@@ -676,7 +677,7 @@ python experiments.py --stage all</pre>
       </header>
 
       <div class="ablate">
-        <h4>风格权重 β</h4>
+        <h3>风格权重 β</h3>
         <p>β 越大，风格越重。下面四张都是「图宾根 × Candy」，只改 β。</p>
         <div class="figrow four">
           <figure class="photo"><img src="assets/img/results/weights/beta_1e4.webp" alt="β = 1e4" loading="lazy"><figcaption><b>β = 1×10⁴</b>几乎还贴着原图</figcaption></figure>
@@ -687,7 +688,7 @@ python experiments.py --stage all</pre>
       </div>
 
       <div class="ablate">
-        <h4>内容层</h4>
+        <h3>内容层</h3>
         <p>β = 5×10⁵，风格层五层。内容层越浅，窗框、树叶边缘保留得越多；越深，局部细节越交给风格。</p>
         <div class="figrow four">
           <figure class="photo"><img src="assets/img/results/content_layers/relu2_2.webp" alt="内容层 relu2_2" loading="lazy"><figcaption><b>relu2_2</b>最保守，细节保留最多</figcaption></figure>
@@ -698,7 +699,7 @@ python experiments.py --stage all</pre>
       </div>
 
       <div class="ablate">
-        <h4>风格层</h4>
+        <h3>风格层</h3>
         <p>β = 5×10⁵，内容层 relu4_2。五层一起用时每层占 1/5，只留两层时每层占 1/2。</p>
         <div class="figrow three">
           <figure class="photo"><img src="assets/img/results/style_layers/shallow.webp" alt="风格层 relu1_1 + relu2_1" loading="lazy"><figcaption><b>relu1_1 + relu2_1</b>偏蓝灰，笔触细碎</figcaption></figure>
@@ -708,7 +709,7 @@ python experiments.py --stage all</pre>
       </div>
 
       <div class="ablate" style="margin-bottom:0">
-        <h4>两种风格混合</h4>
+        <h3>两种风格混合</h3>
         <p>内容仍是图宾根，把Candy和Mosaic的五层 Gram 目标按 λ 加权：λ=0 只有Candy，λ=1 只有Mosaic。中间值不是两张成品叠加，而是混合后的统计。</p>
         <div class="figrow five">
           <figure class="photo"><img src="assets/img/results/mix/mix_000.webp" alt="λ = 0" loading="lazy"><figcaption><b>λ = 0.00</b>Candy</figcaption></figure>
@@ -734,7 +735,7 @@ python experiments.py --stage all</pre>
 
       <div class="prose">
         <p>周末的古镇景区，游客在观景台拍了一张照片。景区文创店门口放一台自助机，或者公众号里挂一个小程序：扫码上传照片，选Candy或Mosaic，30 秒内拿到一张方形的画风明信片——存进手机发朋友圈，或者先看效果再决定要不要打印。</p>
-        <p>为什么用前馈式风格迁移：前面这些优化式结果，480×360 一张要 27.6 秒，首页 720×540 要 51.3 秒，而且每换一种画风都得重跑 300 步，现场排队等不了。Johnson 等人 2016 年的做法是把“300 步”学进一个前馈网络：训练一次，之后每张图只要一次前向，几百毫秒出图。</p>
+        <p>为什么用前馈式风格迁移：前面这些优化式结果，480×360 一张要 32.2 秒，首页 720×540 要 74.3 秒，而且每换一种画风都得重跑 300 步，现场排队等不了。Johnson 等人 2016 年的做法是把“300 步”学进一个前馈网络：训练一次，之后每张图只要一次前向，几百毫秒出图。</p>
         <p>另一个好处是隐私与成本：推理在浏览器或本机完成，照片不必上传服务器；景区也不用为每张图付 GPU 费用。</p>
       </div>
 
@@ -762,10 +763,10 @@ python experiments.py --stage all</pre>
         <div class="demo-bar">
           <label class="demo-file" for="demo-file">选择照片<input class="sr-only" type="file" id="demo-file" accept="image/*"></label>
           <div class="demo-styles" role="group" aria-label="选择画风">
-            <button type="button" class="filter style-btn" data-style="candy" aria-pressed="true">Candy</button>
+            <button type="button" class="filter style-btn" data-style="candy" aria-pressed="false">Candy</button>
             <button type="button" class="filter style-btn" data-style="mosaic" aria-pressed="false">Mosaic</button>
             <button type="button" class="filter style-btn" data-style="udnie" aria-pressed="false">Udnie</button>
-            <button type="button" class="filter style-btn" data-style="rain" aria-pressed="false">Rain Princess</button>
+            <button type="button" class="filter style-btn" data-style="rain" aria-pressed="true">Rain Princess</button>
           </div>
           <button type="button" class="demo-run" id="demo-run">生成画风</button>
         </div>
@@ -817,7 +818,7 @@ python experiments.py --stage all</pre>
 
       <div class="prose" style="margin-top:28px">
         <p>Gram 是特征通道的二阶统计。它不知道哪些通道属于眼睛、哪些属于海浪，也没有对象、区域或因果的概念。课程第 24 章提到的 StyleGallery 会做语义对应，减少把画风贴错地方；这里没有实现。</p>
-        <p>也没算 LPIPS、FID 或 ArtFID，也没做人工评分。前文比较的只有训练损失和运行时间：能说明优化在朝目标走，不能证明好看。</p>
+        <p>也没算 LPIPS、FID 或 ArtFID，也没做人工评分；所有结果固定随机种子 0，每个组合只跑一次。前文比较的只有训练损失和运行时间：能说明优化在朝目标走，不能证明好看。</p>
         <p>内容图用的是公有领域作品或 CC BY-SA 3.0 照片；风格图取自 fast-neural-style 示例（pytorch/examples）。逐张署名见来源一节。拿在世画家的作品做参考、或把某人的脸改到认不出，这些问题不在代码里。</p>
       </div>
     </div>
@@ -973,7 +974,7 @@ python experiments.py --stage all</pre>
     if (!runBtn || !inImg || !outImg) return;
 
     var styleBtns = Array.prototype.slice.call(document.querySelectorAll('.style-btn'));
-    var current = 'candy';
+    var current = 'rain';
     var sessions = {};
     var ortLoad = null;
 

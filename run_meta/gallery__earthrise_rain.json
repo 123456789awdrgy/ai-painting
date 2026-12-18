@@ -1,0 +1,92 @@
+{
+  "stage": "gallery",
+  "label": "earthrise_rain",
+  "content_id": "earthrise",
+  "style_id": "rain",
+  "extra_style_id": null,
+  "mix_lambda": null,
+  "out": "assets/img/results/gallery/earthrise_rain.jpg",
+  "config": {
+    "content_layer": "relu4_2",
+    "style_layers": [
+      "relu1_1",
+      "relu2_1",
+      "relu3_1",
+      "relu4_1",
+      "relu5_1"
+    ],
+    "content_weight": 1.0,
+    "style_weight": 500000.0,
+    "iterations": 300,
+    "optimizer": "lbfgs",
+    "learning_rate": 0.02,
+    "seed": 0,
+    "init": "content",
+    "image_size": [
+      480,
+      360
+    ],
+    "style_size": null,
+    "print_every": 50,
+    "preserve_color": false,
+    "device": "auto"
+  },
+  "final": {
+    "step": 300,
+    "total": 4.811150074005127,
+    "content": 3.0840580463409424,
+    "style": 3.454183797657606e-06
+  },
+  "loss_history": [
+    {
+      "step": 1,
+      "total": 99.8265609741211,
+      "content": 0.536298394203186,
+      "style": 0.00019858051382470876
+    },
+    {
+      "step": 50,
+      "total": 8.300077438354492,
+      "content": 4.762091159820557,
+      "style": 7.075972916936735e-06
+    },
+    {
+      "step": 100,
+      "total": 6.262648582458496,
+      "content": 3.8999364376068115,
+      "style": 4.7254243327188306e-06
+    },
+    {
+      "step": 150,
+      "total": 5.5490522384643555,
+      "content": 3.5165891647338867,
+      "style": 4.064926088176435e-06
+    },
+    {
+      "step": 200,
+      "total": 5.183101177215576,
+      "content": 3.3083176612854004,
+      "style": 3.7495672131626634e-06
+    },
+    {
+      "step": 250,
+      "total": 4.955930233001709,
+      "content": 3.1736302375793457,
+      "style": 3.5646000924316468e-06
+    },
+    {
+      "step": 300,
+      "total": 4.811150074005127,
+      "content": 3.0840580463409424,
+      "style": 3.454183797657606e-06
+    }
+  ],
+  "seconds": 27.04639260005206,
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "peak_gpu_mb": 693.3828125,
+  "frames_web": [],
+  "content_name": "地球升起",
+  "style_name": "Rain Princess",
+  "extra_style_name": null
+}

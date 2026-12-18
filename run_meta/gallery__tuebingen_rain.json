@@ -1,0 +1,92 @@
+{
+  "stage": "gallery",
+  "label": "tuebingen_rain",
+  "content_id": "tuebingen",
+  "style_id": "rain",
+  "extra_style_id": null,
+  "mix_lambda": null,
+  "out": "assets/img/results/gallery/tuebingen_rain.jpg",
+  "config": {
+    "content_layer": "relu4_2",
+    "style_layers": [
+      "relu1_1",
+      "relu2_1",
+      "relu3_1",
+      "relu4_1",
+      "relu5_1"
+    ],
+    "content_weight": 1.0,
+    "style_weight": 500000.0,
+    "iterations": 300,
+    "optimizer": "lbfgs",
+    "learning_rate": 0.02,
+    "seed": 0,
+    "init": "content",
+    "image_size": [
+      480,
+      360
+    ],
+    "style_size": null,
+    "print_every": 50,
+    "preserve_color": false,
+    "device": "auto"
+  },
+  "final": {
+    "step": 300,
+    "total": 4.999000549316406,
+    "content": 2.957397699356079,
+    "style": 4.083205112692667e-06
+  },
+  "loss_history": [
+    {
+      "step": 1,
+      "total": 37.518211364746094,
+      "content": 0.23741988837718964,
+      "style": 7.456158346030861e-05
+    },
+    {
+      "step": 50,
+      "total": 6.219391822814941,
+      "content": 3.523606061935425,
+      "style": 5.391571448853938e-06
+    },
+    {
+      "step": 100,
+      "total": 5.513984680175781,
+      "content": 3.200140953063965,
+      "style": 4.6276868488348555e-06
+    },
+    {
+      "step": 150,
+      "total": 5.2737627029418945,
+      "content": 3.090101957321167,
+      "style": 4.367322162579512e-06
+    },
+    {
+      "step": 200,
+      "total": 5.146923065185547,
+      "content": 3.0230965614318848,
+      "style": 4.247652668709634e-06
+    },
+    {
+      "step": 250,
+      "total": 5.063052177429199,
+      "content": 2.9859631061553955,
+      "style": 4.154178441240219e-06
+    },
+    {
+      "step": 300,
+      "total": 4.999000549316406,
+      "content": 2.957397699356079,
+      "style": 4.083205112692667e-06
+    }
+  ],
+  "seconds": 33.915930299961474,
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "peak_gpu_mb": 692.50048828125,
+  "frames_web": [],
+  "content_name": "图宾根内卡河畔",
+  "style_name": "Rain Princess",
+  "extra_style_name": null
+}

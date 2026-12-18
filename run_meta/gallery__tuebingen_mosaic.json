@@ -1,0 +1,92 @@
+{
+  "stage": "gallery",
+  "label": "tuebingen_mosaic",
+  "content_id": "tuebingen",
+  "style_id": "mosaic",
+  "extra_style_id": null,
+  "mix_lambda": null,
+  "out": "assets/img/results/gallery/tuebingen_mosaic.jpg",
+  "config": {
+    "content_layer": "relu4_2",
+    "style_layers": [
+      "relu1_1",
+      "relu2_1",
+      "relu3_1",
+      "relu4_1",
+      "relu5_1"
+    ],
+    "content_weight": 1.0,
+    "style_weight": 500000.0,
+    "iterations": 300,
+    "optimizer": "lbfgs",
+    "learning_rate": 0.02,
+    "seed": 0,
+    "init": "content",
+    "image_size": [
+      480,
+      360
+    ],
+    "style_size": null,
+    "print_every": 50,
+    "preserve_color": false,
+    "device": "auto"
+  },
+  "final": {
+    "step": 300,
+    "total": 12.029962539672852,
+    "content": 8.09741497039795,
+    "style": 7.865094630687963e-06
+  },
+  "loss_history": [
+    {
+      "step": 1,
+      "total": 177.73150634765625,
+      "content": 0.13342691957950592,
+      "style": 0.0003551961563061923
+    },
+    {
+      "step": 50,
+      "total": 15.65090560913086,
+      "content": 9.922846794128418,
+      "style": 1.1456118045316543e-05
+    },
+    {
+      "step": 100,
+      "total": 13.547599792480469,
+      "content": 8.95960807800293,
+      "style": 9.175982086162549e-06
+    },
+    {
+      "step": 150,
+      "total": 12.822650909423828,
+      "content": 8.564188003540039,
+      "style": 8.516925845469814e-06
+    },
+    {
+      "step": 200,
+      "total": 12.448443412780762,
+      "content": 8.350068092346191,
+      "style": 8.19675096863648e-06
+    },
+    {
+      "step": 250,
+      "total": 12.227779388427734,
+      "content": 8.207855224609375,
+      "style": 8.03984858066542e-06
+    },
+    {
+      "step": 300,
+      "total": 12.029962539672852,
+      "content": 8.09741497039795,
+      "style": 7.865094630687963e-06
+    }
+  ],
+  "seconds": 35.352341899997555,
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "peak_gpu_mb": 692.50048828125,
+  "frames_web": [],
+  "content_name": "图宾根内卡河畔",
+  "style_name": "Mosaic",
+  "extra_style_name": null
+}

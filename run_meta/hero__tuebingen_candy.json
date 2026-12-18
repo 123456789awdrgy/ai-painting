@@ -1,0 +1,92 @@
+{
+  "stage": "hero",
+  "label": "tuebingen_candy",
+  "content_id": "tuebingen",
+  "style_id": "candy",
+  "extra_style_id": null,
+  "mix_lambda": null,
+  "out": "assets/img/hero_tuebingen_candy.jpg",
+  "config": {
+    "content_layer": "relu4_2",
+    "style_layers": [
+      "relu1_1",
+      "relu2_1",
+      "relu3_1",
+      "relu4_1",
+      "relu5_1"
+    ],
+    "content_weight": 1.0,
+    "style_weight": 500000.0,
+    "iterations": 300,
+    "optimizer": "lbfgs",
+    "learning_rate": 0.02,
+    "seed": 0,
+    "init": "content",
+    "image_size": [
+      720,
+      540
+    ],
+    "style_size": null,
+    "print_every": 50,
+    "preserve_color": false,
+    "device": "auto"
+  },
+  "final": {
+    "step": 300,
+    "total": 5.994588851928711,
+    "content": 3.125297784805298,
+    "style": 5.7385818763577845e-06
+  },
+  "loss_history": [
+    {
+      "step": 1,
+      "total": 38.959651947021484,
+      "content": 0.19032569229602814,
+      "style": 7.753865065751597e-05
+    },
+    {
+      "step": 50,
+      "total": 7.316222190856934,
+      "content": 3.640150785446167,
+      "style": 7.352142802119488e-06
+    },
+    {
+      "step": 100,
+      "total": 6.571952819824219,
+      "content": 3.3704323768615723,
+      "style": 6.40304051557905e-06
+    },
+    {
+      "step": 150,
+      "total": 6.324224472045898,
+      "content": 3.26733660697937,
+      "style": 6.1137761804275215e-06
+    },
+    {
+      "step": 200,
+      "total": 6.172469139099121,
+      "content": 3.2073557376861572,
+      "style": 5.930226507189218e-06
+    },
+    {
+      "step": 250,
+      "total": 6.071527004241943,
+      "content": 3.163200616836548,
+      "style": 5.816652901557973e-06
+    },
+    {
+      "step": 300,
+      "total": 5.994588851928711,
+      "content": 3.125297784805298,
+      "style": 5.7385818763577845e-06
+    }
+  ],
+  "seconds": 74.26472879998619,
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "peak_gpu_mb": 1451.9013671875,
+  "frames_web": [],
+  "content_name": "图宾根内卡河畔",
+  "style_name": "Candy",
+  "extra_style_name": null
+}
