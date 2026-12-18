@@ -11,10 +11,14 @@ from __future__ import annotations
 import argparse
 import dataclasses
 import json
+import platform
 import time
 from pathlib import Path
 
+import numpy as np
+import PIL
 import torch
+import torchvision
 from PIL import Image
 
 from style_transfer import NSTConfig, prepare_image, run_transfer
@@ -225,7 +229,13 @@ def stage_style_layers(resume: bool) -> None:
             content_id="tuebingen",
             style_id="candy",
             out_path=RESULTS / "style_layers" / f"{name}.jpg",
-            cfg=make_cfg(image_size=(480, 360), style_layers=layers),
+            # Keep the per-layer style weight fixed at 1e5 so changing the set
+            # of layers is the only variable. Total beta therefore scales with
+            # the number of layers (5e5 for five, 2e5 for two). L-BFGS line
+            # search diverges on the deep-only Gram terms, so all three arms
+            # use Adam (lr=0.02) to keep the comparison stable and controlled.
+            cfg=make_cfg(image_size=(480, 360), style_layers=layers,
+                         style_weight=1.0e5 * len(layers), optimizer="adam"),
             resume=resume,
         )
 
@@ -259,10 +269,13 @@ def aggregate() -> None:
         "generated_at": time.strftime("%Y-%m-%d %H:%M:%S"),
         "environment": {
             "torch": torch.__version__,
+            "torchvision": torchvision.__version__,
+            "pillow": PIL.__version__,
+            "numpy": np.__version__,
             "cuda_available": torch.cuda.is_available(),
             "gpu_name": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,
             "torch_threads": torch.get_num_threads(),
-            "python": "3.12",
+            "python": platform.python_version(),
         },
         "sources": {"contents": CONTENTS, "styles": STYLES},
         "runs": metas,
