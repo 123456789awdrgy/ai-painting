@@ -438,7 +438,7 @@
       <div class="hero-copy">
         <p class="eyebrow">人工智能通识 · 选题 24</p>
         <h1 id="hero-title">让照片<br><em>向一幅画</em>靠近</h1>
-        <p class="lede">用预训练的 VGG-19 反复改像素：内容图定<span class="nb">构图</span>，风格图定颜色与<span class="nb">笔触</span>。</p>
+        <p class="lede">用预训练的 VGG-19，把风格图的颜色和笔触搬到内容图上。</p>
         <ul class="hero-meta" aria-label="关键信息">
           <li>Gatys 2015</li>
           <li>VGG-19</li>
@@ -505,7 +505,7 @@
       </div>
 
       <div class="prose" style="margin-top:34px">
-        <p>内容损失要求输出图在深层特征上接近内容图，风格损失要求输出图的 Gram 矩阵接近风格图。VGG-19 的权重不更新，被反复修改的是输出图像 x。</p>
+        <p>内容项比 relu4_2 的激活，风格项比五层 Gram。VGG-19 的权重不动，优化的是输出图像 x。</p>
       </div>
 
       <div class="formulas" role="group" aria-label="损失函数公式">
@@ -527,7 +527,7 @@
       </div>
 
       <div class="prose" style="margin-top:26px">
-        <p>Gram 是特征通道的二阶统计。它不关心窗框在左还是在右，只记录哪些特征总是一起强——所以细结构会被笔触改写，这是这种方法的边界，不是 bug。</p>
+        <p>Gram 只记录通道之间的相关性，不管窗框在左还是右，所以细结构会被笔触改写。这是方法的边界。</p>
       </div>
     </div>
   </section>
@@ -621,7 +621,7 @@
         </li>
       </ul>
 
-      <p class="note">16 张图设置相同：内容层 relu4_2，风格层 relu1_1–relu5_1（五层平均），α = 1，β = 5×10⁵，L-BFGS 300 步，随机种子 0，输出 480×360。只换内容图和风格图。点开可看 480×360 原图。</p>
+      <p class="note">统一设置：内容层 relu4_2，风格层 relu1_1–relu5_1，α = 1，β = 5×10⁵，L-BFGS 300 步，种子 0，480×360。点开看原图。</p>
     </div>
   </section>
 
@@ -634,7 +634,7 @@
       </header>
 
       <div class="prose">
-        <p>每张图都从内容图加少量噪声开始，单独跑 300 步 L-BFGS；VGG-19 的权重始终不动。下面以《图宾根 × Candy》为例，取 7 个中间状态。</p>
+        <p>每张图从内容图加噪声开始，单独跑 300 步。下面以《图宾根 × Candy》为例，取 7 帧。</p>
       </div>
 
       <div class="strip" role="group" aria-label="优化过程帧" tabindex="0">
@@ -648,7 +648,7 @@
       </div>
 
       <div class="chart" role="group" aria-label="总损失曲线">
-        <div class="cap"><span>图宾根 × Candy · 总损失</span><span>纵轴：总损失（线性）</span></div>
+        <div class="cap"><span>图宾根 × Candy · 总损失</span><span>线性刻度</span></div>
         <div id="loss-chart"></div>
       </div>
 
@@ -660,7 +660,7 @@
       </div>
 
       <div class="prose" style="margin-top:26px">
-        <p class="muted">环境：NVIDIA GeForce RTX 5060 Laptop GPU，PyTorch 2.9.1+cu130，Python 3.12.10，torchvision 0.24.1。数字来自 34 次生成的记录；CPU 也能跑同一份代码，只是慢很多。</p>
+        <p class="muted">环境：RTX 5060 Laptop · PyTorch 2.9.1+cu130 · Python 3.12 · torchvision 0.24.1。CPU 也能跑，慢很多。</p>
       </div>
 
       <pre class="code" tabindex="0"><span class="c"># Gram 矩阵与风格损失（style_transfer.py）</span>
@@ -716,7 +716,8 @@ python experiments.py --stage all</pre>
 
       <div class="ablate">
         <h3>风格层</h3>
-        <p>内容层 relu4_2；每层风格权重固定为 1×10⁵，总 β 随层数变（五层 5×10⁵，两层 2×10⁵）。三组对照都用 Adam（lr=0.02，300 步）——L-BFGS 在深层组跑到 150 步附近会线搜索发散；主结果仍用 L-BFGS。只改变用哪几层。</p>
+        <p>内容层 relu4_2，只换用哪几层。每层风格权重 1×10⁵；五层时总 β 为 5×10⁵，两层时 2×10⁵。</p>
+<p class="note">注：这三组用 Adam（lr=0.02，300 步）。L-BFGS 在深层组跑到 150 步附近线搜索发散，主结果仍用 L-BFGS。</p>
         <div class="figrow three">
           <figure class="photo"><img src="assets/img/results/style_layers/shallow.webp" alt="风格层 relu1_1 + relu2_1" loading="lazy" width="480" height="360" decoding="async"><figcaption><b>relu1_1 + relu2_1</b>保留更多屋顶和窗框，笔触细碎</figcaption></figure>
           <figure class="photo"><img src="assets/img/results/style_layers/all.webp" alt="风格层五层" loading="lazy" width="480" height="360" decoding="async"><figcaption><b>五层全用</b>深色阴影、浅色屋顶、长笔触</figcaption></figure>
@@ -726,7 +727,7 @@ python experiments.py --stage all</pre>
 
       <div class="ablate" style="margin-bottom:0">
         <h3>两种风格混合</h3>
-        <p>内容仍是图宾根，把Candy和Mosaic的五层 Gram 目标按 λ 加权：λ=0 只有Candy，λ=1 只有Mosaic。中间值不是两张成品叠加，而是混合后的统计。</p>
+        <p>内容仍是图宾根，只把 Candy 和 Mosaic 的五层 Gram 目标按 λ 混合：λ = 0 是 Candy，λ = 1 是 Mosaic。中间值混的是统计，不是两张成品叠加。</p>
         <div class="figrow five">
           <figure class="photo"><img src="assets/img/results/mix/mix_000.webp" alt="λ = 0" loading="lazy" width="480" height="360" decoding="async"><figcaption><b>λ = 0.00</b>Candy</figcaption></figure>
           <figure class="photo"><img src="assets/img/results/mix/mix_025.webp" alt="λ = 0.25" loading="lazy" width="480" height="360" decoding="async"><figcaption><b>λ = 0.25</b>偏Candy</figcaption></figure>
@@ -736,7 +737,7 @@ python experiments.py --stage all</pre>
         </div>
       </div>
 
-      <p class="note">这些对照组的损失定义不同，数值不能横向比较，所以只放图。另外，这些损失不是审美评分——图变好看或变怪，都可能让它们下降。</p>
+      <p class="note">对照组的损失定义不同，数值不能横比，所以只放图。损失也不是审美评分：图变好看或变怪，都可能让它下降。</p>
     </div>
   </section>
 
@@ -750,9 +751,9 @@ python experiments.py --stage all</pre>
       </header>
 
       <div class="prose">
-        <p>周末的古镇景区，游客在观景台拍了一张照片。景区文创店门口放一台自助机，或者公众号里挂一个小程序：扫码上传照片，选Candy或Mosaic，30 秒内拿到一张方形的画风明信片——存进手机发朋友圈，或者先看效果再决定要不要打印。</p>
-        <p>为什么用前馈式风格迁移：前面这些优化式结果，480×360 一张要 32.2 秒，首页 720×540 要 74.3 秒，而且每换一种画风都得重跑 300 步，现场排队等不了。Johnson 等人 2016 年的做法是把“300 步”学进一个前馈网络：训练一次，之后每张图只要一次前向，几百毫秒出图。</p>
-        <p>另一个好处是隐私与成本：推理在浏览器或本机完成，照片不必上传服务器；景区也不用为每张图付 GPU 费用。</p>
+        <p>周末的古镇景区，游客在观景台拍了张照片。文创店门口放一台自助机，或者公众号里挂个小程序：扫码上传，选 Candy 或 Mosaic，30 秒内拿到一张方形明信片。存进手机发朋友圈，或者先看效果再决定印不印。</p>
+        <p>优化式的代价：一张 480×360 要 32.2 秒，720×540 要 74.3 秒，换个画风还得重跑 300 步，现场排队等不了。Johnson 等人 2016 年把 300 步“学”进一个前馈网络：训练一次，之后每张图一次前向，几百毫秒。</p>
+        <p>推理在浏览器里做，照片不用上传；景区也不用为每张图付 GPU 费用。</p>
       </div>
 
       <div class="stats">
@@ -762,7 +763,7 @@ python experiments.py --stage all</pre>
         <div class="stat"><b>224×224</b><span>演示输出尺寸；印刷前需要超分辨率</span></div>
       </div>
 
-      <p class="note">落地要解决的问题：模型固定 224×224，需超分辨率或多尺度推理才能到印刷精度；只有四种风格；人脸与文字会失真；商用还要解决素材与画风的版权授权。没解决前，它只是一个演示，不是产品。</p>
+      <p class="note">落地要解决的事：模型固定 224×224，印刷前得超分或多尺度推理；只有四种风格；人脸和文字会失真；商用还要解决版权授权。这些不解决，就只能当演示。</p>
     </div>
   </section>
 
@@ -786,7 +787,7 @@ python experiments.py --stage all</pre>
           </div>
           <button type="button" class="demo-run" id="demo-run">生成画风</button>
         </div>
-        <p class="demo-status" id="demo-status" role="status" aria-live="polite">首次生成要下载约 10 MB 运行环境和 1.7 MB 模型；换画风会再下载对应的模型。之后走浏览器缓存。</p>
+        <p class="demo-status" id="demo-status" role="status" aria-live="polite">首次生成下载约 10 MB 运行环境和 1.7 MB 模型；换画风再下对应模型。之后走浏览器缓存。</p>
         <div class="demo-panes">
           <figure class="photo">
             <img id="demo-in" src="assets/img/source/content_tuebingen.webp" alt="待风格化的输入图片，默认是图宾根内卡河畔" width="720" height="540" loading="lazy" decoding="async">
@@ -805,7 +806,7 @@ python experiments.py --stage all</pre>
         </div>
       </div>
 
-      <p class="note">模型来自 <a href="https://github.com/onnx/models/tree/main/validated/vision/style_transfer/fast_neural_style" target="_blank" rel="noopener">ONNX Model Zoo 的 fast-neural-style</a>（Johnson et al. 2016），原始每个 6.4 MB，经 int8 量化后 1.7 MB；量化脚本见 <a href="quantize_demo_models.py">quantize_demo_models.py</a>。四个画风各有一个独立模型，首次切换到某个画风时会下载对应的 1.7 MB 模型。演示的四个画风与结果区使用同一组参考图（Candy / Mosaic / Udnie / Rain Princess）。输入固定 224×224：先按中心裁成正方形，再缩放到 224。</p>
+      <p class="note">模型：<a href="https://github.com/onnx/models/tree/main/validated/vision/style_transfer/fast_neural_style" target="_blank" rel="noopener">ONNX Model Zoo 的 fast-neural-style</a>（Johnson et al. 2016），每个 6.4 MB，int8 量化后 1.7 MB（脚本 <a href="quantize_demo_models.py">quantize_demo_models.py</a>）。四个画风各一个模型，切换时下载；参考图和结果区相同。输入固定 224×224：中心裁方后缩放。</p>
     </div>
   </section>
 
@@ -818,7 +819,7 @@ python experiments.py --stage all</pre>
       </header>
 
       <div class="prose">
-        <p>内容项保的是 relu4_2 的激活，不是像素；风格项保的是五层 Gram，不是语义。窗框、胡须、眼神光这类细结构，两边都不管。</p>
+        <p>内容项保 relu4_2 的激活，风格项保五层 Gram。窗框、胡须、眼神光这类细结构，两边都不管。</p>
       </div>
 
       <div class="pair2">
@@ -839,9 +840,9 @@ python experiments.py --stage all</pre>
       </div>
 
       <div class="prose" style="margin-top:28px">
-        <p>Gram 是特征通道的二阶统计。它不知道哪些通道属于眼睛、哪些属于海浪，也没有对象、区域或因果的概念。课程第 24 章提到的 StyleGallery 会做语义对应，减少把画风贴错地方；这里没有实现。</p>
-        <p>也没算 LPIPS、FID 或 ArtFID，也没做人工评分；所有结果固定随机种子 0，每个组合只跑一次。前文比较的只有训练损失和运行时间：能说明优化在朝目标走，不能证明好看。</p>
-        <p>内容图用的是公有领域作品或 CC BY-SA 3.0 照片；风格图取自 fast-neural-style 示例（pytorch/examples），作者与许可状况见来源一节。拿在世画家的作品做参考、或把某人的脸改到认不出，这些问题不在代码里。</p>
+        <p>Gram 只看通道相关性，不知道哪些通道对应眼睛、哪些对应海浪。第 24 章的 StyleGallery 会做语义对应，这里没实现。</p>
+        <p>没算 LPIPS、FID 或 ArtFID，也没做人工评分。固定种子 0，每个组合只跑一次。比较的只有损失和耗时：能说明优化在朝目标走，说明不了好不好看。</p>
+        <p>内容图是公有领域或 CC BY-SA 3.0；风格图取自 fast-neural-style 示例，作者和许可见「来源」。拿在世画家的作品做参考、把人脸改到认不出，这些是使用的问题，代码管不了。</p>
       </div>
     </div>
   </section>
@@ -852,7 +853,7 @@ python experiments.py --stage all</pre>
       <header class="sec-head" style="margin-bottom:0">
         <p class="sec-k">08 — Parameters</p>
         <h2 id="params-title">本次实验的配置</h2>
-        <p class="note">数值来自 <code>results.json</code>。表里是默认五层配置；风格层对照保持每层风格权重 1×10⁵，总 β 随层数变为 5×10⁵ 或 2×10⁵，并改用 Adam（lr=0.02）以保证深层组收敛。</p>
+        <p class="note">数值来自 <code>results.json</code>。默认五层配置；风格层对照每层 1×10⁵，总 β 为 5×10⁵ 或 2×10⁵，用 Adam（lr=0.02）。</p>
       </header>
 
       <div>
@@ -883,7 +884,7 @@ python experiments.py --stage all</pre>
       <header class="sec-head">
         <p class="sec-k">09 — Sources</p>
         <h2 id="sources-title">素材、论文和课程</h2>
-        <p class="note">内容图来自 Wikimedia Commons；风格图取自 <a href="https://github.com/pytorch/examples/tree/main/fast_neural_style/images/style-images" target="_blank" rel="noopener">pytorch/examples 的 fast-neural-style 示例</a>，上游未附原作者与许可说明；演示模型来自 <a href="https://github.com/onnx/models/tree/main/validated/vision/style_transfer/fast_neural_style" target="_blank" rel="noopener">ONNX Model Zoo</a>。处理在本地完成，输入图没有交给任何在线风格迁移服务。</p>
+        <p class="note">内容图来自 Wikimedia Commons；风格图取自 <a href="https://github.com/pytorch/examples/tree/main/fast_neural_style/images/style-images" target="_blank" rel="noopener">pytorch/examples 的 fast-neural-style 示例</a>（上游没给作者和许可）；演示模型来自 <a href="https://github.com/onnx/models/tree/main/validated/vision/style_transfer/fast_neural_style" target="_blank" rel="noopener">ONNX Model Zoo</a>。处理都在本地，输入图没交给在线服务。</p>
       </header>
 
       <h3 style="margin-top:0">内容图</h3>
@@ -902,9 +903,9 @@ python experiments.py --stage all</pre>
         <figure class="src"><a href="https://github.com/pytorch/examples/blob/main/fast_neural_style/images/style-images/rain-princess.jpg" target="_blank" rel="noopener"><img src="assets/img/source/style_rain.webp" alt="Rain Princess" loading="lazy" width="480" height="360" decoding="async"></a><figcaption><b>Rain Princess</b>Leonid Afremov · 版权归作者/权利人</figcaption></figure>
       </div>
 
-      <p class="note">风格图的来源逐张核对：<b>Udnie</b> 是 Francis Picabia 1913 年的《Udnie (Young American Girl, The Dance)》，已进入公有领域；<b>Rain Princess</b> 可识别为 Leonid Afremov 的作品，版权归作者/权利人，本页未取得额外授权；<b>Candy</b> 与 <b>Mosaic</b> 的原始作者和许可无法从上游示例确认。四张图在本页仅用于课程作业展示；公开分发、改编或商用前，请自行确认授权或替换为公有领域/CC0 素材。ONNX Model Zoo 的模型文件标注 BSD-3-Clause，但不改变风格图本身的权利状况。</p>
+      <p class="note">风格图来源：<b>Udnie</b> 是 Francis Picabia 1913 年的《Udnie (Young American Girl, The Dance)》，已进入公有领域；<b>Rain Princess</b> 是 Leonid Afremov 的作品，版权归作者/权利人，本页未获授权；<b>Candy</b> 和 <b>Mosaic</b> 的原作者和许可查不到。四张图只用于本课程展示，公开分发、改编或商用前请先确认授权。ONNX 模型标注 BSD-3-Clause，不改变风格图的权利状况。</p>
 
-      <p class="note">内容图居中裁成 4:3，风格图缩放到 480×360 后送入 VGG；完整结果图另存为 480×360 WebP（局部裁切保持裁切尺寸），首页为 720×540。Tübingen 与猫的照片按 <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> 署名；含 CC BY-SA 输入的生成图按其许可提供，其余生成图仅用于本课程作业展示。</p>
+      <p class="note">内容图居中裁成 4:3，风格图缩到 480×360 再送入 VGG。结果图 480×360 WebP，首页 720×540。Tübingen 与猫的照片按 <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> 署名；含 CC BY-SA 输入的生成图按同许可提供，其余仅供本课程作业展示。</p>
 
       <h3>参考</h3>
       <ol class="refs">
