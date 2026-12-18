@@ -50,6 +50,7 @@
   a{color:inherit}
   a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   img{max-width:100%;height:auto;display:block}
+  [hidden]{display:none!important}
   figure{margin:0}
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
   .skip{position:fixed;top:-60px;left:16px;z-index:200;padding:8px 14px;background:var(--accent-strong);color:#fff;font-family:var(--mono);font-size:12px;text-decoration:none;transition:top .2s ease}
@@ -235,6 +236,11 @@
   .demo-panes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
   .demo-panes .photo{background:#0B1017}
   .demo-panes img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#0B1017}
+  .demo-output{position:relative;width:100%;aspect-ratio:1/1;background:#0B1017;display:grid;place-items:center;overflow:hidden}
+  .demo-panes .demo-output img{width:100%;height:100%;aspect-ratio:auto;object-fit:contain;background:transparent}
+  .demo-empty{position:absolute;inset:0;display:grid;place-content:center;gap:6px;text-align:center;padding:18px;font-family:var(--mono);color:var(--muted)}
+  .demo-empty span{display:block;color:var(--text);font-size:12px;letter-spacing:.06em}
+  .demo-empty small{display:block;font-size:11px;line-height:1.6}
   @media (max-width:600px){
     .demo-run{margin-left:0}
     .demo-panes{gap:10px}
@@ -341,6 +347,11 @@
   .grid .tile:nth-child(2),
   .grid .tile:nth-child(7),
   .grid .tile:nth-child(8){grid-column:span 6}
+  .grid.is-filtered .tile,
+  .grid.is-filtered .tile:nth-child(1),
+  .grid.is-filtered .tile:nth-child(2),
+  .grid.is-filtered .tile:nth-child(7),
+  .grid.is-filtered .tile:nth-child(8){grid-column:span 3}
   .tile{transition:transform .2s ease,border-color .2s ease}
   .tile:hover{transform:translateY(-2px);border-color:var(--line-strong)}
   .shot img{transition:none}
@@ -352,6 +363,11 @@
     .grid .tile:nth-child(2),
     .grid .tile:nth-child(7),
     .grid .tile:nth-child(8){grid-column:span 2}
+    .grid.is-filtered .tile,
+    .grid.is-filtered .tile:nth-child(1),
+    .grid.is-filtered .tile:nth-child(2),
+    .grid.is-filtered .tile:nth-child(7),
+    .grid.is-filtered .tile:nth-child(8){grid-column:auto}
   }
 
   /* 参数表行 hover */
@@ -501,11 +517,11 @@
 
       <div class="figrow">
         <figure class="photo">
-          <img class="gram" src="assets/img/figures/gram_target.webp" alt="风格图Candy在 relu3_1 的 Gram 矩阵" loading="lazy">
+          <img class="gram" src="assets/img/figures/gram_target.webp" alt="风格图Candy在 relu3_1 的 Gram 矩阵" loading="lazy" width="384" height="384" decoding="async">
           <figcaption><b>目标：风格图在 relu3_1 的 Gram</b>横纵轴 256 个通道，颜色越亮相关性越强。</figcaption>
         </figure>
         <figure class="photo">
-          <img class="gram" src="assets/img/figures/gram_output.webp" alt="生成图在第 300 步的 Gram 矩阵" loading="lazy">
+          <img class="gram" src="assets/img/figures/gram_output.webp" alt="生成图在第 300 步的 Gram 矩阵" loading="lazy" width="384" height="384" decoding="async">
           <figcaption><b>输出：第 300 步同一层的 Gram</b>同一层、同一归一化尺度。</figcaption>
         </figure>
       </div>
@@ -537,75 +553,75 @@
 
       <ul class="grid" id="grid">
         <li class="tile" data-style="candy">
-          <a class="shot" href="assets/img/results/gallery/tuebingen_candy.webp" target="_blank" rel="noopener" aria-label="打开大图：图宾根内卡河畔 × Candy"><img src="assets/img/results/gallery/tuebingen_candy.webp" alt="图宾根内卡河畔，Candy风格" width="480" height="360" loading="lazy"></a>
+          <a class="shot" href="assets/img/results/gallery/tuebingen_candy.jpg" target="_blank" rel="noopener" aria-label="打开原图：图宾根内卡河畔 × Candy"><img src="assets/img/results/gallery/tuebingen_candy.webp" alt="图宾根内卡河畔，Candy风格" width="480" height="360" loading="lazy" decoding="async"></a>
           <div class="meta"><span class="name">图宾根</span><span class="sub">Candy</span></div>
         </li>
         <li class="tile" data-style="candy">
-          <a class="shot" href="assets/img/results/gallery/cat_candy.webp" target="_blank" rel="noopener" aria-label="打开大图：雪地里的猫 × Candy"><img src="assets/img/results/gallery/cat_candy.webp" alt="雪地里的猫，Candy风格" width="480" height="360" loading="lazy"></a>
+          <a class="shot" href="assets/img/results/gallery/cat_candy.jpg" target="_blank" rel="noopener" aria-label="打开原图：雪地里的猫 × Candy"><img src="assets/img/results/gallery/cat_candy.webp" alt="雪地里的猫，Candy风格" width="480" height="360" loading="lazy" decoding="async"></a>
           <div class="meta"><span class="name">雪地猫</span><span class="sub">Candy</span></div>
         </li>
         <li class="tile" data-style="candy">
-          <a class="shot" href="assets/img/results/gallery/pearl_candy.webp" target="_blank" rel="noopener" aria-label="打开大图：戴珍珠耳环的少女 × Candy"><img src="assets/img/results/gallery/pearl_candy.webp" alt="戴珍珠耳环的少女，Candy风格" width="480" height="360" loading="lazy"></a>
+          <a class="shot" href="assets/img/results/gallery/pearl_candy.jpg" target="_blank" rel="noopener" aria-label="打开原图：戴珍珠耳环的少女 × Candy"><img src="assets/img/results/gallery/pearl_candy.webp" alt="戴珍珠耳环的少女，Candy风格" width="480" height="360" loading="lazy" decoding="async"></a>
           <div class="meta"><span class="name">少女</span><span class="sub">Candy</span></div>
         </li>
         <li class="tile" data-style="candy">
-          <a class="shot" href="assets/img/results/gallery/earthrise_candy.webp" target="_blank" rel="noopener" aria-label="打开大图：地球升起 × Candy"><img src="assets/img/results/gallery/earthrise_candy.webp" alt="地球升起，Candy风格" width="480" height="360" loading="lazy"></a>
+          <a class="shot" href="assets/img/results/gallery/earthrise_candy.jpg" target="_blank" rel="noopener" aria-label="打开原图：地球升起 × Candy"><img src="assets/img/results/gallery/earthrise_candy.webp" alt="地球升起，Candy风格" width="480" height="360" loading="lazy" decoding="async"></a>
           <div class="meta"><span class="name">地球升起</span><span class="sub">Candy</span></div>
         </li>
 
         <li class="tile" data-style="mosaic">
-          <a class="shot" href="assets/img/results/gallery/tuebingen_mosaic.webp" target="_blank" rel="noopener" aria-label="打开大图：图宾根内卡河畔 × Mosaic"><img src="assets/img/results/gallery/tuebingen_mosaic.webp" alt="图宾根内卡河畔，Mosaic风格" width="480" height="360" loading="lazy"></a>
+          <a class="shot" href="assets/img/results/gallery/tuebingen_mosaic.jpg" target="_blank" rel="noopener" aria-label="打开原图：图宾根内卡河畔 × Mosaic"><img src="assets/img/results/gallery/tuebingen_mosaic.webp" alt="图宾根内卡河畔，Mosaic风格" width="480" height="360" loading="lazy" decoding="async"></a>
           <div class="meta"><span class="name">图宾根</span><span class="sub">Mosaic</span></div>
         </li>
         <li class="tile" data-style="mosaic">
-          <a class="shot" href="assets/img/results/gallery/cat_mosaic.webp" target="_blank" rel="noopener" aria-label="打开大图：雪地里的猫 × Mosaic"><img src="assets/img/results/gallery/cat_mosaic.webp" alt="雪地里的猫，Mosaic风格" width="480" height="360" loading="lazy"></a>
+          <a class="shot" href="assets/img/results/gallery/cat_mosaic.jpg" target="_blank" rel="noopener" aria-label="打开原图：雪地里的猫 × Mosaic"><img src="assets/img/results/gallery/cat_mosaic.webp" alt="雪地里的猫，Mosaic风格" width="480" height="360" loading="lazy" decoding="async"></a>
           <div class="meta"><span class="name">雪地猫</span><span class="sub">Mosaic</span></div>
         </li>
         <li class="tile" data-style="mosaic">
-          <a class="shot" href="assets/img/results/gallery/pearl_mosaic.webp" target="_blank" rel="noopener" aria-label="打开大图：戴珍珠耳环的少女 × Mosaic"><img src="assets/img/results/gallery/pearl_mosaic.webp" alt="戴珍珠耳环的少女，Mosaic风格" width="480" height="360" loading="lazy"></a>
+          <a class="shot" href="assets/img/results/gallery/pearl_mosaic.jpg" target="_blank" rel="noopener" aria-label="打开原图：戴珍珠耳环的少女 × Mosaic"><img src="assets/img/results/gallery/pearl_mosaic.webp" alt="戴珍珠耳环的少女，Mosaic风格" width="480" height="360" loading="lazy" decoding="async"></a>
           <div class="meta"><span class="name">少女</span><span class="sub">Mosaic</span></div>
         </li>
         <li class="tile" data-style="mosaic">
-          <a class="shot" href="assets/img/results/gallery/earthrise_mosaic.webp" target="_blank" rel="noopener" aria-label="打开大图：地球升起 × Mosaic"><img src="assets/img/results/gallery/earthrise_mosaic.webp" alt="地球升起，Mosaic风格" width="480" height="360" loading="lazy"></a>
+          <a class="shot" href="assets/img/results/gallery/earthrise_mosaic.jpg" target="_blank" rel="noopener" aria-label="打开原图：地球升起 × Mosaic"><img src="assets/img/results/gallery/earthrise_mosaic.webp" alt="地球升起，Mosaic风格" width="480" height="360" loading="lazy" decoding="async"></a>
           <div class="meta"><span class="name">地球升起</span><span class="sub">Mosaic</span></div>
         </li>
 
         <li class="tile" data-style="udnie">
-          <a class="shot" href="assets/img/results/gallery/tuebingen_udnie.webp" target="_blank" rel="noopener" aria-label="打开大图：图宾根内卡河畔 × Udnie"><img src="assets/img/results/gallery/tuebingen_udnie.webp" alt="图宾根内卡河畔，Udnie风格" width="480" height="360" loading="lazy"></a>
+          <a class="shot" href="assets/img/results/gallery/tuebingen_udnie.jpg" target="_blank" rel="noopener" aria-label="打开原图：图宾根内卡河畔 × Udnie"><img src="assets/img/results/gallery/tuebingen_udnie.webp" alt="图宾根内卡河畔，Udnie风格" width="480" height="360" loading="lazy" decoding="async"></a>
           <div class="meta"><span class="name">图宾根</span><span class="sub">Udnie</span></div>
         </li>
         <li class="tile" data-style="udnie">
-          <a class="shot" href="assets/img/results/gallery/cat_udnie.webp" target="_blank" rel="noopener" aria-label="打开大图：雪地里的猫 × Udnie"><img src="assets/img/results/gallery/cat_udnie.webp" alt="雪地里的猫，Udnie风格" width="480" height="360" loading="lazy"></a>
+          <a class="shot" href="assets/img/results/gallery/cat_udnie.jpg" target="_blank" rel="noopener" aria-label="打开原图：雪地里的猫 × Udnie"><img src="assets/img/results/gallery/cat_udnie.webp" alt="雪地里的猫，Udnie风格" width="480" height="360" loading="lazy" decoding="async"></a>
           <div class="meta"><span class="name">雪地猫</span><span class="sub">Udnie</span></div>
         </li>
         <li class="tile" data-style="udnie">
-          <a class="shot" href="assets/img/results/gallery/pearl_udnie.webp" target="_blank" rel="noopener" aria-label="打开大图：戴珍珠耳环的少女 × Udnie"><img src="assets/img/results/gallery/pearl_udnie.webp" alt="戴珍珠耳环的少女，Udnie风格" width="480" height="360" loading="lazy"></a>
+          <a class="shot" href="assets/img/results/gallery/pearl_udnie.jpg" target="_blank" rel="noopener" aria-label="打开原图：戴珍珠耳环的少女 × Udnie"><img src="assets/img/results/gallery/pearl_udnie.webp" alt="戴珍珠耳环的少女，Udnie风格" width="480" height="360" loading="lazy" decoding="async"></a>
           <div class="meta"><span class="name">少女</span><span class="sub">Udnie</span></div>
         </li>
         <li class="tile" data-style="udnie">
-          <a class="shot" href="assets/img/results/gallery/earthrise_udnie.webp" target="_blank" rel="noopener" aria-label="打开大图：地球升起 × Udnie"><img src="assets/img/results/gallery/earthrise_udnie.webp" alt="地球升起，Udnie风格" width="480" height="360" loading="lazy"></a>
+          <a class="shot" href="assets/img/results/gallery/earthrise_udnie.jpg" target="_blank" rel="noopener" aria-label="打开原图：地球升起 × Udnie"><img src="assets/img/results/gallery/earthrise_udnie.webp" alt="地球升起，Udnie风格" width="480" height="360" loading="lazy" decoding="async"></a>
           <div class="meta"><span class="name">地球升起</span><span class="sub">Udnie</span></div>
         </li>
 
         <li class="tile" data-style="rain">
-          <a class="shot" href="assets/img/results/gallery/tuebingen_rain.webp" target="_blank" rel="noopener" aria-label="打开大图：图宾根内卡河畔 × Rain Princess"><img src="assets/img/results/gallery/tuebingen_rain.webp" alt="图宾根内卡河畔，Rain Princess风格" width="480" height="360" loading="lazy"></a>
+          <a class="shot" href="assets/img/results/gallery/tuebingen_rain.jpg" target="_blank" rel="noopener" aria-label="打开原图：图宾根内卡河畔 × Rain Princess"><img src="assets/img/results/gallery/tuebingen_rain.webp" alt="图宾根内卡河畔，Rain Princess风格" width="480" height="360" loading="lazy" decoding="async"></a>
           <div class="meta"><span class="name">图宾根</span><span class="sub">Rain Princess</span></div>
         </li>
         <li class="tile" data-style="rain">
-          <a class="shot" href="assets/img/results/gallery/cat_rain.webp" target="_blank" rel="noopener" aria-label="打开大图：雪地里的猫 × Rain Princess"><img src="assets/img/results/gallery/cat_rain.webp" alt="雪地里的猫，Rain Princess风格" width="480" height="360" loading="lazy"></a>
+          <a class="shot" href="assets/img/results/gallery/cat_rain.jpg" target="_blank" rel="noopener" aria-label="打开原图：雪地里的猫 × Rain Princess"><img src="assets/img/results/gallery/cat_rain.webp" alt="雪地里的猫，Rain Princess风格" width="480" height="360" loading="lazy" decoding="async"></a>
           <div class="meta"><span class="name">雪地猫</span><span class="sub">Rain Princess</span></div>
         </li>
         <li class="tile" data-style="rain">
-          <a class="shot" href="assets/img/results/gallery/pearl_rain.webp" target="_blank" rel="noopener" aria-label="打开大图：戴珍珠耳环的少女 × Rain Princess"><img src="assets/img/results/gallery/pearl_rain.webp" alt="戴珍珠耳环的少女，Rain Princess风格" width="480" height="360" loading="lazy"></a>
+          <a class="shot" href="assets/img/results/gallery/pearl_rain.jpg" target="_blank" rel="noopener" aria-label="打开原图：戴珍珠耳环的少女 × Rain Princess"><img src="assets/img/results/gallery/pearl_rain.webp" alt="戴珍珠耳环的少女，Rain Princess风格" width="480" height="360" loading="lazy" decoding="async"></a>
           <div class="meta"><span class="name">少女</span><span class="sub">Rain Princess</span></div>
         </li>
         <li class="tile" data-style="rain">
-          <a class="shot" href="assets/img/results/gallery/earthrise_rain.webp" target="_blank" rel="noopener" aria-label="打开大图：地球升起 × Rain Princess"><img src="assets/img/results/gallery/earthrise_rain.webp" alt="地球升起，Rain Princess风格" width="480" height="360" loading="lazy"></a>
+          <a class="shot" href="assets/img/results/gallery/earthrise_rain.jpg" target="_blank" rel="noopener" aria-label="打开原图：地球升起 × Rain Princess"><img src="assets/img/results/gallery/earthrise_rain.webp" alt="地球升起，Rain Princess风格" width="480" height="360" loading="lazy" decoding="async"></a>
           <div class="meta"><span class="name">地球升起</span><span class="sub">Rain Princess</span></div>
         </li>
       </ul>
 
-      <p class="note">16 张图设置相同：内容层 relu4_2，风格层 relu1_1–relu5_1（五层平均），α = 1，β = 5×10⁵，L-BFGS 300 步，随机种子 0，输出 480×360。只换内容图和风格图。点开可看大图。</p>
+      <p class="note">16 张图设置相同：内容层 relu4_2，风格层 relu1_1–relu5_1（五层平均），α = 1，β = 5×10⁵，L-BFGS 300 步，随机种子 0，输出 480×360。只换内容图和风格图。点开可看 480×360 原图。</p>
     </div>
   </section>
 
@@ -622,13 +638,13 @@
       </div>
 
       <div class="strip" role="group" aria-label="优化过程帧" tabindex="0">
-        <figure><img src="assets/img/results/trace/frames/step_0001.webp" alt="第 1 步" width="480" height="360" loading="lazy"><figcaption>1 步</figcaption></figure>
-        <figure><img src="assets/img/results/trace/frames/step_0005.webp" alt="第 5 步" width="480" height="360" loading="lazy"><figcaption>5 步</figcaption></figure>
-        <figure><img src="assets/img/results/trace/frames/step_0020.webp" alt="第 20 步" width="480" height="360" loading="lazy"><figcaption>20 步</figcaption></figure>
-        <figure><img src="assets/img/results/trace/frames/step_0050.webp" alt="第 50 步" width="480" height="360" loading="lazy"><figcaption>50 步</figcaption></figure>
-        <figure><img src="assets/img/results/trace/frames/step_0100.webp" alt="第 100 步" width="480" height="360" loading="lazy"><figcaption>100 步</figcaption></figure>
-        <figure><img src="assets/img/results/trace/frames/step_0200.webp" alt="第 200 步" width="480" height="360" loading="lazy"><figcaption>200 步</figcaption></figure>
-        <figure><img src="assets/img/results/trace/frames/step_0300.webp" alt="第 300 步" width="480" height="360" loading="lazy"><figcaption>300 步</figcaption></figure>
+        <figure><img src="assets/img/results/trace/frames/step_0001.webp" alt="第 1 步" width="480" height="360" loading="lazy" decoding="async"><figcaption>1 步</figcaption></figure>
+        <figure><img src="assets/img/results/trace/frames/step_0005.webp" alt="第 5 步" width="480" height="360" loading="lazy" decoding="async"><figcaption>5 步</figcaption></figure>
+        <figure><img src="assets/img/results/trace/frames/step_0020.webp" alt="第 20 步" width="480" height="360" loading="lazy" decoding="async"><figcaption>20 步</figcaption></figure>
+        <figure><img src="assets/img/results/trace/frames/step_0050.webp" alt="第 50 步" width="480" height="360" loading="lazy" decoding="async"><figcaption>50 步</figcaption></figure>
+        <figure><img src="assets/img/results/trace/frames/step_0100.webp" alt="第 100 步" width="480" height="360" loading="lazy" decoding="async"><figcaption>100 步</figcaption></figure>
+        <figure><img src="assets/img/results/trace/frames/step_0200.webp" alt="第 200 步" width="480" height="360" loading="lazy" decoding="async"><figcaption>200 步</figcaption></figure>
+        <figure><img src="assets/img/results/trace/frames/step_0300.webp" alt="第 300 步" width="480" height="360" loading="lazy" decoding="async"><figcaption>300 步</figcaption></figure>
       </div>
 
       <div class="chart" role="group" aria-label="总损失曲线">
@@ -644,7 +660,7 @@
       </div>
 
       <div class="prose" style="margin-top:26px">
-        <p class="muted">环境：NVIDIA GeForce RTX 5060 Laptop GPU，PyTorch 2.9.1+cu130，Python 3.12，torchvision 0.24.1。数字来自 34 次生成的记录；CPU 也能跑同一份代码，只是慢很多。</p>
+        <p class="muted">环境：NVIDIA GeForce RTX 5060 Laptop GPU，PyTorch 2.9.1+cu130，Python 3.12.10，torchvision 0.24.1。数字来自 34 次生成的记录；CPU 也能跑同一份代码，只是慢很多。</p>
       </div>
 
       <pre class="code" tabindex="0"><span class="c"># Gram 矩阵与风格损失（style_transfer.py）</span>
@@ -664,7 +680,7 @@ total = content_weight * content_loss(feats["relu4_2"], content_feats) \
 python style_transfer.py --content source/tuebingen.jpg --style source/candy.jpg \
     --out output.jpg --iterations 300 --style-weight 500000
 python experiments.py --stage all</pre>
-      <p class="note">完整文件：<a href="style_transfer.py">style_transfer.py</a> · <a href="experiments.py">experiments.py</a> · <a href="results.json">results.json</a> · <a href="README.md">README.md</a></p>
+      <p class="note">完整文件：<a href="style_transfer.py">style_transfer.py</a> · <a href="experiments.py">experiments.py</a> · <a href="make_web.py">make_web.py</a> · <a href="quantize_demo_models.py">quantize_demo_models.py</a> · <a href="results.json">results.json</a> · <a href="README.md">README.md</a></p>
     </div>
   </section>
 
@@ -680,10 +696,10 @@ python experiments.py --stage all</pre>
         <h3>风格权重 β</h3>
         <p>β 越大，风格越重。下面四张都是「图宾根 × Candy」，只改 β。</p>
         <div class="figrow four">
-          <figure class="photo"><img src="assets/img/results/weights/beta_1e4.webp" alt="β = 1e4" loading="lazy"><figcaption><b>β = 1×10⁴</b>几乎还贴着原图</figcaption></figure>
-          <figure class="photo"><img src="assets/img/results/weights/beta_1e5.webp" alt="β = 1e5" loading="lazy"><figcaption><b>β = 1×10⁵</b>轻微笔触</figcaption></figure>
-          <figure class="photo"><img src="assets/img/results/weights/beta_5e5.webp" alt="β = 5e5" loading="lazy"><figcaption><b>β = 5×10⁵</b>本页默认</figcaption></figure>
-          <figure class="photo"><img src="assets/img/results/weights/beta_2e6.webp" alt="β = 2e6" loading="lazy"><figcaption><b>β = 2×10⁶</b>风格更重，细节更碎</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/weights/beta_1e4.webp" alt="β = 1e4" loading="lazy" width="480" height="360" decoding="async"><figcaption><b>β = 1×10⁴</b>几乎还贴着原图</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/weights/beta_1e5.webp" alt="β = 1e5" loading="lazy" width="480" height="360" decoding="async"><figcaption><b>β = 1×10⁵</b>轻微笔触</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/weights/beta_5e5.webp" alt="β = 5e5" loading="lazy" width="480" height="360" decoding="async"><figcaption><b>β = 5×10⁵</b>本页默认</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/weights/beta_2e6.webp" alt="β = 2e6" loading="lazy" width="480" height="360" decoding="async"><figcaption><b>β = 2×10⁶</b>风格更重，细节更碎</figcaption></figure>
         </div>
       </div>
 
@@ -691,20 +707,20 @@ python experiments.py --stage all</pre>
         <h3>内容层</h3>
         <p>β = 5×10⁵，风格层五层。内容层越浅，窗框、树叶边缘保留得越多；越深，局部细节越交给风格。</p>
         <div class="figrow four">
-          <figure class="photo"><img src="assets/img/results/content_layers/relu2_2.webp" alt="内容层 relu2_2" loading="lazy"><figcaption><b>relu2_2</b>最保守，细节保留最多</figcaption></figure>
-          <figure class="photo"><img src="assets/img/results/content_layers/relu3_2.webp" alt="内容层 relu3_2" loading="lazy"><figcaption><b>relu3_2</b>稍多笔触，整体仍贴原图</figcaption></figure>
-          <figure class="photo"><img src="assets/img/results/content_layers/relu4_2.webp" alt="内容层 relu4_2" loading="lazy"><figcaption><b>relu4_2</b>本页默认</figcaption></figure>
-          <figure class="photo"><img src="assets/img/results/content_layers/relu5_2.webp" alt="内容层 relu5_2" loading="lazy"><figcaption><b>relu5_2</b>构图还在，细节让给纹理</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/content_layers/relu2_2.webp" alt="内容层 relu2_2" loading="lazy" width="480" height="360" decoding="async"><figcaption><b>relu2_2</b>最保守，细节保留最多</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/content_layers/relu3_2.webp" alt="内容层 relu3_2" loading="lazy" width="480" height="360" decoding="async"><figcaption><b>relu3_2</b>稍多笔触，整体仍贴原图</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/content_layers/relu4_2.webp" alt="内容层 relu4_2" loading="lazy" width="480" height="360" decoding="async"><figcaption><b>relu4_2</b>本页默认</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/content_layers/relu5_2.webp" alt="内容层 relu5_2" loading="lazy" width="480" height="360" decoding="async"><figcaption><b>relu5_2</b>构图还在，细节让给纹理</figcaption></figure>
         </div>
       </div>
 
       <div class="ablate">
         <h3>风格层</h3>
-        <p>β = 5×10⁵，内容层 relu4_2。五层一起用时每层占 1/5，只留两层时每层占 1/2。</p>
+        <p>内容层 relu4_2；每层风格权重固定为 1×10⁵，总 β 随层数变（五层 5×10⁵，两层 2×10⁵）。三组对照都用 Adam（lr=0.02，300 步）——L-BFGS 在深层组跑到 150 步附近会线搜索发散；主结果仍用 L-BFGS。只改变用哪几层。</p>
         <div class="figrow three">
-          <figure class="photo"><img src="assets/img/results/style_layers/shallow.webp" alt="风格层 relu1_1 + relu2_1" loading="lazy"><figcaption><b>relu1_1 + relu2_1</b>偏蓝灰，笔触细碎</figcaption></figure>
-          <figure class="photo"><img src="assets/img/results/style_layers/all.webp" alt="风格层五层" loading="lazy"><figcaption><b>五层全用</b>深蓝阴影、浅色屋顶、长笔触</figcaption></figure>
-          <figure class="photo"><img src="assets/img/results/style_layers/deep.webp" alt="风格层 relu4_1 + relu5_1" loading="lazy"><figcaption><b>relu4_1 + relu5_1</b>颜色更近原图，碎笔触更醒目</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/style_layers/shallow.webp" alt="风格层 relu1_1 + relu2_1" loading="lazy" width="480" height="360" decoding="async"><figcaption><b>relu1_1 + relu2_1</b>保留更多屋顶和窗框，笔触细碎</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/style_layers/all.webp" alt="风格层五层" loading="lazy" width="480" height="360" decoding="async"><figcaption><b>五层全用</b>深色阴影、浅色屋顶、长笔触</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/style_layers/deep.webp" alt="风格层 relu4_1 + relu5_1" loading="lazy" width="480" height="360" decoding="async"><figcaption><b>relu4_1 + relu5_1</b>颜色更近原图，碎笔触和漩涡更醒目</figcaption></figure>
         </div>
       </div>
 
@@ -712,11 +728,11 @@ python experiments.py --stage all</pre>
         <h3>两种风格混合</h3>
         <p>内容仍是图宾根，把Candy和Mosaic的五层 Gram 目标按 λ 加权：λ=0 只有Candy，λ=1 只有Mosaic。中间值不是两张成品叠加，而是混合后的统计。</p>
         <div class="figrow five">
-          <figure class="photo"><img src="assets/img/results/mix/mix_000.webp" alt="λ = 0" loading="lazy"><figcaption><b>λ = 0.00</b>Candy</figcaption></figure>
-          <figure class="photo"><img src="assets/img/results/mix/mix_025.webp" alt="λ = 0.25" loading="lazy"><figcaption><b>λ = 0.25</b>偏Candy</figcaption></figure>
-          <figure class="photo"><img src="assets/img/results/mix/mix_050.webp" alt="λ = 0.50" loading="lazy"><figcaption><b>λ = 0.50</b>各一半</figcaption></figure>
-          <figure class="photo"><img src="assets/img/results/mix/mix_075.webp" alt="λ = 0.75" loading="lazy"><figcaption><b>λ = 0.75</b>偏Mosaic</figcaption></figure>
-          <figure class="photo"><img src="assets/img/results/mix/mix_100.webp" alt="λ = 1" loading="lazy"><figcaption><b>λ = 1.00</b>Mosaic</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/mix/mix_000.webp" alt="λ = 0" loading="lazy" width="480" height="360" decoding="async"><figcaption><b>λ = 0.00</b>Candy</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/mix/mix_025.webp" alt="λ = 0.25" loading="lazy" width="480" height="360" decoding="async"><figcaption><b>λ = 0.25</b>偏Candy</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/mix/mix_050.webp" alt="λ = 0.50" loading="lazy" width="480" height="360" decoding="async"><figcaption><b>λ = 0.50</b>各一半</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/mix/mix_075.webp" alt="λ = 0.75" loading="lazy" width="480" height="360" decoding="async"><figcaption><b>λ = 0.75</b>偏Mosaic</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/mix/mix_100.webp" alt="λ = 1" loading="lazy" width="480" height="360" decoding="async"><figcaption><b>λ = 1.00</b>Mosaic</figcaption></figure>
         </div>
       </div>
 
@@ -740,8 +756,8 @@ python experiments.py --stage all</pre>
       </div>
 
       <div class="stats">
-        <div class="stat"><b>&lt; 1 s</b><span>单张生成时间：本页浏览器演示实测约 0.7 秒（CPU，224×224，int8）</span></div>
-        <div class="stat"><b>0</b><span>模型缓存后的单次生成请求；首次需下载运行环境和模型</span></div>
+        <div class="stat"><b>&lt; 1 s</b><span>单张生成时间：本页浏览器演示实测约 0.3–0.7 秒（CPU，224×224，int8）</span></div>
+        <div class="stat"><b>0</b><span>同一画风缓存后的单次生成请求；首次需下载运行环境和模型，换画风会再下载对应的模型</span></div>
         <div class="stat"><b>4</b><span>预置画风：Candy / Mosaic / Udnie / Rain Princess</span></div>
         <div class="stat"><b>224×224</b><span>演示输出尺寸；印刷前需要超分辨率</span></div>
       </div>
@@ -770,20 +786,26 @@ python experiments.py --stage all</pre>
           </div>
           <button type="button" class="demo-run" id="demo-run">生成画风</button>
         </div>
-        <p class="demo-status" id="demo-status" role="status" aria-live="polite">首次生成要下载约 10 MB 运行环境和 1.7 MB 模型，之后走浏览器缓存。</p>
+        <p class="demo-status" id="demo-status" role="status" aria-live="polite">首次生成要下载约 10 MB 运行环境和 1.7 MB 模型；换画风会再下载对应的模型。之后走浏览器缓存。</p>
         <div class="demo-panes">
           <figure class="photo">
-            <img id="demo-in" src="assets/img/source/content_tuebingen.webp" alt="待风格化的输入图片，默认是图宾根内卡河畔" width="480" height="360" loading="lazy" decoding="async">
+            <img id="demo-in" src="assets/img/source/content_tuebingen.webp" alt="待风格化的输入图片，默认是图宾根内卡河畔" width="720" height="540" loading="lazy" decoding="async">
             <figcaption><b>输入</b>默认是图宾根那张；点「选择照片」可换成你的图。</figcaption>
           </figure>
           <figure class="photo">
-            <img id="demo-out" alt="风格化结果" hidden>
+            <div class="demo-output">
+              <div class="demo-empty" id="demo-empty">
+                <span>等待生成</span>
+                <small>选好画风后点「生成画风」</small>
+              </div>
+              <img id="demo-out" alt="风格化结果" width="224" height="224" hidden>
+            </div>
             <figcaption><b>输出</b>224×224，固定输入尺寸；可右键另存。</figcaption>
           </figure>
         </div>
       </div>
 
-      <p class="note">模型来自 ONNX Model Zoo 的 fast-neural-style（Johnson et al. 2016），原始每个 6.4 MB，经 int8 量化后 1.7 MB；演示的四个画风与结果区使用同一组参考图（Candy / Mosaic / Udnie / Rain Princess）。输入固定 224×224：先按中心裁成正方形，再缩放到 224。</p>
+      <p class="note">模型来自 <a href="https://github.com/onnx/models/tree/main/validated/vision/style_transfer/fast_neural_style" target="_blank" rel="noopener">ONNX Model Zoo 的 fast-neural-style</a>（Johnson et al. 2016），原始每个 6.4 MB，经 int8 量化后 1.7 MB；量化脚本见 <a href="quantize_demo_models.py">quantize_demo_models.py</a>。四个画风各有一个独立模型，首次切换到某个画风时会下载对应的 1.7 MB 模型。演示的四个画风与结果区使用同一组参考图（Candy / Mosaic / Udnie / Rain Princess）。输入固定 224×224：先按中心裁成正方形，再缩放到 224。</p>
     </div>
   </section>
 
@@ -802,15 +824,15 @@ python experiments.py --stage all</pre>
       <div class="pair2">
         <figure class="photo">
           <div class="duo">
-            <img src="assets/img/results/crops/cat_original.webp" alt="猫的原图局部" loading="lazy">
-            <img src="assets/img/results/crops/cat_mosaic.webp" alt="猫在Mosaic风格下的局部" loading="lazy">
+            <img src="assets/img/results/crops/cat_original.webp" alt="猫的原图局部" loading="lazy" width="160" height="160" decoding="async">
+            <img src="assets/img/results/crops/cat_mosaic.webp" alt="猫在Mosaic风格下的局部" loading="lazy" width="160" height="160" decoding="async">
           </div>
           <figcaption><b>猫的脸 × Mosaic</b>轮廓还在，眼睛里原来的高光和胡须被浪花状的纹理改写。</figcaption>
         </figure>
         <figure class="photo">
           <div class="duo">
-            <img src="assets/img/results/crops/pearl_original.webp" alt="少女的原图局部" loading="lazy">
-            <img src="assets/img/results/crops/pearl_rain.webp" alt="少女在Rain Princess风格下的局部" loading="lazy">
+            <img src="assets/img/results/crops/pearl_original.webp" alt="少女的原图局部" loading="lazy" width="220" height="220" decoding="async">
+            <img src="assets/img/results/crops/pearl_rain.webp" alt="少女在Rain Princess风格下的局部" loading="lazy" width="220" height="220" decoding="async">
           </div>
           <figcaption><b>少女的脸 × Rain Princess</b>五官仍能认出来，但脸上的阴影被黑色直线切开。</figcaption>
         </figure>
@@ -819,7 +841,7 @@ python experiments.py --stage all</pre>
       <div class="prose" style="margin-top:28px">
         <p>Gram 是特征通道的二阶统计。它不知道哪些通道属于眼睛、哪些属于海浪，也没有对象、区域或因果的概念。课程第 24 章提到的 StyleGallery 会做语义对应，减少把画风贴错地方；这里没有实现。</p>
         <p>也没算 LPIPS、FID 或 ArtFID，也没做人工评分；所有结果固定随机种子 0，每个组合只跑一次。前文比较的只有训练损失和运行时间：能说明优化在朝目标走，不能证明好看。</p>
-        <p>内容图用的是公有领域作品或 CC BY-SA 3.0 照片；风格图取自 fast-neural-style 示例（pytorch/examples）。逐张署名见来源一节。拿在世画家的作品做参考、或把某人的脸改到认不出，这些问题不在代码里。</p>
+        <p>内容图用的是公有领域作品或 CC BY-SA 3.0 照片；风格图取自 fast-neural-style 示例（pytorch/examples），作者与许可状况见来源一节。拿在世画家的作品做参考、或把某人的脸改到认不出，这些问题不在代码里。</p>
       </div>
     </div>
   </section>
@@ -830,7 +852,7 @@ python experiments.py --stage all</pre>
       <header class="sec-head" style="margin-bottom:0">
         <p class="sec-k">08 — Parameters</p>
         <h2 id="params-title">本次实验的配置</h2>
-        <p class="note">数值来自 <code>results.json</code>，即这 34 次运行真正用的参数。</p>
+        <p class="note">数值来自 <code>results.json</code>。表里是默认五层配置；风格层对照保持每层风格权重 1×10⁵，总 β 随层数变为 5×10⁵ 或 2×10⁵，并改用 Adam（lr=0.02）以保证深层组收敛。</p>
       </header>
 
       <div>
@@ -839,10 +861,10 @@ python experiments.py --stage all</pre>
           <caption class="sr-only">本次风格迁移实验的参数配置</caption>
           <tbody>
             <tr><th scope="row">内容权重 α</th><td>1</td></tr>
-            <tr><th scope="row">风格权重 β</th><td>5e5</td></tr>
+            <tr><th scope="row">风格权重 β（默认）</th><td>5e5</td></tr>
             <tr><th scope="row">迭代步数</th><td>300</td></tr>
-            <tr><th scope="row">Adam 学习率（本次未用）</th><td>0.02</td></tr>
-            <tr><th scope="row">优化器</th><td>L-BFGS</td></tr>
+            <tr><th scope="row">Adam 学习率（风格层对照）</th><td>0.02</td></tr>
+            <tr><th scope="row">优化器</th><td>L-BFGS（主结果）；Adam（风格层对照）</td></tr>
             <tr><th scope="row">内容层</th><td>relu4_2</td></tr>
             <tr><th scope="row">风格层</th><td>relu1_1 / relu2_1 / relu3_1 / relu4_1 / relu5_1（平均）</td></tr>
             <tr><th scope="row">初始化</th><td>内容图 + 少量噪声</td></tr>
@@ -861,26 +883,28 @@ python experiments.py --stage all</pre>
       <header class="sec-head">
         <p class="sec-k">09 — Sources</p>
         <h2 id="sources-title">素材、论文和课程</h2>
-        <p class="note">内容图来自 Wikimedia Commons；风格图取自 fast-neural-style 示例（pytorch/examples）；处理在本地完成，输入图没有交给任何在线风格迁移服务。</p>
+        <p class="note">内容图来自 Wikimedia Commons；风格图取自 <a href="https://github.com/pytorch/examples/tree/main/fast_neural_style/images/style-images" target="_blank" rel="noopener">pytorch/examples 的 fast-neural-style 示例</a>，上游未附原作者与许可说明；演示模型来自 <a href="https://github.com/onnx/models/tree/main/validated/vision/style_transfer/fast_neural_style" target="_blank" rel="noopener">ONNX Model Zoo</a>。处理在本地完成，输入图没有交给任何在线风格迁移服务。</p>
       </header>
 
       <h3 style="margin-top:0">内容图</h3>
       <div class="src-grid">
-        <figure class="src"><a href="https://commons.wikimedia.org/wiki/File:T%C3%BCbingen_-_Neckarfront_01.JPG" target="_blank" rel="noopener"><img src="assets/img/source/content_tuebingen.webp" alt="图宾根内卡河畔" loading="lazy"></a><figcaption><b>图宾根内卡河畔</b>Rabe! · CC BY-SA 3.0</figcaption></figure>
-        <figure class="src"><a href="https://commons.wikimedia.org/wiki/File:Felis_catus-cat_on_snow.jpg" target="_blank" rel="noopener"><img src="assets/img/source/content_cat.webp" alt="雪地里的猫" loading="lazy"></a><figcaption><b>雪地里的猫</b>Von.grzanka · CC BY-SA 3.0</figcaption></figure>
-        <figure class="src"><a href="https://commons.wikimedia.org/wiki/File:Girl_with_a_Pearl_Earring.jpg" target="_blank" rel="noopener"><img src="assets/img/source/content_pearl.webp" alt="戴珍珠耳环的少女" loading="lazy"></a><figcaption><b>戴珍珠耳环的少女</b>Vermeer · 公有领域</figcaption></figure>
-        <figure class="src"><a href="https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg" target="_blank" rel="noopener"><img src="assets/img/source/content_earthrise.webp" alt="地球升起" loading="lazy"></a><figcaption><b>地球升起</b>NASA / Bill Anders · 公有领域</figcaption></figure>
+        <figure class="src"><a href="https://commons.wikimedia.org/wiki/File:T%C3%BCbingen_-_Neckarfront_01.JPG" target="_blank" rel="noopener"><img src="assets/img/source/content_tuebingen.webp" alt="图宾根内卡河畔" loading="lazy" width="720" height="540" decoding="async"></a><figcaption><b>图宾根内卡河畔</b>Rabe! · CC BY-SA 3.0</figcaption></figure>
+        <figure class="src"><a href="https://commons.wikimedia.org/wiki/File:Felis_catus-cat_on_snow.jpg" target="_blank" rel="noopener"><img src="assets/img/source/content_cat.webp" alt="雪地里的猫" loading="lazy" width="640" height="480" decoding="async"></a><figcaption><b>雪地里的猫</b>Von.grzanka · CC BY-SA 3.0</figcaption></figure>
+        <figure class="src"><a href="https://commons.wikimedia.org/wiki/File:Girl_with_a_Pearl_Earring.jpg" target="_blank" rel="noopener"><img src="assets/img/source/content_pearl.webp" alt="戴珍珠耳环的少女" loading="lazy" width="640" height="480" decoding="async"></a><figcaption><b>戴珍珠耳环的少女</b>Vermeer · 公有领域</figcaption></figure>
+        <figure class="src"><a href="https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg" target="_blank" rel="noopener"><img src="assets/img/source/content_earthrise.webp" alt="地球升起" loading="lazy" width="640" height="480" decoding="async"></a><figcaption><b>地球升起</b>NASA / Bill Anders · 公有领域</figcaption></figure>
       </div>
 
       <h3>风格图</h3>
       <div class="src-grid">
-        <figure class="src"><img src="assets/img/source/style_candy.webp" alt="Candy" loading="lazy"><figcaption><b>Candy</b>fast-neural-style 示例图（pytorch/examples）</figcaption></figure>
-        <figure class="src"><img src="assets/img/source/style_mosaic.webp" alt="Mosaic" loading="lazy"><figcaption><b>Mosaic</b>fast-neural-style 示例图（pytorch/examples）</figcaption></figure>
-        <figure class="src"><img src="assets/img/source/style_udnie.webp" alt="Udnie" loading="lazy"><figcaption><b>Udnie</b>fast-neural-style 示例图（pytorch/examples）</figcaption></figure>
-        <figure class="src"><img src="assets/img/source/style_rain.webp" alt="Rain Princess" loading="lazy"><figcaption><b>Rain Princess</b>fast-neural-style 示例图（pytorch/examples）</figcaption></figure>
+        <figure class="src"><a href="https://github.com/pytorch/examples/blob/main/fast_neural_style/images/style-images/candy.jpg" target="_blank" rel="noopener"><img src="assets/img/source/style_candy.webp" alt="Candy" loading="lazy" width="480" height="360" decoding="async"></a><figcaption><b>Candy</b>fast-neural-style 示例图 · 原作者/许可未标注</figcaption></figure>
+        <figure class="src"><a href="https://github.com/pytorch/examples/blob/main/fast_neural_style/images/style-images/mosaic.jpg" target="_blank" rel="noopener"><img src="assets/img/source/style_mosaic.webp" alt="Mosaic" loading="lazy" width="480" height="360" decoding="async"></a><figcaption><b>Mosaic</b>fast-neural-style 示例图 · 原作者/许可未标注</figcaption></figure>
+        <figure class="src"><a href="https://github.com/pytorch/examples/blob/main/fast_neural_style/images/style-images/udnie.jpg" target="_blank" rel="noopener"><img src="assets/img/source/style_udnie.webp" alt="Udnie" loading="lazy" width="480" height="360" decoding="async"></a><figcaption><b>Udnie</b>Francis Picabia, 1913 · 公有领域</figcaption></figure>
+        <figure class="src"><a href="https://github.com/pytorch/examples/blob/main/fast_neural_style/images/style-images/rain-princess.jpg" target="_blank" rel="noopener"><img src="assets/img/source/style_rain.webp" alt="Rain Princess" loading="lazy" width="480" height="360" decoding="async"></a><figcaption><b>Rain Princess</b>Leonid Afremov · 版权归作者/权利人</figcaption></figure>
       </div>
 
-      <p class="note">内容图居中裁成 4:3，风格图缩放到 480×360 后送入 VGG；网页缩略图另做了缩放。Tübingen 与猫的照片按 <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> 署名；含 CC BY-SA 输入的生成图按其许可提供，其余生成图仅用于本课程作业展示。</p>
+      <p class="note">风格图的来源逐张核对：<b>Udnie</b> 是 Francis Picabia 1913 年的《Udnie (Young American Girl, The Dance)》，已进入公有领域；<b>Rain Princess</b> 可识别为 Leonid Afremov 的作品，版权归作者/权利人，本页未取得额外授权；<b>Candy</b> 与 <b>Mosaic</b> 的原始作者和许可无法从上游示例确认。四张图在本页仅用于课程作业展示；公开分发、改编或商用前，请自行确认授权或替换为公有领域/CC0 素材。ONNX Model Zoo 的模型文件标注 BSD-3-Clause，但不改变风格图本身的权利状况。</p>
+
+      <p class="note">内容图居中裁成 4:3，风格图缩放到 480×360 后送入 VGG；完整结果图另存为 480×360 WebP（局部裁切保持裁切尺寸），首页为 720×540。Tübingen 与猫的照片按 <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> 署名；含 CC BY-SA 输入的生成图按其许可提供，其余生成图仅用于本课程作业展示。</p>
 
       <h3>参考</h3>
       <ol class="refs">
@@ -894,6 +918,9 @@ python experiments.py --stage all</pre>
         <li>Zhang et al. (2018). <i>The Unreasonable Effectiveness of Deep Features as a Perceptual Metric.</i> CVPR 2018. <a href="https://arxiv.org/abs/1801.03924" target="_blank" rel="noopener">arXiv:1801.03924</a></li>
         <li>Wright &amp; Ommer (2022). <i>ArtFID: Quantitative Evaluation of Neural Style Transfer.</i> <a href="https://arxiv.org/abs/2207.12280" target="_blank" rel="noopener">arXiv:2207.12280</a></li>
         <li>Chung et al. (2024). <i>Style Injection in Diffusion: A Training-free Approach for Adapting Large-scale Diffusion Models for Style Transfer.</i> CVPR 2024. <a href="https://openaccess.thecvf.com/content/CVPR2024/papers/Chung_Style_Injection_in_Diffusion_A_Training-free_Approach_for_Adapting_Large-scale_CVPR_2024_paper.pdf" target="_blank" rel="noopener">CVPR 2024 论文</a></li>
+        <li>He et al. (2026). <i>StyleGallery: Training-free and Semantic-aware Personalized Style Transfer from Arbitrary Image.</i> CVPR 2026. <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/He_StyleGallery_Training-free_and_Semantic-aware_Personalized_Style_Transfer_from_Arbitrary_Image_CVPR_2026_paper.pdf" target="_blank" rel="noopener">CVPR 2026 论文</a></li>
+        <li>pytorch/examples. <i>fast_neural_style</i>（模型、风格示例图与训练代码）。<a href="https://github.com/pytorch/examples/tree/main/fast_neural_style" target="_blank" rel="noopener">GitHub</a></li>
+        <li>ONNX Model Zoo. <i>Fast Neural Style Transfer</i>（ONNX 模型，模型页标注 BSD-3-Clause）。<a href="https://github.com/onnx/models/tree/main/validated/vision/style_transfer/fast_neural_style" target="_blank" rel="noopener">GitHub</a></li>
       </ol>
     </div>
   </section>
@@ -916,7 +943,7 @@ python experiments.py --stage all</pre>
     var grid = document.getElementById('grid');
     var tiles = Array.prototype.slice.call(grid.querySelectorAll('.tile'));
     var count = document.getElementById('count');
-    var buttons = Array.prototype.slice.call(document.querySelectorAll('.filter'));
+    var buttons = Array.prototype.slice.call(document.querySelectorAll('.filters .filter'));
 
     function apply(filter) {
       var shown = 0;
@@ -926,6 +953,7 @@ python experiments.py --stage all</pre>
         if (show) shown++;
       });
       count.textContent = shown + ' / ' + tiles.length;
+      grid.classList.toggle('is-filtered', filter !== 'all');
       buttons.forEach(function (btn) {
         btn.setAttribute('aria-pressed', String(btn.getAttribute('data-filter') === filter));
       });
@@ -974,44 +1002,101 @@ python experiments.py --stage all</pre>
     if (!runBtn || !inImg || !outImg) return;
 
     var styleBtns = Array.prototype.slice.call(document.querySelectorAll('.style-btn'));
+    var emptyEl = document.getElementById('demo-empty');
     var current = 'rain';
+    var STYLE_LABELS = { candy: 'Candy', mosaic: 'Mosaic', udnie: 'Udnie', rain: 'Rain Princess' };
     var sessions = {};
     var ortLoad = null;
+    var CDN_BASE = 'https://cdn.jsdelivr.net/gh/123456789awdrgy/ai-painting@main/';
+    var LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+    var wasmWarm = null;
+    var wasmBuffer = null;
+    var busy = false;
+    var modelBuffers = {};
 
     function setStatus(t) { statusEl.textContent = t; }
 
-    // Load the 550 KB ONNX Runtime only when the demo is about to be used.
-    function ensureORT() {
-      if (typeof ort !== 'undefined') return Promise.resolve(ort);
-      if (ortLoad) return ortLoad;
-      ortLoad = new Promise(function (resolve, reject) {
+    function styleLabel(style) { return STYLE_LABELS[style] || style; }
+
+    function setPlaceholder(title, sub) {
+      if (!emptyEl) return;
+      var s = emptyEl.querySelector('span');
+      var m = emptyEl.querySelector('small');
+      if (s) s.textContent = title;
+      if (m) m.textContent = sub;
+      emptyEl.hidden = false;
+    }
+
+    function loadOrtScript(url) {
+      return new Promise(function (resolve, reject) {
         var script = document.createElement('script');
-        script.src = new URL('demo/ort/ort.min.js', document.baseURI).href;
+        var timer = null;
+        function cleanup() {
+          if (timer) clearTimeout(timer);
+          script.onload = script.onerror = null;
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+        timer = setTimeout(function () {
+          cleanup();
+          reject(new Error('ONNX Runtime 加载超时'));
+        }, 20000);
         script.async = true;
+        script.src = url;
         script.onload = function () {
+          if (timer) clearTimeout(timer);
           if (typeof ort !== 'undefined') resolve(ort);
-          else { ortLoad = null; reject(new Error('ONNX Runtime 加载失败')); }
+          else { cleanup(); reject(new Error('ONNX Runtime 未定义')); }
         };
         script.onerror = function () {
-          ortLoad = null;
+          cleanup();
           reject(new Error('ONNX Runtime 加载失败'));
         };
         document.head.appendChild(script);
       });
+    }
+
+    // Load the ~550 KB ONNX Runtime JS only when the demo is about to be used.
+    // CDN first on HTTPS (then local), local first when developing.
+    function ensureORT() {
+      if (typeof ort !== 'undefined') return Promise.resolve(ort);
+      if (ortLoad) return ortLoad;
+      var local = new URL('demo/ort/ort.min.js', document.baseURI).href;
+      var cdn = CDN_BASE + 'demo/ort/ort.min.js';
+      var urls = LOCAL ? [local, cdn] : [cdn, local];
+      ortLoad = (async function () {
+        var lastErr = null;
+        for (var i = 0; i < urls.length; i++) {
+          try {
+            return await loadOrtScript(urls[i]);
+          } catch (e) { lastErr = e; }
+        }
+        ortLoad = null;
+        throw lastErr || new Error('ONNX Runtime 加载失败');
+      })();
       return ortLoad;
     }
 
     function preloadRuntime() {
-      ensureORT().catch(function () {});
-      warmRuntime();
+      Promise.all([ensureORT(), warmRuntime()]).then(function (r) {
+        if (!busy && r[1]) setStatus('运行环境就绪，点「生成画风」开始。');
+      }).catch(function () {
+        if (!busy) setStatus('运行环境预载失败，点「生成画风」时会再试。');
+      });
     }
     runBtn.addEventListener('pointerenter', preloadRuntime, { once: true });
     runBtn.addEventListener('focus', preloadRuntime, { once: true });
 
     styleBtns.forEach(function (b) {
       b.addEventListener('click', function () {
+        var previous = current;
         current = b.getAttribute('data-style');
         styleBtns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        if (current !== previous) {
+          outImg.hidden = true;
+          outImg.removeAttribute('src');
+          setPlaceholder('已选 ' + b.textContent.trim(), '点「生成画风」开始。');
+          setStatus('已选择 ' + b.textContent.trim() + '，点「生成画风」开始。');
+        }
       });
     });
 
@@ -1021,15 +1106,11 @@ python experiments.py --stage all</pre>
       var url = URL.createObjectURL(f);
       inImg.onload = function () { URL.revokeObjectURL(url); };
       inImg.src = url;
+      outImg.hidden = true;
+      outImg.removeAttribute('src');
+      setPlaceholder('等待生成', '点「生成画风」用新图片生成。');
       setStatus('已选择新图片，点「生成画风」开始。');
     });
-
-    var CDN_BASE = 'https://cdn.jsdelivr.net/gh/123456789awdrgy/ai-painting@main/';
-    var LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-    var wasmWarm = null;
-    var wasmBuffer = null;
-    var busy = false;
-    var modelBuffers = {};
 
     // The ONNX Model Zoo file is named rain-princess-9.onnx, while the UI value is "rain".
     function modelKey(style) {
@@ -1086,7 +1167,6 @@ python experiments.py --stage all</pre>
               if (!busy && p < 1) setStatus('正在预载运行环境 ' + Math.round(p * 100) + '% …');
             }, 60000);
             wasmBuffer = new Uint8Array(buf);
-            if (!busy) setStatus('运行环境就绪，点「生成画风」开始。');
             return wasmBuffer;
           } catch (e) { /* try the other origin */ }
         }
@@ -1112,7 +1192,7 @@ python experiments.py --stage all</pre>
           var buf = await fetchProgress(url, function (p) {
             if (p < 1) setStatus('正在下载模型 ' + Math.round(p * 100) + '% …');
           }, 30000);
-          setStatus('模型下载完成，正在初始化…');
+          setStatus('模型已就绪，正在准备推理环境…');
           return buf;
         } catch (e) { lastErr = e; }
       }
@@ -1138,10 +1218,8 @@ python experiments.py --stage all</pre>
       if (sessions[style]) return sessions[style];
       var wasmP = warmRuntime();
       var bufP = getModelBuffer(style);
-      await ensureORT();
-      var buf = await bufP;
-      await wasmP;
-      var sess = await makeSession(buf);
+      var loaded = await Promise.all([ensureORT(), bufP, wasmP]);
+      var sess = await makeSession(loaded[1]);
       sessions[style] = sess;
       return sess;
     }
@@ -1165,12 +1243,14 @@ python experiments.py --stage all</pre>
 
     async function run() {
       runBtn.disabled = true;
+      runBtn.textContent = '生成中…';
       busy = true;
       outImg.hidden = true;
       outImg.removeAttribute('src');
+      setPlaceholder('正在生成', '首次运行需要下载运行环境，之后会缓存。');
       try {
         if (!inImg.complete || !inImg.naturalWidth) await inImg.decode();
-        setStatus('正在加载模型（' + current + '）…');
+        setStatus('正在准备模型（' + styleLabel(current) + '）…');
         var sess = await loadSession(current);
         setStatus('正在推理…');
         var t0 = performance.now();
@@ -1191,11 +1271,14 @@ python experiments.py --stage all</pre>
         ctx.putImageData(id, 0, 0);
         outImg.src = c.toDataURL('image/png');
         outImg.hidden = false;
-        setStatus('完成，用时 ' + Math.round(performance.now() - t0) + ' 毫秒（' + current + '）。');
+        if (emptyEl) emptyEl.hidden = true;
+        setStatus('完成，用时 ' + Math.round(performance.now() - t0) + ' 毫秒（' + styleLabel(current) + '）。');
       } catch (e) {
+        setPlaceholder('生成失败', '可以再点一次；状态见上方。');
         setStatus('出错了：' + (e && e.message ? e.message : e));
       }
       runBtn.disabled = false;
+      runBtn.textContent = '生成画风';
       busy = false;
     }
 
