@@ -638,13 +638,13 @@
       </div>
 
       <div class="strip" role="group" aria-label="优化过程帧" tabindex="0">
-        <figure><img src="assets/img/results/trace/frames/step_0001.webp" alt="第 1 步" width="480" height="360" loading="lazy" decoding="async"><figcaption>1 步</figcaption></figure>
-        <figure><img src="assets/img/results/trace/frames/step_0005.webp" alt="第 5 步" width="480" height="360" loading="lazy" decoding="async"><figcaption>5 步</figcaption></figure>
-        <figure><img src="assets/img/results/trace/frames/step_0020.webp" alt="第 20 步" width="480" height="360" loading="lazy" decoding="async"><figcaption>20 步</figcaption></figure>
-        <figure><img src="assets/img/results/trace/frames/step_0050.webp" alt="第 50 步" width="480" height="360" loading="lazy" decoding="async"><figcaption>50 步</figcaption></figure>
-        <figure><img src="assets/img/results/trace/frames/step_0100.webp" alt="第 100 步" width="480" height="360" loading="lazy" decoding="async"><figcaption>100 步</figcaption></figure>
-        <figure><img src="assets/img/results/trace/frames/step_0200.webp" alt="第 200 步" width="480" height="360" loading="lazy" decoding="async"><figcaption>200 步</figcaption></figure>
-        <figure><img src="assets/img/results/trace/frames/step_0300.webp" alt="第 300 步" width="480" height="360" loading="lazy" decoding="async"><figcaption>300 步</figcaption></figure>
+        <figure><img src="assets/img/results/trace/frames/step_0001.webp" alt="第 1 步" width="320" height="240" loading="lazy" decoding="async"><figcaption>1 步</figcaption></figure>
+        <figure><img src="assets/img/results/trace/frames/step_0005.webp" alt="第 5 步" width="320" height="240" loading="lazy" decoding="async"><figcaption>5 步</figcaption></figure>
+        <figure><img src="assets/img/results/trace/frames/step_0020.webp" alt="第 20 步" width="320" height="240" loading="lazy" decoding="async"><figcaption>20 步</figcaption></figure>
+        <figure><img src="assets/img/results/trace/frames/step_0050.webp" alt="第 50 步" width="320" height="240" loading="lazy" decoding="async"><figcaption>50 步</figcaption></figure>
+        <figure><img src="assets/img/results/trace/frames/step_0100.webp" alt="第 100 步" width="320" height="240" loading="lazy" decoding="async"><figcaption>100 步</figcaption></figure>
+        <figure><img src="assets/img/results/trace/frames/step_0200.webp" alt="第 200 步" width="320" height="240" loading="lazy" decoding="async"><figcaption>200 步</figcaption></figure>
+        <figure><img src="assets/img/results/trace/frames/step_0300.webp" alt="第 300 步" width="320" height="240" loading="lazy" decoding="async"><figcaption>300 步</figcaption></figure>
       </div>
 
       <div class="chart" role="group" aria-label="总损失曲线">
@@ -696,10 +696,10 @@ python experiments.py --stage all</pre>
         <h3>风格权重 β</h3>
         <p>β 越大，风格越重。下面四张都是「图宾根 × Candy」，只改 β。</p>
         <div class="figrow four">
-          <figure class="photo"><img src="assets/img/results/weights/beta_1e4.webp" alt="β = 1e4" loading="lazy" width="480" height="360" decoding="async"><figcaption><b>β = 1×10⁴</b>几乎还贴着原图</figcaption></figure>
-          <figure class="photo"><img src="assets/img/results/weights/beta_1e5.webp" alt="β = 1e5" loading="lazy" width="480" height="360" decoding="async"><figcaption><b>β = 1×10⁵</b>轻微笔触</figcaption></figure>
-          <figure class="photo"><img src="assets/img/results/weights/beta_5e5.webp" alt="β = 5e5" loading="lazy" width="480" height="360" decoding="async"><figcaption><b>β = 5×10⁵</b>本页默认</figcaption></figure>
-          <figure class="photo"><img src="assets/img/results/weights/beta_2e6.webp" alt="β = 2e6" loading="lazy" width="480" height="360" decoding="async"><figcaption><b>β = 2×10⁶</b>风格更重，细节更碎</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/weights/beta_1e4.webp" alt="β = 1e4" loading="lazy" width="400" height="300" decoding="async"><figcaption><b>β = 1×10⁴</b>几乎还贴着原图</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/weights/beta_1e5.webp" alt="β = 1e5" loading="lazy" width="400" height="300" decoding="async"><figcaption><b>β = 1×10⁵</b>轻微笔触</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/weights/beta_5e5.webp" alt="β = 5e5" loading="lazy" width="400" height="300" decoding="async"><figcaption><b>β = 5×10⁵</b>本页默认</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/weights/beta_2e6.webp" alt="β = 2e6" loading="lazy" width="400" height="300" decoding="async"><figcaption><b>β = 2×10⁶</b>风格更重，细节更碎</figcaption></figure>
         </div>
       </div>
 
@@ -707,10 +707,10 @@ python experiments.py --stage all</pre>
         <h3>内容层</h3>
         <p>β = 5×10⁵，风格层五层。内容层越浅，窗框、树叶边缘保留得越多；越深，局部细节越交给风格。</p>
         <div class="figrow four">
-          <figure class="photo"><img src="assets/img/results/content_layers/relu2_2.webp" alt="内容层 relu2_2" loading="lazy" width="480" height="360" decoding="async"><figcaption><b>relu2_2</b>最保守，细节保留最多</figcaption></figure>
-          <figure class="photo"><img src="assets/img/results/content_layers/relu3_2.webp" alt="内容层 relu3_2" loading="lazy" width="480" height="360" decoding="async"><figcaption><b>relu3_2</b>稍多笔触，整体仍贴原图</figcaption></figure>
-          <figure class="photo"><img src="assets/img/results/content_layers/relu4_2.webp" alt="内容层 relu4_2" loading="lazy" width="480" height="360" decoding="async"><figcaption><b>relu4_2</b>本页默认</figcaption></figure>
-          <figure class="photo"><img src="assets/img/results/content_layers/relu5_2.webp" alt="内容层 relu5_2" loading="lazy" width="480" height="360" decoding="async"><figcaption><b>relu5_2</b>构图还在，细节让给纹理</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/content_layers/relu2_2.webp" alt="内容层 relu2_2" loading="lazy" width="400" height="300" decoding="async"><figcaption><b>relu2_2</b>最保守，细节保留最多</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/content_layers/relu3_2.webp" alt="内容层 relu3_2" loading="lazy" width="400" height="300" decoding="async"><figcaption><b>relu3_2</b>稍多笔触，整体仍贴原图</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/content_layers/relu4_2.webp" alt="内容层 relu4_2" loading="lazy" width="400" height="300" decoding="async"><figcaption><b>relu4_2</b>本页默认</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/content_layers/relu5_2.webp" alt="内容层 relu5_2" loading="lazy" width="400" height="300" decoding="async"><figcaption><b>relu5_2</b>构图还在，细节让给纹理</figcaption></figure>
         </div>
       </div>
 
@@ -719,9 +719,9 @@ python experiments.py --stage all</pre>
         <p>内容层 relu4_2，只换用哪几层。每层风格权重 1×10⁵；五层时总 β 为 5×10⁵，两层时 2×10⁵。</p>
 <p class="note">注：这三组用 Adam（lr=0.02，300 步）。L-BFGS 在深层组跑到 150 步附近线搜索发散，主结果仍用 L-BFGS。</p>
         <div class="figrow three">
-          <figure class="photo"><img src="assets/img/results/style_layers/shallow.webp" alt="风格层 relu1_1 + relu2_1" loading="lazy" width="480" height="360" decoding="async"><figcaption><b>relu1_1 + relu2_1</b>保留更多屋顶和窗框，笔触细碎</figcaption></figure>
-          <figure class="photo"><img src="assets/img/results/style_layers/all.webp" alt="风格层五层" loading="lazy" width="480" height="360" decoding="async"><figcaption><b>五层全用</b>深色阴影、浅色屋顶、长笔触</figcaption></figure>
-          <figure class="photo"><img src="assets/img/results/style_layers/deep.webp" alt="风格层 relu4_1 + relu5_1" loading="lazy" width="480" height="360" decoding="async"><figcaption><b>relu4_1 + relu5_1</b>颜色更近原图，碎笔触和漩涡更醒目</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/style_layers/shallow.webp" alt="风格层 relu1_1 + relu2_1" loading="lazy" width="400" height="300" decoding="async"><figcaption><b>relu1_1 + relu2_1</b>保留更多屋顶和窗框，笔触细碎</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/style_layers/all.webp" alt="风格层五层" loading="lazy" width="400" height="300" decoding="async"><figcaption><b>五层全用</b>深色阴影、浅色屋顶、长笔触</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/style_layers/deep.webp" alt="风格层 relu4_1 + relu5_1" loading="lazy" width="400" height="300" decoding="async"><figcaption><b>relu4_1 + relu5_1</b>颜色更近原图，碎笔触和漩涡更醒目</figcaption></figure>
         </div>
       </div>
 
@@ -729,11 +729,11 @@ python experiments.py --stage all</pre>
         <h3>两种风格混合</h3>
         <p>内容仍是图宾根，只把 Candy 和 Mosaic 的五层 Gram 目标按 λ 混合：λ = 0 是 Candy，λ = 1 是 Mosaic。中间值混的是统计，不是两张成品叠加。</p>
         <div class="figrow five">
-          <figure class="photo"><img src="assets/img/results/mix/mix_000.webp" alt="λ = 0" loading="lazy" width="480" height="360" decoding="async"><figcaption><b>λ = 0.00</b>Candy</figcaption></figure>
-          <figure class="photo"><img src="assets/img/results/mix/mix_025.webp" alt="λ = 0.25" loading="lazy" width="480" height="360" decoding="async"><figcaption><b>λ = 0.25</b>偏Candy</figcaption></figure>
-          <figure class="photo"><img src="assets/img/results/mix/mix_050.webp" alt="λ = 0.50" loading="lazy" width="480" height="360" decoding="async"><figcaption><b>λ = 0.50</b>各一半</figcaption></figure>
-          <figure class="photo"><img src="assets/img/results/mix/mix_075.webp" alt="λ = 0.75" loading="lazy" width="480" height="360" decoding="async"><figcaption><b>λ = 0.75</b>偏Mosaic</figcaption></figure>
-          <figure class="photo"><img src="assets/img/results/mix/mix_100.webp" alt="λ = 1" loading="lazy" width="480" height="360" decoding="async"><figcaption><b>λ = 1.00</b>Mosaic</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/mix/mix_000.webp" alt="λ = 0" loading="lazy" width="400" height="300" decoding="async"><figcaption><b>λ = 0.00</b>Candy</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/mix/mix_025.webp" alt="λ = 0.25" loading="lazy" width="400" height="300" decoding="async"><figcaption><b>λ = 0.25</b>偏Candy</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/mix/mix_050.webp" alt="λ = 0.50" loading="lazy" width="400" height="300" decoding="async"><figcaption><b>λ = 0.50</b>各一半</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/mix/mix_075.webp" alt="λ = 0.75" loading="lazy" width="400" height="300" decoding="async"><figcaption><b>λ = 0.75</b>偏Mosaic</figcaption></figure>
+          <figure class="photo"><img src="assets/img/results/mix/mix_100.webp" alt="λ = 1" loading="lazy" width="400" height="300" decoding="async"><figcaption><b>λ = 1.00</b>Mosaic</figcaption></figure>
         </div>
       </div>
 
@@ -799,7 +799,7 @@ python experiments.py --stage all</pre>
                 <span>等待生成</span>
                 <small>选好画风后点「生成画风」</small>
               </div>
-              <img id="demo-out" alt="风格化结果" width="224" height="224" hidden>
+              <img id="demo-out" alt="风格化结果" width="224" height="224" hidden decoding="async">
             </div>
             <figcaption><b>输出</b>224×224，固定输入尺寸；可右键另存。</figcaption>
           </figure>
@@ -890,17 +890,17 @@ python experiments.py --stage all</pre>
       <h3 style="margin-top:0">内容图</h3>
       <div class="src-grid">
         <figure class="src"><a href="https://commons.wikimedia.org/wiki/File:T%C3%BCbingen_-_Neckarfront_01.JPG" target="_blank" rel="noopener"><img src="assets/img/source/content_tuebingen.webp" alt="图宾根内卡河畔" loading="lazy" width="720" height="540" decoding="async"></a><figcaption><b>图宾根内卡河畔</b>Rabe! · CC BY-SA 3.0</figcaption></figure>
-        <figure class="src"><a href="https://commons.wikimedia.org/wiki/File:Felis_catus-cat_on_snow.jpg" target="_blank" rel="noopener"><img src="assets/img/source/content_cat.webp" alt="雪地里的猫" loading="lazy" width="640" height="480" decoding="async"></a><figcaption><b>雪地里的猫</b>Von.grzanka · CC BY-SA 3.0</figcaption></figure>
-        <figure class="src"><a href="https://commons.wikimedia.org/wiki/File:Girl_with_a_Pearl_Earring.jpg" target="_blank" rel="noopener"><img src="assets/img/source/content_pearl.webp" alt="戴珍珠耳环的少女" loading="lazy" width="640" height="480" decoding="async"></a><figcaption><b>戴珍珠耳环的少女</b>Vermeer · 公有领域</figcaption></figure>
-        <figure class="src"><a href="https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg" target="_blank" rel="noopener"><img src="assets/img/source/content_earthrise.webp" alt="地球升起" loading="lazy" width="640" height="480" decoding="async"></a><figcaption><b>地球升起</b>NASA / Bill Anders · 公有领域</figcaption></figure>
+        <figure class="src"><a href="https://commons.wikimedia.org/wiki/File:Felis_catus-cat_on_snow.jpg" target="_blank" rel="noopener"><img src="assets/img/source/content_cat.webp" alt="雪地里的猫" loading="lazy" width="400" height="300" decoding="async"></a><figcaption><b>雪地里的猫</b>Von.grzanka · CC BY-SA 3.0</figcaption></figure>
+        <figure class="src"><a href="https://commons.wikimedia.org/wiki/File:Girl_with_a_Pearl_Earring.jpg" target="_blank" rel="noopener"><img src="assets/img/source/content_pearl.webp" alt="戴珍珠耳环的少女" loading="lazy" width="400" height="300" decoding="async"></a><figcaption><b>戴珍珠耳环的少女</b>Vermeer · 公有领域</figcaption></figure>
+        <figure class="src"><a href="https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg" target="_blank" rel="noopener"><img src="assets/img/source/content_earthrise.webp" alt="地球升起" loading="lazy" width="400" height="300" decoding="async"></a><figcaption><b>地球升起</b>NASA / Bill Anders · 公有领域</figcaption></figure>
       </div>
 
       <h3>风格图</h3>
       <div class="src-grid">
-        <figure class="src"><a href="https://github.com/pytorch/examples/blob/main/fast_neural_style/images/style-images/candy.jpg" target="_blank" rel="noopener"><img src="assets/img/source/style_candy.webp" alt="Candy" loading="lazy" width="480" height="360" decoding="async"></a><figcaption><b>Candy</b>fast-neural-style 示例图 · 原作者/许可未标注</figcaption></figure>
-        <figure class="src"><a href="https://github.com/pytorch/examples/blob/main/fast_neural_style/images/style-images/mosaic.jpg" target="_blank" rel="noopener"><img src="assets/img/source/style_mosaic.webp" alt="Mosaic" loading="lazy" width="480" height="360" decoding="async"></a><figcaption><b>Mosaic</b>fast-neural-style 示例图 · 原作者/许可未标注</figcaption></figure>
-        <figure class="src"><a href="https://github.com/pytorch/examples/blob/main/fast_neural_style/images/style-images/udnie.jpg" target="_blank" rel="noopener"><img src="assets/img/source/style_udnie.webp" alt="Udnie" loading="lazy" width="480" height="360" decoding="async"></a><figcaption><b>Udnie</b>Francis Picabia, 1913 · 公有领域</figcaption></figure>
-        <figure class="src"><a href="https://github.com/pytorch/examples/blob/main/fast_neural_style/images/style-images/rain-princess.jpg" target="_blank" rel="noopener"><img src="assets/img/source/style_rain.webp" alt="Rain Princess" loading="lazy" width="480" height="360" decoding="async"></a><figcaption><b>Rain Princess</b>Leonid Afremov · 版权归作者/权利人</figcaption></figure>
+        <figure class="src"><a href="https://github.com/pytorch/examples/blob/main/fast_neural_style/images/style-images/candy.jpg" target="_blank" rel="noopener"><img src="assets/img/source/style_candy.webp" alt="Candy" loading="lazy" width="400" height="300" decoding="async"></a><figcaption><b>Candy</b>fast-neural-style 示例图 · 原作者/许可未标注</figcaption></figure>
+        <figure class="src"><a href="https://github.com/pytorch/examples/blob/main/fast_neural_style/images/style-images/mosaic.jpg" target="_blank" rel="noopener"><img src="assets/img/source/style_mosaic.webp" alt="Mosaic" loading="lazy" width="400" height="300" decoding="async"></a><figcaption><b>Mosaic</b>fast-neural-style 示例图 · 原作者/许可未标注</figcaption></figure>
+        <figure class="src"><a href="https://github.com/pytorch/examples/blob/main/fast_neural_style/images/style-images/udnie.jpg" target="_blank" rel="noopener"><img src="assets/img/source/style_udnie.webp" alt="Udnie" loading="lazy" width="400" height="300" decoding="async"></a><figcaption><b>Udnie</b>Francis Picabia, 1913 · 公有领域</figcaption></figure>
+        <figure class="src"><a href="https://github.com/pytorch/examples/blob/main/fast_neural_style/images/style-images/rain-princess.jpg" target="_blank" rel="noopener"><img src="assets/img/source/style_rain.webp" alt="Rain Princess" loading="lazy" width="400" height="300" decoding="async"></a><figcaption><b>Rain Princess</b>Leonid Afremov · 版权归作者/权利人</figcaption></figure>
       </div>
 
       <p class="note">风格图来源：<b>Udnie</b> 是 Francis Picabia 1913 年的《Udnie (Young American Girl, The Dance)》，已进入公有领域；<b>Rain Princess</b> 是 Leonid Afremov 的作品，版权归作者/权利人，本页未获授权；<b>Candy</b> 和 <b>Mosaic</b> 的原作者和许可查不到。四张图只用于本课程展示，公开分发、改编或商用前请先确认授权。ONNX 模型标注 BSD-3-Clause，不改变风格图的权利状况。</p>
